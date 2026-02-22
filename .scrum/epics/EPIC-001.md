@@ -1,6 +1,6 @@
 # EPIC-001: Project Initialization & Application Shell
 
-## Status: `in-progress`
+## Status: `accepted`
 
 <!-- Valid statuses: draft | refined | in-progress | review | accepted | rejected | done | cancelled -->
 
@@ -22,29 +22,29 @@ Without a working project skeleton, no game code can be written. This epic unblo
 
 ### Must Have (P1)
 
-- [ ] **REQ-001-01**: A Gradle project exists in `game/` with jMonkeyEngine 3.6+ as a dependency, using `build.gradle.kts` and `settings.gradle.kts`
+- [x] **REQ-001-01**: A Gradle project exists in `game/` with jMonkeyEngine 3.6+ as a dependency, using `build.gradle.kts` and `settings.gradle.kts`
   - **Test**: `./gradlew build` completes successfully with no errors
-- [ ] **REQ-001-02**: An application entry point (`Main.java`) exists that extends jMonkeyEngine's `SimpleApplication` and can be launched
+- [x] **REQ-001-02**: An application entry point (`Main.java`) exists that extends jMonkeyEngine's `SimpleApplication` and can be launched
   - **Test**: `./gradlew run` opens a window with a 3D viewport
-- [ ] **REQ-001-03**: The application opens a window, runs a game loop, and can be cleanly shut down (close window or ESC key)
+- [x] **REQ-001-03**: The application opens a window, runs a game loop, and can be cleanly shut down (close window or ESC key)
   - **Test**: Launch the application, verify the window appears, verify the game loop is running (frame counter or log output), close the window and verify clean exit (no errors, no hanging process)
-- [ ] **REQ-001-04**: The application is runnable on Linux as a fat JAR via `java -jar`
+- [x] **REQ-001-04**: The application is runnable on Linux as a fat JAR via `java -jar`
   - **Test**: Run `./gradlew shadowJar` (or equivalent), then `java -jar build/libs/<output>.jar` on Linux — application launches successfully
-- [ ] **REQ-001-05**: The project follows the package structure `com.fps.*` with an initial `core` package for the application shell
+- [x] **REQ-001-05**: The project follows the package structure `com.fps.*` with an initial `core` package for the application shell
   - **Test**: Source files exist under `src/main/java/com/fps/core/`
-- [ ] **REQ-001-06**: The application initializes jMonkeyEngine's input system (`InputManager`) so it is available for subsequent epics
+- [x] **REQ-001-06**: The application initializes jMonkeyEngine's input system (`InputManager`) so it is available for subsequent epics
   - **Test**: A log message or code comment confirms `InputManager` is initialized and accessible (inherent in `SimpleApplication`, but verify it is not disabled or overridden)
 
 ### Should Have (P2)
 
-- [ ] **REQ-001-07**: A launcher shell script (`run.sh`) exists at the project root that builds and runs the game in one command
+- [x] **REQ-001-07**: A launcher shell script (`run.sh`) exists at the project root that builds and runs the game in one command
   - **Test**: `./run.sh` from `game/` builds (if needed) and launches the application
-- [ ] **REQ-001-08**: The Gradle build includes separate source sets for unit tests (`src/test/java/`)
+- [x] **REQ-001-08**: The Gradle build includes separate source sets for unit tests (`src/test/java/`)
   - **Test**: `./gradlew test` runs without errors (even if no tests exist yet, the source set is configured)
 
 ### Could Have (P3)
 
-- [ ] **REQ-001-09**: A basic logging configuration is in place (jMonkeyEngine's built-in logger or SLF4J)
+- [x] **REQ-001-09**: A basic logging configuration is in place (jMonkeyEngine's built-in logger or SLF4J)
   - **Test**: Application startup produces readable log output with log level info
 
 ### Won't Have (this iteration)
@@ -111,7 +111,7 @@ Without a working project skeleton, no game code can be written. This epic unblo
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: Accepted
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
 
@@ -119,15 +119,17 @@ Without a working project skeleton, no game code can be written. This epic unblo
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- All 9 requirements (6 P1, 2 P2, 1 P3) were delivered in 3 tickets totaling 8 story points. Scope was well-calibrated — no requirement needed to be descoped or deferred.
+- REQ-001-06 (InputManager initialized) was inherently satisfied by SimpleApplication — making it explicit as a requirement was still valuable for traceability to EPIC-002's dependency.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- The "Won't Have" boundary was respected — no scope creep into scene content, input bindings, or gameplay. FlyByCamera was correctly disabled rather than configured, deferring camera work to EPIC-002.
+- The epic was right-sized for a foundation sprint. 3 tickets with clear dependency ordering (01 -> 02 -> 03) allowed sequential delivery with no blocking.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- This epic is infrastructure — no visible gameplay output yet. The stakeholder deliverable is "the engine works and we can build on it." The fat JAR and run.sh prove this concretely.
 
 ### Promoted to KNOWLEDGE.md
 
