@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-003
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-003
@@ -51,7 +51,7 @@ This ticket delivers the visual shooting feedback loop — the second half of th
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: New capability (particle system usage), new AppState (ShootingState), new package (com.fps.shooting)
 - **SA guidance**: Use ParticleEmitter for muzzle flash. Implement as BaseAppState (ShootingState). Reuse emitter instance — do not create per click. Attach to camera-following node. Registration order: last, after all player states. This approach is extensible for future weapon effects. See ADR-002.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed SA guidance from refinement exactly (BaseAppState, ParticleEmitter reuse, camera-following Node, registration order). No new libraries, patterns, or structural changes introduced.
 
 ## Definition of Done
 
@@ -83,15 +83,19 @@ This ticket delivers the visual shooting feedback loop — the second half of th
 
 ### What worked well
 
-- _To be filled by DEV_
+- The existing AppState pattern (PlayerInputState, PlayerControlState) provided a clear template for ShootingState — same lifecycle, same constant-exposure pattern, same test structure.
+- ParticleEmitter's `setParticlesPerSec(0)` + `emitAllParticles()` pattern works cleanly for on-demand burst effects without continuous emission.
+- Attaching the emitter to the root scene via `app.getViewPort().getScenes().get(0)` avoids needing to cast `app` to `SimpleApplication` to access `rootNode`.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- jME's ParticleEmitter requires explicit `setImagesX/Y` when using sprite-sheet textures like `flash.png` — omitting these would show the full sheet as a single frame.
 
 ### For future reference
 
-- _To be filled by DEV_
+- For future weapon effects (e.g., bullet tracers, impact sparks), the same reuse pattern applies: create the emitter once, configure it to not auto-emit, and trigger on demand.
+- The camera-following Node pattern (repositioned each frame in `update()`) is reusable for any HUD-like 3D element (weapon model, crosshair geometry, etc.).
+- The cooldown pattern (accumulate tpf, check threshold before firing) is a general-purpose rate limiter usable for any timed action.
 
 ### Promoted to KNOWLEDGE.md
 
