@@ -71,3 +71,45 @@ When roles disagree:
 
 The role whose domain contains the disputed decision has final authority within their
 domain. See [BOUNDARIES.md](BOUNDARIES.md) for the full escalation rules.
+
+## Question Escalation
+
+Any role may encounter questions they cannot answer within their own domain. Questions
+escalate upward through the role hierarchy until resolved. If no role can resolve the
+question, it reaches the stakeholder.
+
+### Escalation Chain
+
+Questions follow this path, stopping at the first role that can answer:
+
+```
+DEV/CO ──→ SM ──→ PO ──→ Stakeholder
+              ↗
+           SA ─┘ (technical questions bypass SM, go SA → PO → Stakeholder)
+```
+
+**Concrete paths by question type**:
+
+| Question Type | Path | Example |
+|--------------|------|---------|
+| Requirement clarity | DEV → SM → PO → Stakeholder | "Should jump height be configurable?" |
+| Technical/architectural | DEV → SA → PO → Stakeholder | "Should we use Bullet or jME native physics?" |
+| Process/scheduling | DEV → SM → Stakeholder | "Can this ticket slip to next sprint?" |
+| Business/product direction | Any role → PO → Stakeholder | "Do we need multiplayer support in this map?" |
+| Code standards | DEV → CO → SA → Stakeholder | "Should we enforce a max method length?" |
+
+### Rules
+
+1. **Always attempt to resolve at each level first** — don't skip to the stakeholder
+   unless intermediate roles explicitly cannot answer.
+2. **The escalating role provides full context** — the question, what was already
+   considered, why it couldn't be resolved at the current level.
+3. **Any role may ask questions at any time** — questions are not interruptions, they
+   are risk reduction. Unanswered questions that are silently assumed lead to rework.
+4. **The receiving role either answers or escalates further** — never drop a question.
+   If you can't answer it, say so and pass it up with your reasoning.
+5. **Stakeholder escalation is always valid** — if a question reaches PO and PO cannot
+   resolve it without stakeholder input, PO must escalate. PO should not guess at
+   stakeholder intent.
+6. **Record the answer** — when a question is resolved, the originating role records
+   the answer in the relevant artifact (ticket, epic, CR/bug) so it's not asked again.

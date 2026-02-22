@@ -194,6 +194,17 @@ The role whose domain contains the disputed decision has final authority within 
 domain. SA decides architecture, PO decides requirements, SM decides sprint composition,
 CO decides branch operations, DEV decides implementation approach within guardrails.
 
+### Question Escalation
+
+Disputes are not the only reason to escalate. **Any role may escalate unanswered
+questions** — about requirements, technical approach, business intent, or anything
+else — upward through the role hierarchy until resolved. If no role can answer, the
+question reaches the stakeholder. See the Question Escalation section in
+[CONSULTATION.md](CONSULTATION.md) for the full escalation chain and rules.
+
+**Key principle**: Asking questions is expected and valued. Silently assuming an answer
+when uncertain is a process failure (see KL-014, KL-015 in [KNOWLEDGE.md](KNOWLEDGE.md)).
+
 ---
 
 ## The Golden Rules
