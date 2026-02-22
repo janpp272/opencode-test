@@ -66,8 +66,9 @@ would introduce unacceptable delay.
     - **S1 (Blocker)**: CO integrates immediately after review approval. PO performs **post-integration verification** within 4 hours and updates the CR/bug acceptance fields. If verification fails, CO rolls back and the fix re-enters step 7.
     - **S2 (Critical)**: PO validates the fix against acceptance criteria **before** CO integrates. PO marks the CR/bug as `accepted` or `rejected`. If rejected, DEV addresses feedback and the fix re-enters step 7.
 11. CO integrates the hotfix branch into `main`
-12. CO propagates `main` to active epic branches (see Hotfix-to-Epic Propagation below)
-13. SM records the impact on the current sprint
+12. CO creates a version tag on the merge commit: `v<MAJOR>.<MINOR>.<PATCH>` (incrementing PATCH). See [BRANCHING.md](BRANCHING.md) Release Tagging section.
+13. CO propagates `main` to active epic branches (see Hotfix-to-Epic Propagation below)
+14. SM records the impact on the current sprint
 
 ### S3/S4: Sprint-Managed (PO -> SM -> DEV)
 
@@ -86,7 +87,8 @@ SM manages prioritization within the sprint to avoid disrupting planned work.
 10. CO reviews the fix (using the review template)
 11. **PO acceptance**: PO validates the fix against acceptance criteria. PO marks the CR/bug as `accepted` or `rejected`. If rejected, PO documents what is missing and the fix re-enters step 9.
 12. CO integrates the hotfix branch into `main`
-13. CO propagates `main` to active epic branches
+13. CO creates a version tag on the merge commit: `v<MAJOR>.<MINOR>.<PATCH>` (incrementing PATCH). See [BRANCHING.md](BRANCHING.md) Release Tagging section.
+14. CO propagates `main` to active epic branches
 
 ## DEV Availability
 
@@ -235,5 +237,5 @@ CR/Bug statuses: `reported` | `analyzing` | `assigned` | `in-progress` | `review
 | **PO** | Analyze issue, assign severity, create CR/bug report, check DEV availability, assign DEV (S1/S2) or hand to SM (S3/S4), **notify CO (`@co`) for S1/S2 hotfix branch**, **accept/reject fix** (post-integration for S1, pre-integration for S2/S3/S4) |
 | **SM** | Adjust sprint capacity (S1/S2), estimate and schedule (S3/S4), notify CO (`@co`) for S3/S4 hotfix branch, track impact on sprint |
 | **DEV** | Implement fix, write tests, verify fix on hotfix branch, resolve semantic merge conflicts during epic propagation |
-| **CO** | Create hotfix branch, review code quality (using review template), integrate to `main` (only after PO acceptance, except S1 immediate integration), propagate `main` to active epic branches, rollback if S1 post-verification fails |
+| **CO** | Create hotfix branch, review code quality (using review template), integrate to `main` (only after PO acceptance, except S1 immediate integration), **create version tag after integration**, propagate `main` to active epic branches, rollback if S1 post-verification fails |
 | **SA** | Consulted if fix involves architectural changes, cross-cutting concerns, or complex propagation conflicts |

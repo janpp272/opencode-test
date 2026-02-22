@@ -344,3 +344,50 @@ artifact:
 | Branch operations | `game/` | CO creates/merges branches in `game/` |
 | Submodule pointer update | `eng/` | CO runs `git add game && git commit` after merges in `game/` |
 | Running tests | `game/` | `cd game && ./gradlew check` |
+
+---
+
+## Release Tagging
+
+Version tags are created in the `game/` submodule to mark release points. See
+[ADR-003](architecture/ADR-003.md) for the full rationale.
+
+### Tag Format
+
+- **Format**: `v<MAJOR>.<MINOR>.<PATCH>` (e.g., `v0.1.0`, `v0.2.0`, `v0.2.1`)
+- **Annotated tags** (not lightweight) — includes tagger, date, and message
+- Tags exist **only in `game/`** — the `eng/` outer repo does not get version tags
+
+### Version Components
+
+| Component | Increments When | Who Decides |
+|-----------|----------------|-------------|
+| **MAJOR** | Game generation milestone (prototype → alpha, alpha → beta, etc.) | PO |
+| **MINOR** | Program Increment (PI) completion | Automatic (PI number = MINOR) |
+| **PATCH** | Hotfix integrated to `main` | Automatic (resets to 0 on next PI) |
+
+### When CO Creates Tags
+
+1. **After PI integration** (Stage 8): CO creates a tag on the epic-to-main merge commit.
+   Tag message: `PI-<NNN> completion`
+2. **After hotfix integration**: CO creates a tag on the hotfix-to-main merge commit.
+   Tag message: `CR-<NNN> hotfix: <brief description>`
+
+### Tag Creation Procedure
+
+```bash
+cd game/
+# After merging to main:
+git tag -a v<MAJOR>.<MINOR>.<PATCH> -m "<tag message>"
+# Example (PI completion):
+git tag -a v0.2.0 -m "PI-002 completion"
+# Example (hotfix):
+git tag -a v0.2.1 -m "CR-005 hotfix: Fix null pointer in payment callback"
+```
+
+### Build System Integration
+
+- `build.gradle.kts` carries a `-SNAPSHOT` version during development (e.g., `0.2.0-SNAPSHOT`)
+- The **git tag is authoritative** for released versions
+- DEV updates the `-SNAPSHOT` version in `build.gradle.kts` at PI boundaries
+- Hotfix patches do **not** require a version bump in `build.gradle.kts`
