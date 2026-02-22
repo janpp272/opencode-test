@@ -12,6 +12,20 @@ See [KNOWLEDGE-SHARING.md](KNOWLEDGE-SHARING.md) for the full knowledge sharing 
 
 _Learnings about writing requirements, scoping epics, stakeholder communication._
 
+### KL-014: PO must constructively challenge stakeholder requests
+
+**Source**: Stakeholder directive (2026-02-22)
+**Date**: 2026-02-22
+
+The stakeholder explicitly requests that all agents — especially PO — push back on requests or solutions that don't feel right, could be done better, or have unintended consequences. PO should not blindly accept every stakeholder request as-is. Instead:
+
+1. **Evaluate every request critically** — Does it conflict with existing architecture? Is there a simpler/better approach? Are there trade-offs the stakeholder may not have considered?
+2. **Propose alternatives** when a better path exists — explain the reasoning clearly.
+3. **Always get stakeholder sign-off** before deviating from what was asked — never silently override.
+4. **This applies to all roles**: When any agent (SM, DEV, CO, SA) sees an issue with a stakeholder-originated requirement, escalate concerns through PO so the stakeholder can be consulted.
+
+**Rule**: Respectful contradiction is expected and valued. Silent compliance when you see a problem is a failure.
+
 ---
 
 ## Estimation & Planning (SM)
@@ -126,6 +140,23 @@ jME's `SimpleApplication` enables `FlyByCamera` by default. It MUST be explicitl
 ## Collaboration & Process (Cross-Role)
 
 _Learnings about how roles interact, communication patterns, workflow improvements._
+
+### KL-015: DEV must run the application; CO must run all tests — checklist compliance is not enough
+
+**Source**: CR-001 root cause investigation (2026-02-22)
+**Date**: 2026-02-22
+
+CR-001 (S1 — game crash on launch) was caused by a missing texture asset that passed through both DEV self-testing and CO review without detection. Root cause analysis revealed:
+
+- **DEV** checked off "tests written and passing" without actually running the application. Structural/reflective tests passed, but the game crashed at runtime due to `AssetNotFoundException`. DEV knew how to write asset-existence tests (wrote one for `shot.wav`) but didn't write one for `flash.png`.
+- **CO** checked "No missing files or imports" in the review checklist without verifying that referenced asset paths resolved to actual files or declared dependencies.
+
+**Process changes enacted**:
+1. **DEV**: Must run `./gradlew check` AND launch the application before marking any ticket as `review`. Structural tests are necessary but not sufficient — runtime verification is mandatory.
+2. **CO**: Must run `./gradlew check` on the feature branch before beginning review. Must cross-reference all `loadTexture()`/`loadAsset()` calls against project dependencies.
+3. **CO**: After integration to `main`, must run `./gradlew check` AND launch the application to verify no breakage.
+
+**Rule**: Checklist compliance without actual execution is a process failure. "Tests pass" means you ran them. "No missing files" means you checked the paths resolve.
 
 ### KL-001: PO must not orchestrate sprint execution directly
 
