@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-001
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-001
@@ -45,7 +45,7 @@ Create the `Main.java` application entry point that extends jMonkeyEngine's `Sim
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Application lifecycle foundation, entry point for entire game
 - **SA guidance**: Use SimpleApplication lifecycle. Disable FlyByCamera explicitly. AppStates will be introduced in EPIC-002. Keep default ESC-to-quit. InputManager initialization is inherent in SimpleApplication — just verify it's not disabled. See ADR-002.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — implementation was straightforward and followed SA guidance from refinement (SimpleApplication lifecycle, flyCam disable)
 
 ## Definition of Done
 
@@ -77,15 +77,20 @@ Create the `Main.java` application entry point that extends jMonkeyEngine's `Sim
 
 ### What worked well
 
-- _To be filled by DEV_
+- SimpleApplication provides a clean lifecycle out of the box — minimal code needed for the entry point
+- jME's constructor doesn't start rendering, so Main can be instantiated in tests without a display context
+- SA guidance to just disable flyCam and keep everything else default was spot-on for a clean minimal entry point
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Testing jME applications in a headless environment is limited — can't verify AC-02/AC-03/AC-04 (window opening, game loop running, clean shutdown) without a display. Structural tests (class hierarchy, method signatures) are the best we can do in CI
+- `./gradlew run` cannot be verified in headless environments — CO should verify this manually or in a display-capable environment
 
 ### For future reference
 
-- _To be filled by DEV_
+- jME `SimpleApplication` can be instantiated without calling `start()` — useful for testing class structure without needing a rendering context
+- When writing tests for jME apps, use reflection-based and type-checking tests for CI; functional tests (window, input, rendering) require a display or a headless jME context (e.g., `JmeContext.Type.Headless`) for future consideration
+- `flyCam` field is only initialized after `start()` is called, so tests that check flyCam behavior need a running app context — keep structural tests separate from behavioral tests
 
 ### Promoted to KNOWLEDGE.md
 
