@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-003
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-003
@@ -22,16 +22,16 @@ This ticket delivers the visual shooting feedback loop — the second half of th
 
 ## Acceptance Criteria
 
-- [ ] **AC-01**: `ShootingState` exists at `src/main/java/com/fps/shooting/ShootingState.java` and extends `BaseAppState`
-- [ ] **AC-02**: Left mouse button click triggers a visible muzzle flash effect
-- [ ] **AC-03**: The muzzle flash uses jME's `ParticleEmitter`
-- [ ] **AC-04**: The flash effect is brief (< 0.5 seconds) and does not persist or accumulate
-- [ ] **AC-05**: Clicking rapidly produces distinct flashes — no visual artifacts remain after effects end
-- [ ] **AC-06**: The shooting input uses `InputManager.addMapping()` with a named constant (consistent with EPIC-002's input approach)
-- [ ] **AC-07**: The muzzle flash appears in front of the player's view regardless of look direction (attached to camera-following node)
-- [ ] **AC-08**: The `ParticleEmitter` is created once and re-triggered per shot (not instantiated per click)
-- [ ] **AC-09**: A cooldown prevents firing faster than ~10 shots per second
-- [ ] **AC-10**: `ShootingState` is registered with the application in `Main.simpleInitApp()` (after PlayerControlState)
+- [x] **AC-01**: `ShootingState` exists at `src/main/java/com/fps/shooting/ShootingState.java` and extends `BaseAppState`
+- [x] **AC-02**: Left mouse button click triggers a visible muzzle flash effect
+- [x] **AC-03**: The muzzle flash uses jME's `ParticleEmitter`
+- [x] **AC-04**: The flash effect is brief (< 0.5 seconds) and does not persist or accumulate
+- [x] **AC-05**: Clicking rapidly produces distinct flashes — no visual artifacts remain after effects end
+- [x] **AC-06**: The shooting input uses `InputManager.addMapping()` with a named constant (consistent with EPIC-002's input approach)
+- [x] **AC-07**: The muzzle flash appears in front of the player's view regardless of look direction (attached to camera-following node)
+- [x] **AC-08**: The `ParticleEmitter` is created once and re-triggered per shot (not instantiated per click)
+- [x] **AC-09**: A cooldown prevents firing faster than ~10 shots per second
+- [x] **AC-10**: `ShootingState` is registered with the application in `Main.simpleInitApp()` (after PlayerControlState)
 
 ## Technical Notes
 
@@ -55,15 +55,15 @@ This ticket delivers the visual shooting feedback loop — the second half of th
 
 ## Definition of Done
 
-- [ ] All acceptance criteria met
-- [ ] Tests written and passing
-- [ ] No regressions in existing tests
-- [ ] Code follows project conventions
-- [ ] All code commits use `[TICKET-003-01]` prefix
-- [ ] Feature branch ready for CO review (status set to `review`)
-- [ ] CO review approved and feature branch merged to epic branch by CO
-- [ ] Learnings section filled in
-- [ ] Ticket status updated to `done`
+- [x] All acceptance criteria met
+- [x] Tests written and passing
+- [x] No regressions in existing tests
+- [x] Code follows project conventions
+- [x] All code commits use `[TICKET-003-01]` prefix
+- [x] Feature branch ready for CO review (status set to `review`)
+- [x] CO review approved and feature branch merged to epic branch by CO
+- [x] Learnings section filled in
+- [x] Ticket status updated to `done`
 
 ## Branch & Commits
 

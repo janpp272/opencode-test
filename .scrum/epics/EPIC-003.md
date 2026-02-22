@@ -1,6 +1,6 @@
 # EPIC-003: Shooting Mechanic (Visual Only)
 
-## Status: `in-progress`
+## Status: `done`
 
 <!-- Valid statuses: draft | refined | in-progress | review | accepted | rejected | done | cancelled -->
 
@@ -22,29 +22,29 @@ Shooting is half of the core FPS loop (move + shoot). Even without hit detection
 
 ### Must Have (P1)
 
-- [ ] **REQ-003-01**: Left mouse button click triggers a shooting action
+- [x] **REQ-003-01**: Left mouse button click triggers a shooting action
   - **Test**: Launch the application, click left mouse button — a visual effect occurs. Not clicking produces no effect.
-- [ ] **REQ-003-02**: A visible muzzle flash effect appears at the player's view position when shooting, using jME's `ParticleEmitter`
+- [x] **REQ-003-02**: A visible muzzle flash effect appears at the player's view position when shooting, using jME's `ParticleEmitter`
   - **Test**: Click left mouse button — a brief bright flash or burst of particles is visible in the viewport, originating from approximately where a weapon would be held
-- [ ] **REQ-003-03**: The muzzle flash effect is brief (less than 0.5 seconds) and does not persist or accumulate
+- [x] **REQ-003-03**: The muzzle flash effect is brief (less than 0.5 seconds) and does not persist or accumulate
   - **Test**: Click rapidly — each click produces a distinct flash that disappears quickly. No visual artifacts remain after the effect ends.
-- [ ] **REQ-003-04**: The shooting input uses jME's named mapping system (consistent with EPIC-002's input approach)
+- [x] **REQ-003-04**: The shooting input uses jME's named mapping system (consistent with EPIC-002's input approach)
   - **Test**: Code review — shooting is bound via `InputManager.addMapping` with a named constant, not a raw mouse button check
-- [ ] **REQ-003-05**: The shooting mechanic is implemented as its own `BaseAppState` (`ShootingState` or equivalent), separate from movement and world states
+- [x] **REQ-003-05**: The shooting mechanic is implemented as its own `BaseAppState` (`ShootingState` or equivalent), separate from movement and world states
   - **Test**: Code review — shooting logic is in its own AppState, not mixed into player movement or world code
 
 ### Should Have (P2)
 
-- [ ] **REQ-003-06**: The muzzle flash position is attached to the camera's forward direction so it appears in front of the player regardless of where they are looking
+- [x] **REQ-003-06**: The muzzle flash position is attached to the camera's forward direction so it appears in front of the player regardless of where they are looking
   - **Test**: Look in different directions, shoot — the flash always appears in front of the player's view, not at a fixed world position
-- [ ] **REQ-003-07**: The particle emitter is reused (not recreated on every click) to avoid object allocation during gameplay
+- [x] **REQ-003-07**: The particle emitter is reused (not recreated on every click) to avoid object allocation during gameplay
   - **Test**: Code review — the `ParticleEmitter` is created once and re-triggered on each shot, not instantiated per click
 
 ### Could Have (P3)
 
-- [ ] **REQ-003-08**: A placeholder shooting sound effect plays when firing (jME's audio system)
+- [x] **REQ-003-08**: A placeholder shooting sound effect plays when firing (jME's audio system)
   - **Test**: Click left mouse button — a sound plays
-- [ ] **REQ-003-09**: A cooldown prevents firing faster than a reasonable rate (e.g., max 10 shots per second)
+- [x] **REQ-003-09**: A cooldown prevents firing faster than a reasonable rate (e.g., max 10 shots per second)
   - **Test**: Click as fast as possible — effects do not trigger more than ~10 times per second
 
 ### Won't Have (this iteration)
@@ -108,7 +108,7 @@ Shooting is half of the core FPS loop (move + shoot). Even without hit detection
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: Accepted
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
 
@@ -116,15 +116,17 @@ Shooting is half of the core FPS loop (move + shoot). Even without hit detection
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- All 9 requirements (P1-P3) were met. The P3 items (sound, cooldown) turned out to be trivially implementable alongside the core P1/P2 work — no capacity trade-off needed.
+- The "separate AppState" requirement (REQ-003-05) was correctly mandated by SA — it kept ShootingState fully decoupled from movement/world code.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- The split into 2 tickets (core flash + sound) was appropriate. TICKET-003-01 was a true 5-pointer with particle system learning curve. TICKET-003-02 was a clean 2-pointer that integrated smoothly on top.
+- The "no hit detection" scope boundary was critical for keeping this epic small. Without it, this would have been a 13+ point epic.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- The stakeholder requested "walk and shoot" — with EPIC-001 + EPIC-002 + EPIC-003 all done, the PI-001 prototype delivers exactly that.
 
 ### Promoted to KNOWLEDGE.md
 

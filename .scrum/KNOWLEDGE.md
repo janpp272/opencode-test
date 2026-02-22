@@ -18,11 +18,68 @@ _Learnings about writing requirements, scoping epics, stakeholder communication.
 
 _Learnings about estimation accuracy, sprint planning, capacity, and process._
 
+### KL-003: Merging tightly-coupled tickets improves testability
+
+**Source**: SPRINT-002 refinement (SA recommendation)
+**Date**: 2026-02-22
+
+Originally TICKET-002-02 (PlayerInputState) and TICKET-002-03 (PlayerControlState) were separate tickets. SA recommended merging them because input declarations without listeners produce no observable behavior — they're not independently testable. The architectural boundary is at the package level (`com.fps.player`), not between the two classes. Merging them into a single 5-point ticket was the right call.
+
+**Rule**: When two tickets are not independently testable/demonstrable, merge them into one.
+
 ---
 
 ## Implementation & Code (DEV)
 
 _Learnings about implementation approaches, gotchas, patterns that work._
+
+### KL-004: Gradle shadow plugin — use `com.gradleup.shadow`
+
+**Source**: TICKET-001-03 (SPRINT-001)
+**Date**: 2026-02-22
+
+The old `com.github.johnrengelman.shadow` plugin is unmaintained. Use `com.gradleup.shadow` v8.3.5+ for fat JAR packaging. Also, `java.toolchain` approach fails without auto-provisioning — use `sourceCompatibility`/`targetCompatibility` for Java 17 instead.
+
+### KL-005: jME structural/reflective tests for headless CI
+
+**Source**: TICKET-001-02, TICKET-002-01, TICKET-002-02, TICKET-003-01 (all sprints)
+**Date**: 2026-02-22
+
+jME requires a display context for runtime tests. All tests should be structural/reflective — verifying class hierarchy, method existence, constants, field types, package membership. This allows full test coverage in headless CI environments.
+
+**Pattern**: Use JUnit 5 with `java.lang.reflect` to verify extends/implements, declared methods, field modifiers, constant values.
+
+### KL-006: jME ParticleEmitter on-demand burst pattern
+
+**Source**: TICKET-003-01 (SPRINT-003)
+**Date**: 2026-03-10
+
+For on-demand visual effects (muzzle flash, impact sparks), use: `emitter.setParticlesPerSec(0)` to disable auto-emission, then call `emitter.emitAllParticles()` to trigger manually. The emitter is created once and reused — no GC pressure from per-event instantiation.
+
+### KL-007: Camera-following Node pattern
+
+**Source**: TICKET-003-01 (SPRINT-003)
+**Date**: 2026-03-10
+
+To position 3D elements relative to the camera (muzzle flash, future weapon model, crosshair geometry), create a Node, attach it to the scene, and reposition it every frame in `update()` using `cam.getLocation()`, `cam.getDirection()`, `cam.getUp()`, and `cam.getLeft()` offsets.
+
+### KL-008: jME AudioNode — Buffer vs Stream, playInstance vs play
+
+**Source**: TICKET-003-02 (SPRINT-003)
+**Date**: 2026-03-10
+
+- `AudioData.DataType.Buffer` — loads entire sound into memory. Use for short effects (<1s).
+- `AudioData.DataType.Stream` — streams from disk. Use for long audio (music, ambient).
+- `playInstance()` — spawns independent playback, allows overlapping. Use for gunshots.
+- `play()` — single-instance, stops previous playback. Use for music/loops.
+- `setPositional(false)` — uniform volume regardless of listener position. Correct for first-person weapon sounds.
+
+### KL-009: Generating placeholder audio with Python3
+
+**Source**: TICKET-003-02 (SPRINT-003)
+**Date**: 2026-03-10
+
+Use Python3's built-in `wave` module to generate minimal placeholder WAV files: `wave.open(path, 'wb')` with a sine wave byte array. Results in tiny files (~1.3KB for 80ms mono 16-bit) that are valid and usable by jME's AudioNode.
 
 ---
 
@@ -35,6 +92,20 @@ _Learnings about recurring code issues, conventions to enforce, integration patt
 ## Architecture & Design (SA)
 
 _Learnings about architectural decisions, patterns, trade-offs observed in practice._
+
+### KL-010: BaseAppState pattern is the right foundation for jME
+
+**Source**: PI-001 (all 3 epics)
+**Date**: 2026-03-10
+
+The `BaseAppState` pattern with symmetric `initialize()`/`cleanup()` lifecycle proved robust across all 4 AppStates (WorldState, PlayerInputState, PlayerControlState, ShootingState). Clean separation, no cross-state coupling beyond shared constants. The registration order (world → input → control → shooting) naturally resolves dependencies.
+
+### KL-011: FlyByCamera must be explicitly disabled
+
+**Source**: TICKET-001-02 (SA guidance at refinement)
+**Date**: 2026-02-22
+
+jME's `SimpleApplication` enables `FlyByCamera` by default. It MUST be explicitly disabled (`flyCam.setEnabled(false)`) in `simpleInitApp()` before registering any custom camera controller, or it will conflict with mouse input and camera control.
 
 ---
 
