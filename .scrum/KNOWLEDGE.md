@@ -87,6 +87,20 @@ Use Python3's built-in `wave` module to generate minimal placeholder WAV files: 
 
 _Learnings about recurring code issues, conventions to enforce, integration patterns._
 
+### KL-012: Verify jME asset paths against declared dependencies before integration
+
+**Source**: CR-001 (S1 hotfix)
+**Date**: 2026-02-22
+
+Any call to `loadTexture()`, `loadModel()`, or `loadAsset()` in jME loads from the classpath. If the referenced asset lives in a jME module not listed in `build.gradle.kts` (e.g., `jme3-effects`, `jme3-testdata`), it will throw `AssetNotFoundException` at runtime — no compile-time safety. CO review must cross-reference every `loadTexture`/`loadAsset` call against project dependencies. Prefer programmatically generated materials (e.g., 1×1 pixel textures) over external files for simple effects.
+
+### KL-013: Particle.j3md material parameters — use `setTexture("Texture", ...)`, NOT `setColor("Color", ...)`
+
+**Source**: CR-001 re-fix (S1 hotfix)
+**Date**: 2026-02-22
+
+jME's `Particle.j3md` material definition does NOT define a `Color` parameter. Using `mat.setColor("Color", ...)` throws `IllegalArgumentException` at runtime. The correct approach: supply a `Texture` via `mat.setTexture("Texture", tex)`. For simple effects, create a 1×1 white pixel texture programmatically. Control visible colors via `emitter.setStartColor()` / `setEndColor()`, which multiply against the texture.
+
 ---
 
 ## Architecture & Design (SA)
