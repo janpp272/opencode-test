@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-001
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-001
@@ -20,12 +20,12 @@ Set up the Gradle build system for the `game/` submodule. Create `build.gradle.k
 
 ## Acceptance Criteria
 
-- [ ] **AC-01**: `game/build.gradle.kts` exists and declares jMonkeyEngine 3.6+ dependencies (at minimum: jme3-core, jme3-desktop, jme3-lwjgl3)
-- [ ] **AC-02**: `game/settings.gradle.kts` exists with the project name configured
-- [ ] **AC-03**: Gradle wrapper files exist (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) and are executable
-- [ ] **AC-04**: `./gradlew build` completes successfully with no errors (from the `game/` directory)
-- [ ] **AC-05**: A test source set is configured at `src/test/java/` — `./gradlew test` runs without errors (even with no tests)
-- [ ] **AC-06**: The `java` and `application` Gradle plugins are applied with Java 17+ compatibility configured
+- [x] **AC-01**: `game/build.gradle.kts` exists and declares jMonkeyEngine 3.6+ dependencies (at minimum: jme3-core, jme3-desktop, jme3-lwjgl3)
+- [x] **AC-02**: `game/settings.gradle.kts` exists with the project name configured
+- [x] **AC-03**: Gradle wrapper files exist (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) and are executable
+- [x] **AC-04**: `./gradlew build` completes successfully with no errors (from the `game/` directory)
+- [x] **AC-05**: A test source set is configured at `src/test/java/` — `./gradlew test` runs without errors (even with no tests)
+- [x] **AC-06**: The `java` and `application` Gradle plugins are applied with Java 17+ compatibility configured
 
 ## Technical Notes
 
@@ -43,7 +43,7 @@ Set up the Gradle build system for the `game/` submodule. Create `build.gradle.k
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Foundation of entire build system, new project setup
 - **SA guidance**: Use jME 3.6+ from Maven Central. Package structure: `com.fps.core` for application shell. Minimum deps: jme3-core, jme3-desktop, jme3-lwjgl3. See ADR-002 for engine rationale.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — straightforward setup following SA guidance from refinement. No new libraries or patterns introduced beyond what was prescribed.
 
 ## Definition of Done
 
@@ -75,15 +75,22 @@ Set up the Gradle build system for the `game/` submodule. Create `build.gradle.k
 
 ### What worked well
 
-- _To be filled by DEV_
+- jME 3.6.1-stable artifacts resolved cleanly from Maven Central with no additional repository configuration needed
+- Gradle Kotlin DSL (`build.gradle.kts`) provides good type-safety and IDE support for build configuration
+- Using `.gitkeep` files to preserve the `src/main/java/com/fps/core/` and `src/test/java/` directory structure in git
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- The `java.toolchain` approach (`languageVersion.set(JavaLanguageVersion.of(17))`) fails when only Java 21 is installed and Gradle toolchain auto-provisioning is not configured. Gradle does not automatically use a higher-version JDK to satisfy a lower toolchain requirement. Switched to `sourceCompatibility`/`targetCompatibility` which works correctly with any JDK >= 17.
+- Gradle is not installed globally in this environment, so the wrapper had to be bootstrapped by downloading a Gradle distribution manually first.
 
 ### For future reference
 
-- _To be filled by DEV_
+- **jME version**: Using `3.6.1-stable` — the version variable is defined at the top of `build.gradle.kts` for easy updates
+- **Java compatibility**: Using `sourceCompatibility`/`targetCompatibility` set to Java 17, not `java.toolchain`, to avoid toolchain auto-provisioning issues in CI or dev environments that only have a newer JDK
+- **Gradle version**: Wrapper is set to Gradle 8.5
+- **Test framework**: JUnit Jupiter 5.10.2 is configured with `useJUnitPlatform()` — ready for tests in subsequent tickets
+- **Do NOT add fat JAR config** — that is TICKET-001-03's scope
 
 ### Promoted to KNOWLEDGE.md
 
