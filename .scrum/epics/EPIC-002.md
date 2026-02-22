@@ -1,6 +1,6 @@
 # EPIC-002: 3D World & First-Person Camera with Player Movement
 
-## Status: `in-progress`
+## Status: `accepted`
 
 <!-- Valid statuses: draft | refined | in-progress | review | accepted | rejected | done | cancelled -->
 
@@ -22,39 +22,39 @@ This epic delivers the fundamental FPS interaction model: being in a 3D space an
 
 ### Must Have (P1)
 
-- [ ] **REQ-002-01**: A flat ground plane is rendered in the 3D viewport using placeholder visuals (solid color or basic texture)
+- [x] **REQ-002-01**: A flat ground plane is rendered in the 3D viewport using placeholder visuals (solid color or basic texture)
   - **Test**: Launch the application — a visible flat surface is rendered that the player stands on
-- [ ] **REQ-002-02**: The ground plane is large enough to walk around on without immediately reaching an edge (minimum 100x100 units)
+- [x] **REQ-002-02**: The ground plane is large enough to walk around on without immediately reaching an edge (minimum 100x100 units)
   - **Test**: Walk in any direction for at least 10 seconds at normal speed without falling off or reaching a boundary
-- [ ] **REQ-002-03**: A first-person camera is positioned at eye height above the ground plane
+- [x] **REQ-002-03**: A first-person camera is positioned at eye height above the ground plane
   - **Test**: The viewport shows a first-person perspective looking across the ground plane, not top-down or third-person
-- [ ] **REQ-002-04**: Mouse movement controls camera look direction: horizontal mouse movement rotates the view left/right (yaw), vertical mouse movement tilts the view up/down (pitch)
+- [x] **REQ-002-04**: Mouse movement controls camera look direction: horizontal mouse movement rotates the view left/right (yaw), vertical mouse movement tilts the view up/down (pitch)
   - **Test**: Move the mouse left — view rotates left. Move mouse right — view rotates right. Move mouse up — view tilts up. Move mouse down — view tilts down.
-- [ ] **REQ-002-05**: The mouse cursor is captured (hidden and locked to the window center) during gameplay
+- [x] **REQ-002-05**: The mouse cursor is captured (hidden and locked to the window center) during gameplay
   - **Test**: Launch the application — mouse cursor is not visible, mouse input drives camera rotation without the cursor hitting screen edges
-- [ ] **REQ-002-06**: Pitch is clamped to prevent the camera from flipping upside down (approximately -89 to +89 degrees)
+- [x] **REQ-002-06**: Pitch is clamped to prevent the camera from flipping upside down (approximately -89 to +89 degrees)
   - **Test**: Move the mouse up continuously — the view stops tilting before going upside down. Same for looking down.
-- [ ] **REQ-002-07**: W key moves the player forward (in the direction the camera is facing), S key moves backward, A key moves left (strafe), D key moves right (strafe)
+- [x] **REQ-002-07**: W key moves the player forward (in the direction the camera is facing), S key moves backward, A key moves left (strafe), D key moves right (strafe)
   - **Test**: Press each key individually and verify the player moves in the correct direction relative to where the camera is looking
-- [ ] **REQ-002-08**: Movement speed is constant (no acceleration/deceleration) and frame-rate independent (uses time-per-frame)
+- [x] **REQ-002-08**: Movement speed is constant (no acceleration/deceleration) and frame-rate independent (uses time-per-frame)
   - **Test**: Movement feels the same regardless of frame rate. Player does not move faster at higher FPS.
-- [ ] **REQ-002-09**: Movement is constrained to the ground plane (no flying, no falling through the floor)
+- [x] **REQ-002-09**: Movement is constrained to the ground plane (no flying, no falling through the floor)
   - **Test**: The player's vertical position stays constant at eye height above the ground. Walking does not cause the player to rise or sink.
-- [ ] **REQ-002-10**: Input bindings use jME's named mapping system (`InputManager.addMapping`) with named constants, not hardcoded key checks in the update loop
+- [x] **REQ-002-10**: Input bindings use jME's named mapping system (`InputManager.addMapping`) with named constants, not hardcoded key checks in the update loop
   - **Test**: Code review — input bindings are declared as named mappings, not raw key code checks
 
 ### Should Have (P2)
 
-- [ ] **REQ-002-11**: Basic ambient lighting exists so the ground plane and any debug geometry are clearly visible
+- [x] **REQ-002-11**: Basic ambient lighting exists so the ground plane and any debug geometry are clearly visible
   - **Test**: The scene is lit — objects are visible and not rendered as black silhouettes
-- [ ] **REQ-002-12**: Movement speed and mouse sensitivity are defined as named constants (not magic numbers), easily adjustable
+- [x] **REQ-002-12**: Movement speed and mouse sensitivity are defined as named constants (not magic numbers), easily adjustable
   - **Test**: Code review — a constants class or configuration object contains `MOVE_SPEED` and `MOUSE_SENSITIVITY` (or equivalent named values)
 
 ### Could Have (P3)
 
-- [ ] **REQ-002-13**: A simple skybox or sky color is rendered (not just the default black/grey background)
+- [x] **REQ-002-13**: A simple skybox or sky color is rendered (not just the default black/grey background)
   - **Test**: The sky area of the viewport shows a color or gradient rather than the engine default
-- [ ] **REQ-002-14**: A few placeholder objects (colored boxes or pillars) are placed on the ground plane to provide spatial reference while moving
+- [x] **REQ-002-14**: A few placeholder objects (colored boxes or pillars) are placed on the ground plane to provide spatial reference while moving
   - **Test**: Launch the application — at least 3 distinct objects are visible on the ground plane, helping the player perceive movement and scale
 
 ### Won't Have (this iteration)
@@ -124,7 +124,7 @@ This epic delivers the fundamental FPS interaction model: being in a 3D space an
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: Accepted
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
 
