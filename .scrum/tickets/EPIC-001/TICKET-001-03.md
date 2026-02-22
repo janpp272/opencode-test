@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-001
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `review`
+## Status: `done`
 ## Story Points: 2
 ## Assigned To: DEV
 ## Sprint: SPRINT-001
