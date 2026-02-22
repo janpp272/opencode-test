@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-004
 ## Stakeholder Request: The player needs physics-based movement with gravity, collision, and jumping on a map with real obstacles
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 5
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-004
 
 ## Traceability
@@ -65,7 +65,7 @@ The existing `WorldState` ground plane serves as the test surface for verifying 
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Core movement paradigm change, BetterCharacterControl integration, cross-module impact (player + physics)
 - **SA guidance**: Use BetterCharacterControl (not CharacterControl or raw RigidBodyControl). Capsule shape via constructor. setWalkDirection() for movement. Camera follows node. MOVE_SPEED should migrate to PlayerControlState. ShootingState must be unchanged. All physics params as named constants. See ADR-004 Decisions 2, 4, 6, 7.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — no architectural questions arose. Implementation followed ADR-004 guidance (BetterCharacterControl, RigidBodyControl(0f), cross-cutting physics ownership) directly. MOVE_SPEED migration was per SA guidance in the ticket.
 
 ## Definition of Done
 
@@ -97,19 +97,26 @@ The existing `WorldState` ground plane serves as the test surface for verifying 
 
 ### What worked well
 
-- _To be filled after implementation_
+- **BetterCharacterControl integration was clean and well-documented.** The constructor `(radius, height, mass)` creates the capsule shape internally — no manual collision shape creation needed. `setWalkDirection()` for movement and `warp()` for initial positioning work exactly as described in the ADR and jME documentation.
+- **RigidBodyControl(0f) for static collision is truly zero-config.** Adding a `RigidBodyControl(0f)` to any geometry and registering it with the physics space gives it instant collision — the collision shape is auto-generated from the mesh. Applied to ground plane and all 3 placeholder pillars with no manual shape configuration.
+- **Camera-follows-player pattern is trivial.** One line in `update()`: `cam.setLocation(playerPos + eyeHeight)`. ShootingState continued to work unchanged because it reads from `cam.getLocation()`/`cam.getDirection()` — perfectly validates KL-010 AppState decoupling.
+- **MOVE_SPEED migration was clean.** Moved from PlayerInputState to PlayerControlState with zero production code breakage. Only test files needed updating.
+- **Source-level structural tests (KL-005) scale well.** Added 20+ new tests verifying BetterCharacterControl usage, Node creation, physics space registration, and named constants — all pass headlessly.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- **`setWalkDirection()` needs tpf scaling.** Unlike direct `cam.setLocation()` which requires `* tpf`, `BetterCharacterControl.setWalkDirection()` applies the vector as a velocity per physics step. However, since we're calling it every render frame (which may differ from physics step rate), multiplying by `tpf` produces frame-rate-independent movement. This is a subtle but important detail — without tpf, movement speed would vary with frame rate.
+- **`warp()` is required in addition to `setLocalTranslation()`.** Setting the node's local translation positions the scene graph node, but the physics body starts at the origin unless `characterControl.warp()` is also called. Both are needed for correct spawn positioning.
 
 ### For future reference
 
-- _To be filled after implementation_
+- **Ground physics is a prerequisite for BetterCharacterControl.** Without a `RigidBodyControl(0f)` on the ground, the player falls infinitely. This must be set up in WorldState (or future MapState) before PlayerControlState initializes.
+- **Physics debug wireframes now visible.** With PHYSICS_DEBUG=true, the capsule shape and ground/pillar collision shapes are all rendered as wireframes — useful for debugging collision issues in future tickets.
+- **All physics params are named constants.** GRAVITY=30, CAPSULE_RADIUS=0.4, CAPSULE_HEIGHT=1.8, MASS=80, EYE_HEIGHT=1.6, MOVE_SPEED=10, SPAWN_POINT=(0,5,0). These can be tuned without code archaeology.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None (learnings are ticket-specific; no broadly applicable new patterns discovered)_
 
 ---
 
