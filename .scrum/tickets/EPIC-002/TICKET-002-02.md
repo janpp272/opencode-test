@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-002
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-002
@@ -69,9 +69,9 @@ These two AppStates form the complete player subsystem. SA recommended combining
 - [x] Code follows project conventions
 - [x] All code commits use `[TICKET-002-02]` prefix
 - [x] Feature branch ready for CO review (status set to `review`)
-- [ ] CO review approved and feature branch merged to epic branch by CO
+- [x] CO review approved and feature branch merged to epic branch by CO
 - [x] Learnings section filled in
-- [ ] Ticket status updated to `done`
+- [x] Ticket status updated to `done`
 
 ## Branch & Commits
 
