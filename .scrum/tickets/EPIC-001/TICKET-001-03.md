@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-001
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 2
 ## Assigned To: DEV
 ## Sprint: SPRINT-001
@@ -43,7 +43,7 @@ Configure the Gradle build to produce a fat JAR (all dependencies bundled) that 
 - **SA consulted at refinement**: Not required
 - **Consultation trigger**: None — packaging is a well-understood concern, no architectural decisions
 - **SA guidance**: N/A — fat JAR approach already confirmed in ADR-002 (Linux executable = fat JAR, not native binary)
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — straightforward packaging, no architectural decisions
 
 ## Definition of Done
 
@@ -75,15 +75,22 @@ Configure the Gradle build to produce a fat JAR (all dependencies bundled) that 
 
 ### What worked well
 
-- _To be filled by DEV_
+- The `com.gradleup.shadow` plugin (v8.3.5) works cleanly with Gradle 8.5 — no compatibility issues
+- `mergeServiceFiles()` is essential for jME fat JARs since jME uses ServiceLoader patterns internally
+- The fat JAR at ~11MB includes all LWJGL native libraries automatically (1486 LWJGL entries)
+- Programmatic logging config via `LogManager.readConfiguration()` with a classpath resource is clean and portable
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- The `com.github.johnrengelman.shadow` plugin is unmaintained for Gradle 8.x; `com.gradleup.shadow` is the actively maintained fork — this distinction matters
+- jME's asset loader warnings (ogre, fbx, gltf loaders) are expected when those optional plugins aren't on the classpath — they are cosmetic, not errors
 
 ### For future reference
 
-- _To be filled by DEV_
+- Shadow plugin: use `com.gradleup.shadow` (not the old `johnrengelman` one) for Gradle 8+
+- Always use `mergeServiceFiles()` in shadowJar config when bundling jME — service descriptors must be merged, not overwritten
+- The `archiveClassifier.set("all")` produces `fps-game-0.1.0-SNAPSHOT-all.jar` alongside the regular slim JAR
+- logging.properties format string: `[%4$s] %3$s - %5$s%6$s%n` gives clean single-line output with level and logger name
 
 ### Promoted to KNOWLEDGE.md
 
