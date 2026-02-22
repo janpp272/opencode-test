@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-002
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-002
@@ -26,18 +26,18 @@ These two AppStates form the complete player subsystem. SA recommended combining
 
 ## Acceptance Criteria
 
-- [ ] **AC-01**: `PlayerInputState` exists at `src/main/java/com/fps/player/PlayerInputState.java` and extends `BaseAppState`
-- [ ] **AC-02**: `PlayerControlState` exists at `src/main/java/com/fps/player/PlayerControlState.java` and extends `BaseAppState`
-- [ ] **AC-03**: Input bindings use `InputManager.addMapping()` with named string constants — no hardcoded key checks in the update loop
-- [ ] **AC-04**: Movement speed and mouse sensitivity are defined as named constants (e.g., `MOVE_SPEED`, `MOUSE_SENSITIVITY`), not magic numbers
-- [ ] **AC-05**: Camera is positioned at eye height above the ground plane (first-person perspective)
-- [ ] **AC-06**: Mouse movement controls camera direction — horizontal movement rotates yaw, vertical movement tilts pitch
-- [ ] **AC-07**: Mouse cursor is captured (hidden and locked) during gameplay
-- [ ] **AC-08**: Pitch is clamped to prevent the camera from flipping upside down (~-89° to +89°)
-- [ ] **AC-09**: W moves forward (camera direction projected onto XZ plane), S moves backward, A strafes left, D strafes right
-- [ ] **AC-10**: Movement speed is constant (no acceleration/deceleration) and frame-rate independent (uses tpf)
-- [ ] **AC-11**: Player's vertical position stays constant at eye height — no flying or falling through the ground
-- [ ] **AC-12**: Both AppStates are registered with the application in `Main.simpleInitApp()` (PlayerInputState before PlayerControlState)
+- [x] **AC-01**: `PlayerInputState` exists at `src/main/java/com/fps/player/PlayerInputState.java` and extends `BaseAppState`
+- [x] **AC-02**: `PlayerControlState` exists at `src/main/java/com/fps/player/PlayerControlState.java` and extends `BaseAppState`
+- [x] **AC-03**: Input bindings use `InputManager.addMapping()` with named string constants — no hardcoded key checks in the update loop
+- [x] **AC-04**: Movement speed and mouse sensitivity are defined as named constants (e.g., `MOVE_SPEED`, `MOUSE_SENSITIVITY`), not magic numbers
+- [x] **AC-05**: Camera is positioned at eye height above the ground plane (first-person perspective)
+- [x] **AC-06**: Mouse movement controls camera direction — horizontal movement rotates yaw, vertical movement tilts pitch
+- [x] **AC-07**: Mouse cursor is captured (hidden and locked) during gameplay
+- [x] **AC-08**: Pitch is clamped to prevent the camera from flipping upside down (~-89° to +89°)
+- [x] **AC-09**: W moves forward (camera direction projected onto XZ plane), S moves backward, A strafes left, D strafes right
+- [x] **AC-10**: Movement speed is constant (no acceleration/deceleration) and frame-rate independent (uses tpf)
+- [x] **AC-11**: Player's vertical position stays constant at eye height — no flying or falling through the ground
+- [x] **AC-12**: Both AppStates are registered with the application in `Main.simpleInitApp()` (PlayerInputState before PlayerControlState)
 
 ## Technical Notes
 
@@ -59,18 +59,18 @@ These two AppStates form the complete player subsystem. SA recommended combining
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Multiple modules within com.fps.player, new patterns (AppState input/control split, custom FPS camera)
 - **SA guidance**: Combine PlayerInputState and PlayerControlState into a single ticket — they are not independently testable. Use named string constants for input mappings shared between the two states. Do NOT use FlyByCamera. Movement must be tpf-based. Project forward vector onto XZ plane for horizontal movement. Registration order: WorldState → PlayerInputState → PlayerControlState. See ADR-002.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed SA guidance from refinement (ADR-002) without deviation. No new libraries, patterns, or structural changes were introduced.
 
 ## Definition of Done
 
-- [ ] All acceptance criteria met
-- [ ] Tests written and passing
-- [ ] No regressions in existing tests
-- [ ] Code follows project conventions
-- [ ] All code commits use `[TICKET-002-02]` prefix
-- [ ] Feature branch ready for CO review (status set to `review`)
+- [x] All acceptance criteria met
+- [x] Tests written and passing
+- [x] No regressions in existing tests
+- [x] Code follows project conventions
+- [x] All code commits use `[TICKET-002-02]` prefix
+- [x] Feature branch ready for CO review (status set to `review`)
 - [ ] CO review approved and feature branch merged to epic branch by CO
-- [ ] Learnings section filled in
+- [x] Learnings section filled in
 - [ ] Ticket status updated to `done`
 
 ## Branch & Commits
@@ -91,15 +91,20 @@ These two AppStates form the complete player subsystem. SA recommended combining
 
 ### What worked well
 
-- _To be filled by DEV_
+- The input/control split worked cleanly: PlayerInputState owns mapping declarations and constants, PlayerControlState owns all listening and processing. The only coupling is through the `public static final` constants, which is intentional and clean.
+- Using an `ALL_MAPPINGS` array for bulk listener registration avoids listing every mapping individually in PlayerControlState — reduces duplication and keeps the two states in sync.
+- Diagonal movement normalization (normalize the combined direction vector before applying speed) was a simple addition that prevents the classic "strafe-running is faster" bug.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- jME's `MouseAxisTrigger` requires separate positive/negative mappings per axis (e.g., `LookLeft` vs `LookRight`), unlike key triggers which have a single mapping with press/release. This means 4 mouse mappings instead of 2, but it keeps the AnalogListener dispatch simple.
+- Pitch clamping needs to track cumulative angle separately rather than deriving it from the camera direction, because extracting pitch from a Quaternion is error-prone and can drift.
 
 ### For future reference
 
-- _To be filled by DEV_
+- When building custom camera controllers in jME, always use `cam.lookAtDirection(dir, up)` rather than setting direction/up separately — it ensures the camera's internal Quaternion stays consistent.
+- For yaw rotation, always rotate around world `UNIT_Y` (not the camera's up vector) to prevent roll accumulation.
+- The `EYE_HEIGHT` constant (1.7f) will need to be coordinated with any future character/physics system — extract to a shared constants class if multiple systems need it.
 
 ### Promoted to KNOWLEDGE.md
 
