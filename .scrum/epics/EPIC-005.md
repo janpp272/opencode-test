@@ -1,6 +1,6 @@
 # EPIC-005: Playable Map with Obstacles
 
-## Status: `draft`
+## Status: `refined`
 
 ## Stakeholder Request
 

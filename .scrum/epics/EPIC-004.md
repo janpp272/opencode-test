@@ -1,6 +1,6 @@
 # EPIC-004: Physics-Based Player Movement
 
-## Status: `draft`
+## Status: `refined`
 
 ## Stakeholder Request
 
