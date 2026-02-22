@@ -3,3 +3,4 @@
 | ADR | Title | Status | Date |
 |-----|-------|--------|------|
 | [ADR-001](ADR-001.md) | Two-Repository Git Submodule Architecture | `accepted` | 2026-02-22 |
+| [ADR-002](ADR-002.md) | jMonkeyEngine as 3D Game Engine | `accepted` | 2026-02-22 |
