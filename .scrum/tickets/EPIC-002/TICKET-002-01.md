@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-002
 ## Stakeholder Request: Build an FPS in the style of CS:GO — start with a player walking on a flat map and shooting (SR-001)
-## Status: `review`
+## Status: `done`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-002
@@ -50,15 +50,15 @@ Create the `WorldState` AppState in the `com.fps.world` package. This state sets
 
 ## Definition of Done
 
-- [ ] All acceptance criteria met
-- [ ] Tests written and passing
-- [ ] No regressions in existing tests
-- [ ] Code follows project conventions
-- [ ] All code commits use `[TICKET-002-01]` prefix
-- [ ] Feature branch ready for CO review (status set to `review`)
-- [ ] CO review approved and feature branch merged to epic branch by CO
-- [ ] Learnings section filled in
-- [ ] Ticket status updated to `done`
+- [x] All acceptance criteria met
+- [x] Tests written and passing
+- [x] No regressions in existing tests
+- [x] Code follows project conventions
+- [x] All code commits use `[TICKET-002-01]` prefix
+- [x] Feature branch ready for CO review (status set to `review`)
+- [x] CO review approved and feature branch merged to epic branch by CO
+- [x] Learnings section filled in
+- [x] Ticket status updated to `done`
 
 ## Branch & Commits
 
