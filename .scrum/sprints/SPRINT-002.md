@@ -1,6 +1,6 @@
 # SPRINT-002
 
-## Status: `active`
+## Status: `completed`
 ## Duration: 1 week
 ## Start Date: 2026-03-01
 ## End Date: 2026-03-07
@@ -21,8 +21,8 @@ Build the 3D world and player movement — after this sprint, the player can wal
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-002-01 | WorldState with Ground Plane, Lighting, Scene Objects | 3 | DEV | `backlog` | TICKET-001-02 (EPIC-001 complete) |
-| TICKET-002-02 | Player Input and First-Person Camera/Movement | 5 | DEV | `backlog` | TICKET-001-02, TICKET-002-01 (soft) |
+| TICKET-002-01 | WorldState with Ground Plane, Lighting, Scene Objects | 3 | DEV | `done` | TICKET-001-02 (EPIC-001 complete) |
+| TICKET-002-02 | Player Input and First-Person Camera/Movement | 5 | DEV | `done` | TICKET-001-02, TICKET-002-01 (soft) |
 
 **Total committed**: 8 story points
 
@@ -58,14 +58,16 @@ Build the 3D world and player movement — after this sprint, the player can wal
 ## Sprint Review
 
 ### Completed
-- _To be filled at sprint end_
+- TICKET-002-01: WorldState with Ground Plane — done
+- TICKET-002-02: Player Input and FPS Camera/Movement — done
+- EPIC-002: Accepted by PO, integrated to main by CO
 
 ### Not Completed
-- _To be filled at sprint end_
+- None — all tickets completed
 
 ### Velocity
 - **Planned**: 8 points
-- **Completed**: _TBD_
+- **Completed**: 8 points
 
 ## Retrospective
 

@@ -1,6 +1,6 @@
 # EPIC-003: Shooting Mechanic (Visual Only)
 
-## Status: `refined`
+## Status: `in-progress`
 
 <!-- Valid statuses: draft | refined | in-progress | review | accepted | rejected | done | cancelled -->
 
