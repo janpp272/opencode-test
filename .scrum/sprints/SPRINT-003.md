@@ -129,4 +129,30 @@ Implement shooting mechanic with visual muzzle flash — completing the PI-001 p
 
 ---
 
+## Post-Sprint Hotfix: CR-001 (S1 Blocker)
+
+**Date**: 2026-02-22 (post-PI-001 completion)
+
+| Field | Detail |
+|-------|--------|
+| **CR** | CR-001 |
+| **Severity** | S1 — Blocker |
+| **Issue** | Game crashes on launch — `ShootingState` loads `Effects/Explosion/flash.png`, a jME asset not included in project dependencies |
+| **Fix** | (Re-fix) Created a 1×1 white pixel texture programmatically, set via `mat.setTexture("Texture", tex)`. Original fix attempted `mat.setColor("Color", ...)` which `Particle.j3md` doesn't support. Also removed sprite sheet settings (`setImagesX/Y`). |
+| **Sprint impact** | None — sprint was already completed. Hotfix performed post-PI-001. |
+| **Integrated to main** | 2026-02-22 (initial: `806051f`, re-fix: `f2992ed`) |
+| **CO review** | Approved (two rounds — initial fix + re-fix) |
+| **PO verification** | Pending post-integration verification (S1 — within 4 hours) |
+
+### SM Observations
+
+- This bug originated from TICKET-003-01 (ShootingState implementation). The texture dependency was not caught during implementation, CO review, or PO acceptance.
+- **Re-fix required**: The initial hotfix used `mat.setColor("Color", ...)` which is not a valid parameter for `Particle.j3md`. This crashed the game with a different error (`IllegalArgumentException`). A re-fix was needed to create a programmatic 1×1 white texture instead. This highlights the lack of compile-time checking for jME material parameter names.
+- **Process gap identified**: No validation step exists to verify that all `loadTexture()`/`loadAsset()` calls reference assets available in the declared dependencies. This should be added as a CO review checklist item.
+- **Additional process gap**: The initial fix was not verified via `./run.sh` before integration. Future hotfixes should include a mandatory launch verification step before CO merges.
+- **Severity assessment**: S1 is correct — the game was completely unlaunchable with no workaround.
+- **Time to resolution**: Same day — hotfix implemented, reviewed, re-fixed, and integrated within a single session.
+
+---
+
 **Managed by**: SM
