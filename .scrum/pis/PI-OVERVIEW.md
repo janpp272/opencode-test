@@ -11,6 +11,7 @@ See [templates/pi.md](../templates/pi.md) for the PI template.
 
 | PI | Title | Status | Sprints | Goal |
 |----|-------|--------|---------|------|
+| PI-001 | Minimal Playable FPS Prototype | planning | _SM to plan_ | Walk on flat map + shoot (visual only) as Linux fat JAR |
 
 ---
 
