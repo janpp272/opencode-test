@@ -1,6 +1,6 @@
 # EPIC-001: Project Initialization & Application Shell
 
-## Status: `accepted`
+## Status: `done`
 
 <!-- Valid statuses: draft | refined | in-progress | review | accepted | rejected | done | cancelled -->
 
