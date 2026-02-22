@@ -1,6 +1,6 @@
 # SPRINT-001
 
-## Status: `active`
+## Status: `completed`
 ## Duration: 1 week
 ## Start Date: 2026-02-22
 ## End Date: 2026-02-28
@@ -21,9 +21,9 @@ Establish the project foundation: Gradle build system, application shell with jM
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-001-01 | Gradle Project Setup with jME Dependency | 3 | DEV | `backlog` | None |
-| TICKET-001-02 | Main Application Entry Point and Shell | 3 | DEV | `backlog` | TICKET-001-01 |
-| TICKET-001-03 | Fat JAR Packaging, Launcher Script, and Logging | 2 | DEV | `backlog` | TICKET-001-02 |
+| TICKET-001-01 | Gradle Project Setup with jME Dependency | 3 | DEV | `done` | None |
+| TICKET-001-02 | Main Application Entry Point and Shell | 3 | DEV | `done` | TICKET-001-01 |
+| TICKET-001-03 | Fat JAR Packaging, Launcher Script, and Logging | 2 | DEV | `done` | TICKET-001-02 |
 
 **Total committed**: 8 story points
 
@@ -59,14 +59,17 @@ Establish the project foundation: Gradle build system, application shell with jM
 ## Sprint Review
 
 ### Completed
-- _To be filled at sprint end_
+- TICKET-001-01: Gradle Project Setup — done
+- TICKET-001-02: Main Application Entry Point — done
+- TICKET-001-03: Fat JAR, Launcher, Logging — done
+- EPIC-001: Accepted by PO, integrated to main by CO
 
 ### Not Completed
-- _To be filled at sprint end_
+- None — all tickets completed
 
 ### Velocity
 - **Planned**: 8 points
-- **Completed**: _TBD_
+- **Completed**: 8 points
 
 ## Retrospective
 

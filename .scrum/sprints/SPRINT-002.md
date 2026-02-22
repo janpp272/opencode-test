@@ -1,6 +1,6 @@
 # SPRINT-002
 
-## Status: `planning`
+## Status: `active`
 ## Duration: 1 week
 ## Start Date: 2026-03-01
 ## End Date: 2026-03-07

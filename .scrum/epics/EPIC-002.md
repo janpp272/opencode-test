@@ -1,6 +1,6 @@
 # EPIC-002: 3D World & First-Person Camera with Player Movement
 
-## Status: `refined`
+## Status: `in-progress`
 
 <!-- Valid statuses: draft | refined | in-progress | review | accepted | rejected | done | cancelled -->
 
