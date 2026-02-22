@@ -127,8 +127,10 @@ ticket's Technical Notes section and consult SA to confirm the work cannot be de
    - Commit with `[TICKET-NNN-MM]` prefix for traceability (see [BRANCHING.md](BRANCHING.md))
 5. Test their own code:
    - Write unit tests for new functionality
-   - Run existing tests to ensure no regressions
-   - Verify all acceptance criteria are met
+   - Run `./gradlew check` from `game/` — all existing tests must pass, no regressions
+   - **Run the application** (`./gradlew run` or `java -jar` the fat JAR) to verify runtime behavior. Structural/reflective tests alone are insufficient — they cannot catch missing assets, runtime exceptions, or incorrect visual behavior.
+   - Verify all acceptance criteria are observably met in the running application
+   - DEV must confirm both test passage AND successful application launch before marking a ticket as `review`
 6. Update ticket status throughout implementation
 7. When done, set ticket status to `review` and notify CO that the feature branch is ready
 8. Address any feedback from CO during code review
@@ -167,13 +169,18 @@ See [BOUNDARIES.md](BOUNDARIES.md) for the full rules.
    - Delete completed branches after integration
    - Propagate `main` changes to active epic branches
 2. **Code review** (non-functional):
+   - **Run all tests** before reviewing: `./gradlew check` from `game/` must pass. If tests fail, send the branch back to DEV immediately.
    - Review code on **feature branches** before merging to epic branch
    - Check for cleanliness and consistency
    - Check for missing files, imports, or dead code
    - Verify test coverage exists (not test correctness)
+   - **Verify asset paths**: Cross-reference every `loadTexture()`/`loadAsset()` call against project dependencies (see KL-012)
    - Ensure naming conventions and code style are followed
    - Flag but do not fix functionality issues (send back to DEV)
    - Create review documents in `.scrum/reviews/` (for both epic and hotfix reviews)
+3. **Integration verification**:
+   - After merging to `game/main`, run `./gradlew check` AND launch the application to verify no breakage
+   - Create version tags after integration (see [BRANCHING.md](BRANCHING.md) Release Tagging section)
 3. **Repo configuration maintenance**:
    - Maintain `.gitignore`, linting configs, editor configs, pre-commit hooks
    - Review CI/CD configurations during code review (CI/CD files are source code

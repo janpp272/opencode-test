@@ -165,10 +165,12 @@ The stakeholder (you) provides a request or idea. This is the raw input.
 3. DEV creates a feature branch in `game/`: `ticket/EPIC-<NNN>-<MM>` from `epic/EPIC-<NNN>`
 4. DEV implements the ticket requirements (working in `game/`)
 5. DEV commits code changes in `game/` with the `[TICKET-<NNN>-<MM>]` prefix (see [BRANCHING.md](BRANCHING.md) commit conventions)
-6. DEV writes tests and verifies their own code (running `./gradlew check` from `game/`)
+6. DEV writes tests and verifies their own code:
+   - Run `./gradlew check` from `game/` — all tests must pass
+   - Run the application (`./gradlew run` or `java -jar` the fat JAR) to verify runtime behavior. Structural/reflective tests alone are insufficient — they cannot catch missing assets, runtime exceptions, or incorrect visual behavior. DEV must confirm the application launches and the ticket's acceptance criteria are observably met.
 7. DEV fills in the ticket's Learnings section and commits to the outer repo with `[scrum][DEV]` prefix
 8. DEV updates the ticket status to `review`
-9. DEV notifies CO that the feature branch is ready for review
+9. DEV notifies CO that the feature branch is ready for review, confirming that all tests pass and the application runs correctly
 10. DEV may consult SA for architectural questions during implementation
 
 **Note on re-estimation**: If during implementation DEV discovers the ticket is
@@ -186,17 +188,20 @@ is nearly complete.
 > **Ownership**: CO reviews code quality on feature branches. CO never modifies source code — issues are sent back to DEV.
 
 1. CO reviews submitted changes on the **feature branch** (not yet merged to epic branch)
-2. CO checks for:
+2. CO **runs all tests** on the feature branch before beginning the review:
+   - Run `./gradlew check` from `game/` — all tests must pass. If tests fail, CO sends the branch back to DEV immediately without proceeding to the review checklist.
+3. CO checks for:
    - Code cleanliness and consistency
    - Adherence to project conventions
    - No missing files, imports, or dead code
    - Proper test coverage exists (not functional correctness — that's DEV's job)
+   - **Asset path verification**: Every `loadTexture()`, `loadModel()`, or `loadAsset()` call references an asset that is either bundled in the project or available via a declared dependency in `build.gradle.kts` (see KL-012)
    - **Learnings verification**: DEV has filled in the ticket's Learnings section (not blank or template-only)
    - **SA consultation verification**: If the ticket touches multiple modules or introduces new patterns/libraries, the SA Consultation Record in the ticket must be filled in. If it's blank and the change warrants consultation, CO sends the ticket back to DEV to consult SA first.
-3. CO creates a review document in `.scrum/reviews/` — **one review document per ticket branch** (file naming: `TICKET-NNN-MM-review.md`)
-4. If changes are needed, CO sends feedback to DEV; DEV fixes on the feature branch; repeat
-5. Once approved, **CO merges the feature branch into the epic branch**
-6. CO fills in the review document's Learnings section
+4. CO creates a review document in `.scrum/reviews/` — **one review document per ticket branch** (file naming: `TICKET-NNN-MM-review.md`)
+5. If changes are needed, CO sends feedback to DEV; DEV fixes on the feature branch; repeat
+6. Once approved, **CO merges the feature branch into the epic branch**
+7. CO fills in the review document's Learnings section
 
 ### Stage 7: PO Acceptance (PO)
 
@@ -225,10 +230,13 @@ is nearly complete.
 > **Ownership**: CO integrates accepted epic branches into `main`.
 
 1. CO integrates the epic branch into `game/main` using a `[merge]` commit
-2. CO verifies `game/main` is in a clean state after integration (tests pass, no breakage)
-3. CO deletes the epic branch in `game/`
-4. CO propagates `game/main` changes to any other active epic branches to keep them current
-5. CO updates the submodule pointer in the outer repo (`eng/`):
+2. CO verifies `game/main` is in a clean state after integration:
+   - Run `./gradlew check` from `game/` — all tests must pass
+   - Run the application (`./gradlew run` or `java -jar` the fat JAR) to verify it launches without errors. If the application crashes or tests fail, CO does **not** proceed — see Rollback Process below.
+3. CO creates a version tag on the merge commit (see [BRANCHING.md](BRANCHING.md) Release Tagging section)
+4. CO deletes the epic branch in `game/`
+5. CO propagates `game/main` changes to any other active epic branches to keep them current
+6. CO updates the submodule pointer in the outer repo (`eng/`):
    ```bash
    cd /path/to/eng
    git add game
