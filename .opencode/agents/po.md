@@ -41,8 +41,8 @@ When the stakeholder provides a feature request:
 6. Notify @sm to begin refinement
 
 When the stakeholder reports a bug:
-1. Analyze the issue and assign severity (S1-S4)
-2. Create CR/bug report in `.scrum/cr-bugs/`
+1. **FIRST: Create CR/bug report** in `.scrum/cr-bugs/` with initial severity estimate — this MUST happen before any investigation (KL-024)
+2. Analyze the issue and refine severity if needed
 3. For S1/S2: Check DEV availability in current sprint, assign directly, notify @co for hotfix branch, notify @sm of sprint impact
 4. For S3/S4: Hand to @sm for estimation and scheduling
 

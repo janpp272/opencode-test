@@ -298,6 +298,33 @@ After the second KL-001 violation (PO orchestrating sprint execution), the stake
 
 **Rule**: Every agent reads BOUNDARIES.md before accepting work. Every handoff is verified from both sides. Violations are refused and escalated immediately.
 
+### KL-024: PO must create CR/bug report BEFORE investigating — artifact-first protocol
+
+**Source**: Stakeholder correction during CR-003 handling (2026-02-23)
+**Date**: 2026-02-23
+
+When the stakeholder reported that player movement was non-functional, PO immediately launched an investigation (reading source code, analyzing root cause, identifying affected lines) without first creating a CR/bug report. This violated the correct protocol:
+
+**Correct sequence**:
+1. Stakeholder reports bug → **PO creates CR** in `.scrum/cr-bugs/` with initial severity estimate
+2. CR exists as a formal artifact → investigation/analysis happens within the CR's context
+3. Severity confirmed/updated after analysis → route per HOTFIX-WORKFLOW.md
+4. DEV implements fix → CO reviews → integration
+
+**What went wrong**:
+- PO jumped to step 2 (investigation) without step 1 (CR creation)
+- Investigation results had no artifact trail — they existed only in chat context
+- Severity was assessed informally without being recorded
+- The analysis was done outside the formal CR workflow
+
+**Why this matters**:
+- Without a CR artifact, there's no formal record of when the bug was reported, who reported it, or what severity was assigned
+- Other roles (SM, CO) have no visibility into the issue until the CR exists
+- The investigation results need to be re-documented in the CR anyway — doing investigation first creates duplicate work
+- It breaks the audit trail: the CR should contain the full history from report to resolution
+
+**Rule**: When a stakeholder reports a bug, PO's FIRST action is always to create the CR/bug report with an initial severity estimate. Investigation, root cause analysis, and routing happen AFTER the artifact exists. The CR is the single source of truth for the issue's lifecycle.
+
 ### KL-002: Scrum artifacts on main are invisible to code branches — solved by submodule split
 
 **Source**: Repository restructuring (prior project iteration)
