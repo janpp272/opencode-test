@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-010
 ## Stakeholder Request: Move debug info to a toggle with F5 — default would be invisible
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-004-02
 
 ## Traceability
@@ -59,7 +59,7 @@ Create a `DebugState` AppState in `com.fps.core` that provides an F5 key toggle 
 - **SA consulted at refinement**: Yes (as part of PI-004 consultation)
 - **Consultation trigger**: New AppState (`DebugState`), new capability (debug toggle)
 - **SA guidance**: Feasible and trivial. `DebugState` in `com.fps.core`, F5 toggle, `setDisplayStatView(false)` + `setDisplayFps(false)` in init. No ADR needed — follows established AppState patterns.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — followed established BaseAppState pattern per SA guidance at refinement. No new libraries, patterns, or structural changes introduced.
 
 ## Definition of Done
 
@@ -91,19 +91,22 @@ Create a `DebugState` AppState in `com.fps.core` that provides an F5 key toggle 
 
 ### What worked well
 
-- _To be filled after implementation_
+- The BaseAppState pattern (KL-010) made this very straightforward — symmetric initialize/cleanup with input mapping registration/removal follows the exact same pattern as PlayerInputState.
+- The `ActionListener` as a field instance (rather than anonymous class) makes cleanup clean — the same reference is passed to both `addListener` and `removeListener`.
+- Structural/reflective tests (KL-005) cover all acceptance criteria without needing a display context.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Nothing unexpected — this was a well-scoped, self-contained ticket with clear acceptance criteria and no cross-dependencies.
 
 ### For future reference
 
-- _To be filled after implementation_
+- When toggling multiple debug visualizations together, storing a single `boolean debugVisible` flag and applying it to all toggles keeps the state consistent. If future debug features are added (e.g., navmesh overlay, AI debug), they should read from the same flag in DebugState.
+- `SimpleApplication` auto-registers `StatsAppState` — we don't need to manage it, just call `setDisplayStatView()`/`setDisplayFps()` on the app itself.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None_ (patterns used are already documented in KL-005, KL-010)
 
 ---
 
