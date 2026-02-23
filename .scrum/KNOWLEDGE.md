@@ -173,6 +173,22 @@ When mapping mouse Y-axis movement to pitch:
 
 **Rule**: Always verify 3D rotation axis conventions by manual testing. Do not assume sign direction from Javadoc alone — test with the actual application.
 
+### KL-022: HUD geometry z-ordering and Quad + Unshaded.j3md for 2D overlays
+
+**Source**: TICKET-008-02 (SPRINT-003-03)
+**Date**: 2026-04-21
+
+When rendering HUD elements on jME's `guiNode`, use `Quad` geometry with `Unshaded.j3md` material for backgrounds and `BitmapText` for labels. Key z-ordering convention:
+
+1. **Backgrounds at z=1**: `Quad` geometry for slot backgrounds positioned at z=1 in `setLocalTranslation(x, y, 1)`
+2. **Text overlays at z=2**: `BitmapText` labels for slot numbers and item names at z=2
+
+This avoids z-fighting between overlapping 2D elements on the `guiNode`. `Unshaded.j3md` is correct for HUD geometry — 2D overlays should not respond to 3D scene lighting (use `Lighting.j3md` only for 3D scene objects per KL-020).
+
+For horizontal slot layouts, center formula: `totalWidth = slotCount * slotWidth + (slotCount - 1) * gap`, `startX = screenWidth / 2 - totalWidth / 2`.
+
+**Rule**: Always use explicit z-values for layered HUD elements to prevent z-fighting. Use `Unshaded.j3md` for all HUD geometry.
+
 ---
 
 ## Code Quality & Integration (CO)

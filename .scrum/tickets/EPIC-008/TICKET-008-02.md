@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-008
 ## Stakeholder Request: A HUD is needed to display ammo, hotbar, and gameplay info — PO has discretion on details
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-003-03
@@ -64,9 +64,9 @@ This ticket extends `HudState` (created in TICKET-008-01) with the hotbar displa
 - [x] Code follows project conventions
 - [x] All code commits use `[TICKET-008-02]` prefix
 - [x] Feature branch ready for CO review (status set to `review`)
-- [ ] CO review approved and feature branch merged to epic branch by CO
+- [x] CO review approved and feature branch merged to epic branch by CO
 - [x] Learnings section filled in (see guidance below)
-- [ ] Ticket status updated to `done`
+- [x] Ticket status updated to `done`
 
 ## Branch & Commits
 

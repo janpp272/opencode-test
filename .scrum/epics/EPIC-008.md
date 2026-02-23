@@ -1,6 +1,6 @@
 # EPIC-008: Heads-Up Display (HUD)
 
-## Status: `in-progress`
+## Status: `done`
 
 ## Stakeholder Request
 
@@ -18,34 +18,34 @@ Without a HUD, the ammo and reload system introduced in EPIC-007 is invisible to
 
 ### Must Have (P1)
 
-- [ ] **REQ-008-01**: `HudState` AppState in package `com.fps.hud` renders the HUD overlay
+- [x] **REQ-008-01**: `HudState` AppState in package `com.fps.hud` renders the HUD overlay
   - **Test**: `HudState` extends `BaseAppState`; it attaches HUD elements to the application's `guiNode` on initialization and detaches them on cleanup
-- [ ] **REQ-008-02**: Crosshair displayed at the center of the screen
+- [x] **REQ-008-02**: Crosshair displayed at the center of the screen
   - **Test**: A crosshair element (text "+" or small geometry) is visible at `(screenWidth/2, screenHeight/2)`; it remains centered if the window is resized
-- [ ] **REQ-008-03**: Ammo counter displayed on screen showing current magazine and reserve ammo
+- [x] **REQ-008-03**: Ammo counter displayed on screen showing current magazine and reserve ammo
   - **Test**: When a weapon is active, text in the format "10 / 90" (magazine / reserve) is visible on screen; the values update in real-time as the player fires and reloads
-- [ ] **REQ-008-04**: Ammo counter hidden or shows placeholder when no weapon is active
+- [x] **REQ-008-04**: Ammo counter hidden or shows placeholder when no weapon is active
   - **Test**: When the active hotbar slot is empty (no weapon equipped), the ammo counter either disappears or displays a placeholder (e.g., "-- / --")
-- [ ] **REQ-008-05**: Hotbar display showing 9 slots at the bottom-center of the screen
+- [x] **REQ-008-05**: Hotbar display showing 9 slots at the bottom-center of the screen
   - **Test**: 9 visually distinct slot elements are rendered horizontally at the bottom-center; each slot shows its number (1-9); slots containing items show the item name; empty slots are visually distinct from occupied slots
-- [ ] **REQ-008-06**: Active hotbar slot is visually highlighted
+- [x] **REQ-008-06**: Active hotbar slot is visually highlighted
   - **Test**: The currently active slot has a different background color or border from inactive slots; switching slots (via number keys or scroll wheel) updates the highlight immediately
-- [ ] **REQ-008-07**: Reload indicator appears during weapon reload
+- [x] **REQ-008-07**: Reload indicator appears during weapon reload
   - **Test**: When `WeaponState`'s active weapon `isReloading()` returns true, a "RELOADING..." text or visual indicator appears on screen; when reload completes, it disappears
-- [ ] **REQ-008-08**: `HudState` is registered in `Main.simpleInitApp()` as the last custom AppState (after `WeaponState`)
+- [x] **REQ-008-08**: `HudState` is registered in `Main.simpleInitApp()` as the last custom AppState (after `WeaponState`)
   - **Test**: In `Main.java`, `HudState` registration appears after all other custom AppState registrations
-- [ ] **REQ-008-09**: `HudState` reads state from `InventoryState` and `WeaponState` — it contains no gameplay logic
+- [x] **REQ-008-09**: `HudState` reads state from `InventoryState` and `WeaponState` — it contains no gameplay logic
   - **Test**: `HudState` does not modify `Inventory`, `Weapon`, or any gameplay state; it only calls getter methods (`getActiveSlot()`, `getMagazineAmmo()`, `isReloading()`, etc.) to update display elements
-- [ ] **REQ-008-10**: HUD uses jME's `guiNode` with `BitmapText` and/or basic geometry — no external UI framework (no Nifty)
+- [x] **REQ-008-10**: HUD uses jME's `guiNode` with `BitmapText` and/or basic geometry — no external UI framework (no Nifty)
   - **Test**: `HudState` does not import any Nifty classes; all HUD elements are `BitmapText` or `Geometry` attached to the `guiNode`; no XML layout files exist
-- [ ] **REQ-008-11**: `HudState` cleans up all HUD elements from `guiNode` in `cleanup()`
+- [x] **REQ-008-11**: `HudState` cleans up all HUD elements from `guiNode` in `cleanup()`
   - **Test**: After `HudState.cleanup()` runs, no HUD elements remain on the `guiNode`
 
 ### Should Have (P2)
 
-- [ ] **REQ-008-12**: HUD elements use distinct colors/positioning to be clearly readable against the game scene
+- [x] **REQ-008-12**: HUD elements use distinct colors/positioning to be clearly readable against the game scene
   - **Test**: Ammo counter, hotbar, and reload indicator are positioned to avoid overlapping each other and use colors (e.g., white text, semi-transparent backgrounds) that are legible against the game's outdoor scene
-- [ ] **REQ-008-13**: Ammo counter changes color or flashes when magazine is low (e.g., 3 or fewer rounds)
+- [x] **REQ-008-13**: Ammo counter changes color or flashes when magazine is low (e.g., 3 or fewer rounds)
   - **Test**: When magazine ammo drops to 3 or below, the ammo counter text changes to a warning color (e.g., red or orange)
 
 ### Could Have (P3)
@@ -89,8 +89,8 @@ Without a HUD, the ammo and reload system introduced in EPIC-007 is invisible to
 
 | Dependency | Direction | Nature | Status |
 |-----------|-----------|--------|--------|
-| EPIC-006 | blocks this epic | HUD reads `InventoryState.getInventory()` for hotbar slot data | pending |
-| EPIC-007 | blocks this epic | HUD reads `WeaponState.getActiveWeapon()` for ammo and reload state | pending |
+| EPIC-006 | blocks this epic | HUD reads `InventoryState.getInventory()` for hotbar slot data | resolved |
+| EPIC-007 | blocks this epic | HUD reads `WeaponState.getActiveWeapon()` for ammo and reload state | resolved |
 | PI-001 + PI-002 | blocks this epic | Core application, player states, map must exist | resolved |
 
 ### External Dependencies
@@ -126,19 +126,23 @@ Without a HUD, the ammo and reload system introduced in EPIC-007 is invisible to
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- Stakeholder said "I trust your judgement on HUD details" — this gave PO freedom to define all 14 requirements without back-and-forth. Having SA validate the technical approach (guiNode vs Nifty, single vs split state) was essential to converting that freedom into well-scoped requirements.
+- REQ-008-13 (low-ammo warning color) was added during SA consultation as P2, not from the original stakeholder request. SA identified it as actionable visual feedback that complements the ammo counter. Good example of SA adding value during refinement.
+- P3 requirement (reload progress bar) was correctly deferred — prototype quality HUD doesn't need it, and the text-based "RELOADING..." indicator satisfies the core need.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- Two-ticket split (core HUD + hotbar) mapped cleanly to the natural complexity boundary. TICKET-008-01 (3 pts) handled text-based elements; TICKET-008-02 (5 pts) handled geometry-based elements. No overlap, no gaps.
+- "Pure read-only consumer" constraint from SA made the HUD completely decoupled from gameplay logic. This simplified both implementation and testing — no need to test state mutation side effects.
+- WeaponState needed a `getActiveWeapon()` public getter that didn't exist. This was a minor cross-epic dependency discovered during implementation. Future epics should audit public API availability during refinement, not implementation.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- No stakeholder escalations needed. The "trust your judgement" delegation worked well because PO + SA produced comprehensive requirements before DEV started.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- KL-022: HUD geometry z-ordering (backgrounds at z=1, text at z=2) and Quad + Unshaded.j3md pattern for 2D overlays
 
 ---
 
