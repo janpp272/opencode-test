@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-012
 ## Stakeholder Request: Spawn one enemy in close proximity that walks in a circle to demonstrate movement
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-005-02
@@ -69,7 +69,7 @@ The patrol circle center is at the enemy's spawn position (P2, REQ-012-13).
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: New AppState (`EnemyState`), integration of new packages (`com.fps.character`, `com.fps.enemy`), `Main.java` modification
 - **SA guidance**: `BaseAppState` in `com.fps.enemy` (KL-010). AppState creates entity and attaches Controls — does not contain per-entity logic (ADR-008). Registration after WeaponState, before HudState — confirmed correct. No physics cleanup needed since no physics body. Spawn position must clear patrol radius from walls.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — no new libraries, patterns, or structural changes beyond what was already approved in ADR-008. Implementation followed all SA guidance from refinement.
 
 ## Definition of Done
 
@@ -101,15 +101,18 @@ The patrol circle center is at the enemy's spawn position (P2, REQ-012-13).
 
 ### What worked well
 
-- _To be filled by DEV_
+- The integration was straightforward because the three dependency tickets (TICKET-011-01, TICKET-011-02, TICKET-012-01) had clean, well-documented APIs. BlockCharacterFactory returns a Node, WalkAnimationControl has a simple `setWalking(true)` toggle, and CirclePatrolControl accepts a center Vector3f. The integration code in EnemyState is only ~20 lines of meaningful logic.
+- The BaseAppState pattern (KL-010) with symmetric `initialize()`/`cleanup()` made the lifecycle management predictable. The cleanup pattern (remove all controls, detach from parent) was simple because there's no physics body to clean up (contrast with KL-019).
+- Accessing rootNode via `app.getViewPort().getScenes().get(0)` works cleanly — this is the standard jME pattern for AppStates that need to attach to the scene graph.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Structural tests that check source for the absence of class names (e.g., `assertFalse(content.contains("BetterCharacterControl"))`) can fail on Javadoc comments that mention those names for documentation purposes. The EnemyState Javadoc initially mentioned "BetterCharacterControl" and "RigidBodyControl" to explain that the enemy has no physics body, which caused two test failures. Fixed by rephrasing the Javadoc to say "no physics controls" without naming the specific classes.
 
 ### For future reference
 
-- _To be filled by DEV_
+- When writing "does not contain" structural tests on source files, be aware that Javadoc comments are part of the source text. Either (a) avoid mentioning forbidden class names in documentation, or (b) make the test smarter (e.g., check only non-comment lines, or check for import statements specifically). Option (a) is simpler and was used here.
+- The `app.getViewPort().getScenes().get(0)` cast to Node is the standard way to get rootNode in a BaseAppState that doesn't have direct access to `rootNode`. This is safe because SimpleApplication always adds rootNode as the first scene in the default viewport.
 
 ### Promoted to KNOWLEDGE.md
 
