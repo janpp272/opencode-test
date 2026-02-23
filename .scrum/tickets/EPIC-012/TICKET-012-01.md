@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-012
 ## Stakeholder Request: Spawn one enemy that walks in a circle to demonstrate movement
-## Status: `review`
+## Status: `done`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-005-02
