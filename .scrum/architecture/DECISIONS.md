@@ -8,3 +8,4 @@
 | [ADR-004](ADR-004.md) | Bullet Physics Integration Strategy | `accepted` | 2026-02-23 |
 | [ADR-005](ADR-005.md) | Inventory & Item Data Model Architecture | `accepted` | 2026-02-23 |
 | [ADR-006](ADR-006.md) | Weapon System Architecture & ShootingState Replacement | `accepted` | 2026-02-23 |
+| [ADR-007](ADR-007.md) | Player Movement State Machine | `accepted` | 2026-02-23 |
