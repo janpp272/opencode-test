@@ -89,6 +89,36 @@ If a feature is too large for one PI:
 2. Cross-PI dependencies are documented in both PI documents
 3. The feature's epic(s) may span PIs, with sprint-level ticket tracking continuing normally
 
+## Sprint Naming Convention
+
+Sprints use **PI-scoped sequential naming**:
+
+```
+SPRINT-<PI_NUMBER>-<SEQUENTIAL>
+```
+
+| Component | Meaning | Format |
+|-----------|---------|--------|
+| `PI_NUMBER` | Which PI this sprint belongs to | Zero-padded 3-digit (e.g., `001`, `002`) |
+| `SEQUENTIAL` | Sprint sequence within the PI | Zero-padded 2-digit (e.g., `01`, `02`, `03`) |
+
+**Examples**:
+
+| Sprint | Meaning |
+|--------|---------|
+| `SPRINT-001-01` | PI-001, Sprint 1 |
+| `SPRINT-001-02` | PI-001, Sprint 2 |
+| `SPRINT-001-03` | PI-001, Sprint 3 |
+| `SPRINT-002-01` | PI-002, Sprint 1 |
+| `SPRINT-002-02` | PI-002, Sprint 2 |
+
+**Rationale**: Global sequential sprint numbers (SPRINT-001, SPRINT-002, ...) lose
+context about which PI they belong to. PI-scoped naming makes the relationship
+immediately obvious — you can tell which PI a sprint belongs to from its name alone.
+
+**File naming**: Sprint files follow the same convention:
+`.scrum/sprints/SPRINT-<PI>-<SEQ>.md`
+
 ## File Organization
 
 ```

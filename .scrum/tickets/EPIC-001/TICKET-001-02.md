@@ -5,7 +5,7 @@
 ## Status: `done`
 ## Story Points: 3
 ## Assigned To: DEV
-## Sprint: SPRINT-001
+## Sprint: SPRINT-001-01
 
 ## Traceability
 

@@ -83,7 +83,7 @@ Each entry follows this format:
 ```
 ### KL-NNN: <Short Title>
 
-**Source**: <artifact reference, e.g., TICKET-001-03, SPRINT-002, CR-005>
+**Source**: <artifact reference, e.g., TICKET-001-03, SPRINT-001-02, CR-005>
 **Date**: YYYY-MM-DD
 
 <Description: what happened, what was learned, what to do differently>

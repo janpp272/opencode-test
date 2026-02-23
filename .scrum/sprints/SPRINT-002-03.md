@@ -1,4 +1,4 @@
-# SPRINT-006
+# SPRINT-002-03
 
 ## Status: `planning`
 ## Duration: 1 week
@@ -35,7 +35,7 @@ Complete the playable map — add a building, obstacles, and outdoor lighting to
 
 ## Notes
 
-- TICKET-005-02 (building) and TICKET-005-03 (obstacles) are independent of each other — both depend on TICKET-005-01 from SPRINT-005. They can be implemented in either order.
+- TICKET-005-02 (building) and TICKET-005-03 (obstacles) are independent of each other — both depend on TICKET-005-01 from SPRINT-002-02. They can be implemented in either order.
 - TICKET-005-04 (lighting) has a soft dependency on 005-02 and 005-03 — it should be done last so all geometry exists for color differentiation. However, it can technically be done earlier since colors can be adjusted when new geometry is added.
 - Recommended implementation order: TICKET-005-02 → TICKET-005-03 → TICKET-005-04 (building first provides the most complex collision test, obstacles add variety, lighting polishes everything at the end).
 

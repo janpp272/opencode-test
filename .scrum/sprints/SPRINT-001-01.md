@@ -1,4 +1,4 @@
-# SPRINT-001
+# SPRINT-001-01
 
 ## Status: `completed`
 ## Duration: 1 week

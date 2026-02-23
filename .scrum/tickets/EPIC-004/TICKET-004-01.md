@@ -2,10 +2,10 @@
 
 ## Epic: EPIC-004
 ## Stakeholder Request: The player needs physics-based movement with gravity, collision, and jumping on a map with real obstacles
-## Status: `review`
+## Status: `done`
 ## Story Points: 3
 ## Assigned To: DEV
-## Sprint: SPRINT-004
+## Sprint: SPRINT-002-01
 
 ## Traceability
 
@@ -95,7 +95,7 @@ The AppState registration order in Main must be updated to: `BulletAppState` →
 
 ### Promoted to KNOWLEDGE.md
 
-- _Recommend promoting the jme3-jbullet finding as a new KL entry — it will affect all future Bullet-related tickets._
+- **KL-016**: jME 3.4+ uses `jme3-jbullet`, not `jme3-bullet` + `jme3-bullet-native`
 
 ---
 

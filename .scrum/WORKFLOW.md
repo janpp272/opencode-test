@@ -146,7 +146,7 @@ The stakeholder (you) provides a request or idea. This is the raw input.
 4. For each ticket, SM creates `.scrum/tickets/EPIC-<NNN>/TICKET-<NNN>-<MM>.md`
 5. SM writes ticket description, acceptance criteria, and story point estimate
 6. SM may consult SA for technical feasibility and DEV for effort sanity-check
-7. SM assigns tickets to sprints in `.scrum/sprints/SPRINT-<NNN>.md`
+7. SM assigns tickets to sprints in `.scrum/sprints/SPRINT-<PI>-<SEQ>.md` (see [PI-FRAMEWORK.md](PI-FRAMEWORK.md) Sprint Naming Convention)
 8. SM notifies CO to create the epic branch
 
 ### Stage 4: Branch Setup (CO)
@@ -471,7 +471,7 @@ eng/                               # Outer repo (always on main)
         TICKET-001-01.md           # Tickets for epic 001
         TICKET-001-02.md
     sprints/
-      SPRINT-001.md                # Sprint planning and tracking
+      SPRINT-001-01.md              # Sprint planning and tracking
     templates/
       epic.md                      # Epic template (PO uses this)
       ticket.md                    # Ticket template (SM uses this)

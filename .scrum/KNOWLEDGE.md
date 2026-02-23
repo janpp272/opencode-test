@@ -34,7 +34,7 @@ _Learnings about estimation accuracy, sprint planning, capacity, and process._
 
 ### KL-003: Merging tightly-coupled tickets improves testability
 
-**Source**: SPRINT-002 refinement (SA recommendation)
+**Source**: SPRINT-001-02 refinement (SA recommendation)
 **Date**: 2026-02-22
 
 Originally TICKET-002-02 (PlayerInputState) and TICKET-002-03 (PlayerControlState) were separate tickets. SA recommended merging them because input declarations without listeners produce no observable behavior — they're not independently testable. The architectural boundary is at the package level (`com.fps.player`), not between the two classes. Merging them into a single 5-point ticket was the right call.
@@ -49,7 +49,7 @@ _Learnings about implementation approaches, gotchas, patterns that work._
 
 ### KL-004: Gradle shadow plugin — use `com.gradleup.shadow`
 
-**Source**: TICKET-001-03 (SPRINT-001)
+**Source**: TICKET-001-03 (SPRINT-001-01)
 **Date**: 2026-02-22
 
 The old `com.github.johnrengelman.shadow` plugin is unmaintained. Use `com.gradleup.shadow` v8.3.5+ for fat JAR packaging. Also, `java.toolchain` approach fails without auto-provisioning — use `sourceCompatibility`/`targetCompatibility` for Java 17 instead.
@@ -65,21 +65,21 @@ jME requires a display context for runtime tests. All tests should be structural
 
 ### KL-006: jME ParticleEmitter on-demand burst pattern
 
-**Source**: TICKET-003-01 (SPRINT-003)
+**Source**: TICKET-003-01 (SPRINT-001-03)
 **Date**: 2026-03-10
 
 For on-demand visual effects (muzzle flash, impact sparks), use: `emitter.setParticlesPerSec(0)` to disable auto-emission, then call `emitter.emitAllParticles()` to trigger manually. The emitter is created once and reused — no GC pressure from per-event instantiation.
 
 ### KL-007: Camera-following Node pattern
 
-**Source**: TICKET-003-01 (SPRINT-003)
+**Source**: TICKET-003-01 (SPRINT-001-03)
 **Date**: 2026-03-10
 
 To position 3D elements relative to the camera (muzzle flash, future weapon model, crosshair geometry), create a Node, attach it to the scene, and reposition it every frame in `update()` using `cam.getLocation()`, `cam.getDirection()`, `cam.getUp()`, and `cam.getLeft()` offsets.
 
 ### KL-008: jME AudioNode — Buffer vs Stream, playInstance vs play
 
-**Source**: TICKET-003-02 (SPRINT-003)
+**Source**: TICKET-003-02 (SPRINT-001-03)
 **Date**: 2026-03-10
 
 - `AudioData.DataType.Buffer` — loads entire sound into memory. Use for short effects (<1s).
@@ -90,10 +90,37 @@ To position 3D elements relative to the camera (muzzle flash, future weapon mode
 
 ### KL-009: Generating placeholder audio with Python3
 
-**Source**: TICKET-003-02 (SPRINT-003)
+**Source**: TICKET-003-02 (SPRINT-001-03)
 **Date**: 2026-03-10
 
 Use Python3's built-in `wave` module to generate minimal placeholder WAV files: `wave.open(path, 'wb')` with a sine wave byte array. Results in tiny files (~1.3KB for 80ms mono 16-bit) that are valid and usable by jME's AudioNode.
+
+### KL-016: jME 3.4+ uses `jme3-jbullet`, not `jme3-bullet` + `jme3-bullet-native`
+
+**Source**: TICKET-004-01 (SPRINT-002-01)
+**Date**: 2026-03-15
+
+The `jme3-bullet` and `jme3-bullet-native` artifacts were discontinued after jME 3.3.2. For jME 3.4+ (including 3.6.1-stable), the maintained Bullet physics module is `jme3-jbullet` — a pure-Java Bullet implementation. It provides the identical API: `BulletAppState`, `PhysicsSpace`, `BetterCharacterControl`, `RigidBodyControl` all live in `com.jme3.bullet.*`. Only the dependency artifact name differs. Use `implementation("org.jmonkeyengine:jme3-jbullet:$jmeVersion")` in build.gradle.kts.
+
+**Rule**: For jME 3.4+, always use `jme3-jbullet`. Do not reference `jme3-bullet` or `jme3-bullet-native`.
+
+### KL-017: BetterCharacterControl.warp() required alongside setLocalTranslation() for spawn positioning
+
+**Source**: TICKET-004-02 (SPRINT-002-01)
+**Date**: 2026-03-17
+
+When positioning a player node with `BetterCharacterControl`, calling `node.setLocalTranslation()` only positions the scene graph node — the physics body starts at the origin. You must also call `characterControl.warp(position)` to teleport the physics body. Both calls are needed for correct spawn positioning. This applies to initial spawn, respawn, and any teleportation.
+
+**Rule**: Always call both `setLocalTranslation()` and `warp()` when positioning a `BetterCharacterControl` node.
+
+### KL-018: BetterCharacterControl.setWalkDirection() needs tpf scaling
+
+**Source**: TICKET-004-02 (SPRINT-002-01)
+**Date**: 2026-03-17
+
+`BetterCharacterControl.setWalkDirection(Vector3f)` applies the vector as velocity per physics step. Since it's called every render frame (which may differ from physics step rate), the direction vector should be multiplied by `tpf` (time per frame) for frame-rate-independent movement. Without tpf scaling, movement speed varies with frame rate.
+
+**Rule**: Always multiply the walk direction vector by `tpf` when calling `setWalkDirection()`.
 
 ---
 

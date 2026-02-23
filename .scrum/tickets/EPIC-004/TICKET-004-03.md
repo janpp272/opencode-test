@@ -5,7 +5,7 @@
 ## Status: `backlog`
 ## Story Points: 2
 ## Assigned To: unassigned
-## Sprint: SPRINT-005
+## Sprint: SPRINT-002-02
 
 ## Traceability
 

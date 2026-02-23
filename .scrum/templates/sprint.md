@@ -1,4 +1,8 @@
-# SPRINT-<NNN>
+# SPRINT-<PI>-<SEQ>
+
+<!-- Sprint naming convention: SPRINT-<PI_NUMBER>-<SEQUENTIAL>
+     Example: SPRINT-002-01 = PI-002, Sprint 1
+     See PI-FRAMEWORK.md for details. -->
 
 ## Status: `planning`
 ## Duration: 1 week

@@ -2,10 +2,10 @@
 
 ## Epic: EPIC-004
 ## Stakeholder Request: The player needs physics-based movement with gravity, collision, and jumping on a map with real obstacles
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
-## Sprint: SPRINT-004
+## Sprint: SPRINT-002-01
 
 ## Traceability
 
@@ -116,7 +116,8 @@ The existing `WorldState` ground plane serves as the test surface for verifying 
 
 ### Promoted to KNOWLEDGE.md
 
-- _None (learnings are ticket-specific; no broadly applicable new patterns discovered)_
+- **KL-017**: BetterCharacterControl.warp() required alongside setLocalTranslation() for spawn positioning
+- **KL-018**: BetterCharacterControl.setWalkDirection() needs tpf scaling
 
 ---
 

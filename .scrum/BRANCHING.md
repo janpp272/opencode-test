@@ -243,12 +243,12 @@ Examples:
 [scrum][PO] Create EPIC-003: User notification system
 [scrum][PO] Update EPIC-003 requirements after SA feasibility review
 [scrum][SM] Create tickets for EPIC-003 (TICKET-003-01 through TICKET-003-05)
-[scrum][SM] Update SPRINT-004 with EPIC-003 tickets
+[scrum][SM] Update SPRINT-002-01 with EPIC-003 tickets
 [scrum][DEV] Record learnings for TICKET-001-03
 [scrum][DEV] Update TICKET-001-03 status to review
 [scrum][CO] Create review for EPIC-001
 [scrum][SA] Create ADR-002: Event-driven module communication
-[scrum][SM] Promote learning to KNOWLEDGE.md from SPRINT-003 retro
+[scrum][SM] Promote learning to KNOWLEDGE.md from SPRINT-001-03 retro
 ```
 
 Rules for scrum commits:
