@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-013
 ## Stakeholder Request: Wire the existing HUD health display to real health. At 0 HP: display "You Died".
-## Status: `ready`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-006-02
@@ -59,7 +59,7 @@ Wire `HudState` to read and display the player's real health value from `PlayerH
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Modifying HudState to consume new AppState
 - **SA guidance**: ADR-009 — HudState is a read-only consumer of PlayerHealthState, following the same pattern as WeaponState and InventoryState consumption. ADR-006 established this pattern.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed ADR-009 and ADR-006 guidance exactly. No new libraries, patterns, or structural changes introduced. The health display and death screen follow the same read-only consumer pattern already established for WeaponState and InventoryState.
 
 ## Definition of Done
 
@@ -93,19 +93,26 @@ This is the **single source of truth** for ticket completion. A ticket is done w
 
 ### What worked well
 
-- _To be filled by DEV after implementation_
+- The existing HudState patterns (CullHint for visibility toggling, BitmapText for text elements, getState() for read-only consumption) made this a clean, formulaic addition. Following the reload indicator's CullHint.Always/Inherit pattern for the death message was straightforward.
+- KL-022's z-ordering convention (backgrounds z=1, text z=2) extended naturally — health text at z=2, death message at z=3 for above-all layering.
+- Using PlayerHealthState.MAX_HEALTH as the initial health text value avoids hardcoding and stays consistent if the constant ever changes.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV after implementation_
+- Nothing surprising — this was a 3-point ticket that matched expectations. The pattern was well-established by prior HUD work (ammo, hotbar, reload indicator).
+
+### What I'd do differently next time
+
+- Nothing — the ticket scope was well-defined and the existing patterns made implementation straightforward.
 
 ### For future reference
 
-- _To be filled by DEV after implementation_
+- Death message centering uses line width/height after setText() — if the font or text changes, the centering calculation in initialize() may need updating. For dynamic text changes, re-centering would need to happen in update().
+- The death message CullHint is set to Inherit when dead but never set back to Always — this is correct because there is no respawn mechanic currently. If respawn is added, the death message visibility would need to be toggled back.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None — no broadly applicable new learnings. All patterns used were already documented in KL-022 and KL-005._
 
 ---
 
