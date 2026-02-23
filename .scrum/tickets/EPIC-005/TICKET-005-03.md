@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-005
 ## Stakeholder Request: The player needs to walk around on a map with real obstacles — an outdoor map with buildings, kept small and simple with basic colored textures
-## Status: `ready`
+## Status: `done`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-002-03

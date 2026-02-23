@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-004
 ## Stakeholder Request: The player needs physics-based movement with gravity, collision, and jumping on a map with real obstacles
-## Status: `ready`
+## Status: `done`
 ## Story Points: 2
 ## Assigned To: DEV
 ## Sprint: SPRINT-002-02

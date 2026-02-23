@@ -122,6 +122,44 @@ When positioning a player node with `BetterCharacterControl`, calling `node.setL
 
 **Rule**: Always multiply the walk direction vector by `tpf` when calling `setWalkDirection()`.
 
+### KL-019: Use depthFirstTraversal for physics cleanup in AppState.cleanup()
+
+**Source**: TICKET-005-01 (SPRINT-002-02)
+**Date**: 2026-03-28
+
+When an AppState manages a Node hierarchy containing multiple `RigidBodyControl` instances (ground, walls, obstacles), cleanup must explicitly remove all physics bodies from the physics space. The cleanest pattern is:
+
+```java
+private void removePhysicsControls(Node node, BulletAppState bulletAppState) {
+    node.depthFirstTraversal(spatial -> {
+        RigidBodyControl control = spatial.getControl(RigidBodyControl.class);
+        if (control != null) {
+            bulletAppState.getPhysicsSpace().remove(control);
+            spatial.removeControl(control);
+        }
+    });
+}
+```
+
+This handles any number of physics bodies without manual tracking. Call this in `cleanup()` before detaching the node from the scene graph. SPRINT-002-01 retro identified that WorldState.cleanup() did NOT remove physics controls — this pattern prevents that issue.
+
+**Rule**: Any AppState that adds `RigidBodyControl` to geometry must remove them from the physics space in `cleanup()`. Use `depthFirstTraversal` for recursive removal.
+
+### KL-020: Lighting.j3md requires UseMaterialColors, Diffuse, and Ambient parameters
+
+**Source**: TICKET-005-04 (SPRINT-002-03)
+**Date**: 2026-04-04
+
+When using `Lighting.j3md` for depth-distinguishable 3D rendering, three material parameters must ALL be set:
+
+1. `mat.setBoolean("UseMaterialColors", true)` — enables color parameters (without this, colors are ignored)
+2. `mat.setColor("Diffuse", color)` — response to directional light
+3. `mat.setColor("Ambient", color)` — response to ambient light (without this, geometry is black in ambient-only regions)
+
+`Unshaded.j3md` completely ignores all lights — it renders flat colors regardless of scene lighting. Use `Lighting.j3md` whenever 3D depth perception through light/shadow contrast is needed (which is most gameplay scenarios). Use `Unshaded.j3md` only for UI elements, debug overlays, or intentionally flat visuals.
+
+**Rule**: For any geometry that should respond to lighting, use `Lighting.j3md` with all three parameters set. Prefer a centralized factory method (e.g., `createLightingMaterial(app, color)`) to ensure consistency.
+
 ---
 
 ## Code Quality & Integration (CO)
