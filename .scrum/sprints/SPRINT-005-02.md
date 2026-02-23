@@ -19,8 +19,8 @@ Create the NPC enemy with circular patrol AI — after this sprint, a block char
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-012-01 | CirclePatrolControl — Circular Patrol Movement | 3 | DEV | `ready` | None (within this sprint) |
-| TICKET-012-02 | EnemyState AppState — Enemy Lifecycle, Spawning, and Main.java Registration | 5 | DEV | `ready` | TICKET-011-01, TICKET-011-02 (done in SPRINT-005-01), TICKET-012-01 |
+| TICKET-012-01 | CirclePatrolControl — Circular Patrol Movement | 3 | DEV | `done` | None (within this sprint) |
+| TICKET-012-02 | EnemyState AppState — Enemy Lifecycle, Spawning, and Main.java Registration | 5 | DEV | `done` | TICKET-011-01, TICKET-011-02 (done in SPRINT-005-01), TICKET-012-01 |
 
 **Total committed**: 8 story points
 
@@ -41,10 +41,17 @@ Create the NPC enemy with circular patrol AI — after this sprint, a block char
 ## Execution Log
 
 ### Interval 1
-- _To be filled during sprint_
+- TICKET-012-01 implemented by DEV — CirclePatrolControl with circular patrol, 28 structural tests
+- DEV commit: `02bb3cd`, 459 tests pass, app launches
+- CO review: approved with zero findings — merged to epic/EPIC-012 (fast-forward)
+- CO review/status commits: `74307cb`, `8860ee2`
 
 ### Interval 2
-- _To be filled during sprint_
+- TICKET-012-02 implemented by DEV — EnemyState AppState, Main.java registration, 27 structural tests + MainTest update
+- DEV commit: `a1017b3`, 490 tests pass, app launches with enemy spawning at (10,0,10)
+- CO review: approved with zero findings — merged to epic/EPIC-012 (fast-forward)
+- CO review/status commits: `00218b4`, `bdd91c3`
+- All EPIC-012 tickets now done — epic ready for PO acceptance
 
 ### Interval 3
 - _To be filled during sprint_
