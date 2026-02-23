@@ -1,6 +1,6 @@
 # EPIC-009: Movement Mechanics Enhancement
 
-## Status: `refined`
+## Status: `accepted`
 
 ## Stakeholder Request
 
@@ -18,51 +18,51 @@ The current movement feels robotic — instant start, instant stop, constant spe
 
 ### Must Have (P1)
 
-- [ ] **REQ-009-01**: Base movement speed is 2.0 units per second (`MOVE_SPEED = 2.0f`)
+- [x] **REQ-009-01**: Base movement speed is 2.0 units per second (`MOVE_SPEED = 2.0f`)
   - **Test**: `PlayerControlState.MOVE_SPEED` equals `2.0f`; with no sprint or sneak active, the player moves at 2.0 units/sec
 
-- [ ] **REQ-009-02**: Sprint mode activated by holding Left Shift, multiplying speed by 1.3× (`SPRINT_MULTIPLIER = 1.3f`)
+- [x] **REQ-009-02**: Sprint mode activated by holding Left Shift, multiplying speed by 1.3× (`SPRINT_MULTIPLIER = 1.3f`)
   - **Test**: `MAPPING_SPRINT` is declared in `PlayerInputState` mapped to `KeyInput.KEY_LSHIFT`; holding L-Shift while walking results in movement at 2.6 units/sec; releasing L-Shift returns to 2.0 units/sec
 
-- [ ] **REQ-009-03**: Sneak mode activated by holding Left Control, multiplying speed by 0.5× (`SNEAK_MULTIPLIER = 0.5f`)
+- [x] **REQ-009-03**: Sneak mode activated by holding Left Control, multiplying speed by 0.5× (`SNEAK_MULTIPLIER = 0.5f`)
   - **Test**: `MAPPING_SNEAK` is declared in `PlayerInputState` mapped to `KeyInput.KEY_LCONTROL`; holding L-Ctrl while walking results in movement at 1.0 units/sec; releasing L-Ctrl returns to 2.0 units/sec
 
-- [ ] **REQ-009-04**: Sprint takes priority over sneak when both keys are held simultaneously
+- [x] **REQ-009-04**: Sprint takes priority over sneak when both keys are held simultaneously
   - **Test**: Holding both L-Shift and L-Ctrl results in sprint speed (2.6 units/sec), not sneak speed
 
-- [ ] **REQ-009-05**: Movement acceleration — the player ramps from 0 to full speed over approximately 0.5 seconds using linear interpolation
+- [x] **REQ-009-05**: Movement acceleration — the player ramps from 0 to full speed over approximately 0.5 seconds using linear interpolation
   - **Test**: `ACCEL_RATE` constant exists; pressing a movement key does not instantly set the player to full speed — the player smoothly accelerates over ~0.5 seconds; the rate is frame-rate independent (uses `tpf`)
 
-- [ ] **REQ-009-06**: Movement deceleration — the player ramps from full speed to 0 over approximately 0.25 seconds using linear interpolation
+- [x] **REQ-009-06**: Movement deceleration — the player ramps from full speed to 0 over approximately 0.25 seconds using linear interpolation
   - **Test**: `DECEL_RATE` constant exists; releasing all movement keys does not instantly stop the player — the player smoothly decelerates over ~0.25 seconds; the rate is frame-rate independent
 
-- [ ] **REQ-009-07**: Acceleration and deceleration apply to the speed magnitude (scalar), not to the direction vector
+- [x] **REQ-009-07**: Acceleration and deceleration apply to the speed magnitude (scalar), not to the direction vector
   - **Test**: `currentSpeed` is a float field in `PlayerControlState`; the direction is computed from WASD + camera each frame (when grounded) and multiplied by `currentSpeed`
 
-- [ ] **REQ-009-08**: Mid-air movement lockout — when the player is airborne, WASD input does not affect movement direction or speed
+- [x] **REQ-009-08**: Mid-air movement lockout — when the player is airborne, WASD input does not affect movement direction or speed
   - **Test**: After jumping, pressing/releasing WASD keys has no effect on the player's trajectory; the player follows a ballistic arc determined by velocity at the moment of the jump
 
-- [ ] **REQ-009-09**: Mid-air velocity preservation — at the moment of leaving the ground, the player's movement direction (normalized) and speed are stored and replayed each frame while airborne
+- [x] **REQ-009-09**: Mid-air velocity preservation — at the moment of leaving the ground, the player's movement direction (normalized) and speed are stored and replayed each frame while airborne
   - **Test**: `airborneDirection` and `airborneSpeed` fields exist in `PlayerControlState`; while airborne, `setWalkDirection()` is called with `airborneDirection * airborneSpeed * tpf`; `tpf` is applied per-frame (not baked from the jump frame)
 
-- [ ] **REQ-009-10**: Sprint and sneak state changes are ignored while airborne — the key state is tracked but not applied to speed until the player lands
+- [x] **REQ-009-10**: Sprint and sneak state changes are ignored while airborne — the key state is tracked but not applied to speed until the player lands
   - **Test**: Pressing L-Shift while airborne does not change the airborne speed; the sprint modifier applies only after the player lands and is grounded
 
-- [ ] **REQ-009-11**: `BetterCharacterControl.isOnGround()` is used as the authoritative grounded/airborne signal — no manual airborne state tracking
+- [x] **REQ-009-11**: `BetterCharacterControl.isOnGround()` is used as the authoritative grounded/airborne signal — no manual airborne state tracking
   - **Test**: `PlayerControlState` does not declare a `boolean isAirborne` field; it queries `characterControl.isOnGround()` each frame in `update()`
 
-- [ ] **REQ-009-12**: All new movement constants are `public static final` named constants in `PlayerControlState`
+- [x] **REQ-009-12**: All new movement constants are `public static final` named constants in `PlayerControlState`
   - **Test**: `MOVE_SPEED`, `SPRINT_MULTIPLIER`, `SNEAK_MULTIPLIER`, `ACCEL_RATE`, `DECEL_RATE` are all `public static final float` fields
 
-- [ ] **REQ-009-13**: Sprint and sneak input mappings are declared in `PlayerInputState` and added to `ALL_MAPPINGS`
+- [x] **REQ-009-13**: Sprint and sneak input mappings are declared in `PlayerInputState` and added to `ALL_MAPPINGS`
   - **Test**: `MAPPING_SPRINT` and `MAPPING_SNEAK` are `public static final String` fields in `PlayerInputState`; both appear in the `ALL_MAPPINGS` array; both have `KeyTrigger` bindings registered in `initialize()`; both are cleaned up in `cleanup()`
 
-- [ ] **REQ-009-14**: Jump is only allowed when grounded — pressing spacebar while airborne has no effect
+- [x] **REQ-009-14**: Jump is only allowed when grounded — pressing spacebar while airborne has no effect
   - **Test**: Pressing spacebar while `isOnGround()` returns false does not trigger a second jump; this prevents double-jumping (Note: this may already be handled by `BetterCharacterControl.jump()` internally, but the guard should be explicit in our code)
 
 ### Should Have (P2)
 
-- [ ] **REQ-009-15**: Speed transitions between sprint/walk/sneak are smooth — changing speed mode while walking uses the acceleration/deceleration rates to transition, not an instant speed change
+- [x] **REQ-009-15**: Speed transitions between sprint/walk/sneak are smooth — changing speed mode while walking uses the acceleration/deceleration rates to transition, not an instant speed change
   - **Test**: Releasing L-Shift while sprinting causes the player to decelerate from 2.6 to 2.0 over ~0.25 seconds (decel rate), not instantly drop to 2.0; pressing L-Ctrl while walking causes the player to decelerate from 2.0 to 1.0 using the decel rate
 
 ### Could Have (P3)
@@ -135,7 +135,9 @@ _None for this epic._
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: accepted
+- **Date**: 2026-02-23
+- **Notes**: All 14 P1 and 1 P2 requirements verified against implementation. Base speed corrected to 2.0f (REQ-009-01). Sprint (L-Shift, 1.3x) and sneak (L-Ctrl, 0.5x) modes implemented with sprint priority (REQ-009-02 through REQ-009-04). Linear acceleration (~0.5s) and deceleration (~0.25s) via scalar currentSpeed with frame-rate-independent tpf scaling (REQ-009-05 through REQ-009-07). Mid-air lockout preserves velocity at jump moment using airborneDirection/airborneSpeed fields, with isOnGround() as sole authority and no manual isAirborne boolean (REQ-009-08 through REQ-009-11). All constants are public static final (REQ-009-12). Sprint/sneak mappings properly declared in PlayerInputState with ALL_MAPPINGS, KeyTrigger bindings, and cleanup (REQ-009-13). Explicit grounded guard on jump prevents double-jump (REQ-009-14). Smooth speed mode transitions handled via moveToward helper (REQ-009-15). Implementation matches stakeholder request for natural movement feel.
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
 
