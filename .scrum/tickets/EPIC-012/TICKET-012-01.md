@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-012
 ## Stakeholder Request: Spawn one enemy that walks in a circle to demonstrate movement
-## Status: `ready`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-005-02
@@ -63,7 +63,7 @@ This is the second `AbstractControl` in the project (after `WalkAnimationControl
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Second `AbstractControl` in project, new movement pattern (scene-graph-only), new package (`com.fps.enemy`)
 - **SA guidance**: Independent of character model — correct. Uses `getSpatial()` for positioning, no knowledge of model hierarchy. Angular velocity from `speed/radius` is physically correct. tpf is correct for direct positioning (contrast with KL-018). ADR-008 documents the scene-graph vs. physics decision.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — ADR-008 guidance and TICKET-011-02 learnings were sufficient. No new patterns, libraries, or structural changes beyond what was documented. The control follows the same AbstractControl pattern as WalkAnimationControl.
 
 ## Definition of Done
 
@@ -95,15 +95,21 @@ This is the second `AbstractControl` in the project (after `WalkAnimationControl
 
 ### What worked well
 
-- _To be filled by DEV_
+- The AbstractControl pattern from TICKET-011-02 (WalkAnimationControl) transferred directly — same structure: override `controlUpdate(float tpf)`, `controlRender` as no-op, use `getSpatial()` to manipulate the attached spatial. The second AbstractControl was significantly faster to implement than the first.
+- Deriving `ENEMY_SPEED` from `PlayerControlState.MOVE_SPEED * 0.9f` rather than hardcoding ensures the enemy speed stays proportional if the player speed is ever tuned. The test verifies this derivation both at the value level and at the source level.
+- The structural test pattern from WalkAnimationControlTest (KL-005) was directly reusable — same assertPublicStaticFinalFloat helper, same source-level verification approach. Added tests for constructor overloads and negative assertions (no physics classes referenced in source).
+- Constructor overloading with sensible defaults (full params, center-only, no-arg) keeps the API flexible for EnemyState while maintaining testability.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Source-level test `sourceDoesNotUseBetterCharacterControl` initially failed because the Javadoc in CirclePatrolControl.java referenced `BetterCharacterControl` by name in a contrast explanation. Fixed by rewording to "physics character control's `setWalkDirection()`". Lesson: source-level tests scan the entire file including comments — Javadoc content matters for these assertions.
 
 ### For future reference
 
-- _To be filled by DEV_
+- When writing source-level "does not use X" tests, be aware that Javadoc references to the prohibited class/pattern will trigger false positives. Either word Javadoc carefully to avoid the exact string, or scope the source-level test to exclude comment blocks (more complex).
+- The angular speed formula `speed / radius` ensures constant linear speed regardless of patrol radius. If future enemies have different radii, they'll all move at the same linear speed as long as they share the same `speed` parameter.
+- The tangent direction `angle + PI/2` produces correct facing for counterclockwise patrol. For clockwise patrol, use `angle - PI/2`. The current implementation always patrols counterclockwise.
+- The center vector is cloned in the constructor to prevent external mutation from affecting the patrol path — defensive copying is important for mutable jME types like Vector3f.
 
 ### Promoted to KNOWLEDGE.md
 
