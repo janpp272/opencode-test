@@ -214,6 +214,30 @@ This was encountered in both TICKET-012-01 and TICKET-012-02, where Javadoc docu
 
 **Rule**: When writing source-level absence tests: (1) rephrase documentation to avoid naming the forbidden classes, OR (2) make the test smarter by checking only import lines and non-comment code, OR (3) accept that documenting what IS NOT used requires not naming it directly.
 
+### KL-027: jME3 default forward is +Z — use `-angle` for circle tangent rotation
+
+**Source**: CR-004 root cause analysis (2026-02-23)
+**Date**: 2026-02-23
+
+In jME3, the default "forward" direction for a model/Spatial is **+Z**. When a Spatial patrols a circle parameterized as `(cos(θ), 0, sin(θ))`, the tangent (velocity) direction at angle θ is `(-sin(θ), 0, cos(θ))`. To rotate the default +Z forward to this tangent direction, use `fromAngleAxis(-θ, UNIT_Y)` — because rotating +Z by -θ around Y gives `(sin(-θ), 0, cos(-θ)) = (-sin(θ), 0, cos(θ))`, which is exactly the tangent.
+
+The incorrect formula `angle + PI/2` was used initially and produced a rotation that did not match the travel direction. The model appeared to always face a fixed-but-wrong direction.
+
+**Rule**: When implementing facing-direction rotation in jME3, always verify against the +Z-forward convention. Test with known inputs (e.g., at angle=0, tangent is +Z, so facing angle should be 0).
+
+### KL-028: jME3 scene graph composes parent and child rotations — pivot patterns are safe
+
+**Source**: CR-004 root cause analysis (2026-02-23)
+**Date**: 2026-02-23
+
+When a parent Node has a Y-axis rotation (e.g., for facing direction) and child Nodes have X-axis rotations (e.g., arm/leg swing pivots in `WalkAnimationControl`), jME3's scene graph correctly composes these transforms. Child rotations are in **parent-local space**, meaning:
+- If the parent rotates to face a new direction, the child's limb swings automatically follow.
+- No code changes are needed in the child control when the parent's rotation changes.
+
+This was confirmed during CR-004: `WalkAnimationControl` (child pivot rotations around local X) continued working correctly after `CirclePatrolControl` (parent Y-axis rotation) was fixed.
+
+**Rule**: The pivot Node pattern (ADR-008) is safe to combine with parent-level rotations. No special handling is needed.
+
 ---
 
 ## Code Quality & Integration (CO)
