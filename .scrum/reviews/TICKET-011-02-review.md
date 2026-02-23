@@ -4,9 +4,10 @@
 ## Reference: TICKET-011-02
 ## Epic: EPIC-011
 ## Title: WalkAnimationControl — Sinusoidal Limb Animation
-## Status: `changes-requested`
+## Status: `approved`
 ## Reviewed by: CO
 ## Date: 2026-02-23
+## Re-review Date: 2026-02-23
 
 ## Branch Under Review
 
@@ -27,7 +28,7 @@
 - [x] Functions and modules have clear, single responsibilities
 
 ### Completeness
-- [ ] No missing files or imports — **FAIL: type cast bug in `lookupPivots()` (see Must Fix #1)**
+- [x] No missing files or imports — **PASS (re-review): head field changed from `Node` to `Spatial`, unsafe `(Node)` cast removed. `getChild()` returns `Spatial` directly. Fix is minimal and correct.**
 - [x] No dead code or unused dependencies
 - [x] All new files are properly referenced/exported
 - [x] Configuration files are updated where needed
@@ -51,9 +52,11 @@
 
 ### Must Fix (blocks integration)
 
-| # | File | Line(s) | Issue | Assigned To |
+_None — all must-fix items resolved._
+
+| # | File | Line(s) | Issue | Resolution |
 |---|------|---------|-------|------------|
-| 1 | `WalkAnimationControl.java` | 216-217 | **`ClassCastException` at runtime**: `head = (Node) characterNode.getChild(BlockCharacterFactory.HEAD)` casts the Head child to `Node`, but `BlockCharacterFactory` creates Head as a `Geometry` (line 210 of factory). `Geometry` does not extend `Node`, so this cast throws `ClassCastException` on the first `controlUpdate()` call when `walking=true`. This crashes the entire update loop, **blocking all arm/leg animation** — not just head bob. Fix: use `instanceof Node` guard before casting, or store as `Spatial` instead of `Node` (since `Spatial.setLocalRotation()` is available on both `Node` and `Geometry`). DEV's learnings (ticket line 106) acknowledge this issue and mention "Updated to handle this correctly" but the code does not reflect that fix. | DEV |
+| 1 | `WalkAnimationControl.java` | 92, 217-218 | ~~**`ClassCastException` at runtime**~~ | **RESOLVED (commit `923fdb3`)**: `head` field type changed from `Node` to `Spatial`, `(Node)` cast removed. `getChild()` now assigns directly to `Spatial`. Fix is minimal (3 lines changed) and correct — `Spatial.setLocalRotation()` is available on both `Node` and `Geometry`. |
 
 ### Should Fix (recommended)
 
@@ -74,16 +77,16 @@ _None._
 
 ## Integration Decision
 
-- [ ] **Approved**: Ready to merge (ticket→epic)
-- [x] **Changes Requested**: Must-fix items need resolution before merge
+- [x] **Approved**: Ready to merge (ticket→epic)
+- [ ] **Changes Requested**: Must-fix items need resolution before merge
 - [ ] **Blocked**: Architectural or structural issues require SA consultation
 
 ## Integration Record
 
-- **Merged to**: _pending_
-- **Merge date**: _pending_
-- **Merge commit**: _pending_
-- **Branch deleted**: _pending_
+- **Merged to**: `epic/EPIC-011`
+- **Merge date**: 2026-02-23
+- **Merge commit**: `923fdb3` (fast-forward)
+- **Branch deleted**: `ticket/EPIC-011-02` ✓
 
 ## Learnings
 
