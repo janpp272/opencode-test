@@ -160,6 +160,19 @@ When using `Lighting.j3md` for depth-distinguishable 3D rendering, three materia
 
 **Rule**: For any geometry that should respond to lighting, use `Lighting.j3md` with all three parameters set. Prefer a centralized factory method (e.g., `createLightingMaterial(app, color)`) to ensure consistency.
 
+### KL-021: jME rotation around cam.getLeft() — positive angle pitches DOWN, not up
+
+**Source**: CR-002 (S2 hotfix)
+**Date**: 2026-02-23
+
+When using `Quaternion.fromAngleAxis(angle, cam.getLeft())` to rotate the camera pitch, a **positive** angle rotates the camera **downward** (toward the ground), not upward. This is because jME uses a right-hand rotation rule: with the left vector pointing to the left of the screen, a positive rotation curls fingers from the forward direction toward the downward direction.
+
+When mapping mouse Y-axis movement to pitch:
+- Mouse up (`MAPPING_LOOK_UP`) should pass a **negative** angle to `rotatePitch()` to look up
+- Mouse down (`MAPPING_LOOK_DOWN`) should pass a **positive** angle to `rotatePitch()` to look down
+
+**Rule**: Always verify 3D rotation axis conventions by manual testing. Do not assume sign direction from Javadoc alone — test with the actual application.
+
 ---
 
 ## Code Quality & Integration (CO)
