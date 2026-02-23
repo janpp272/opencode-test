@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-013
 ## Stakeholder Request: Need a health system for the player. Collision between NPC and player causes continuous damage. At 0 HP: freeze game and display "You Died".
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-006-02

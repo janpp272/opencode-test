@@ -19,18 +19,25 @@ Implement the player health/damage system and wire the HUD to display real healt
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-013-03 | PlayerHealthState with Distance-based Damage | 5 | DEV | `ready` | TICKET-013-02 |
-| TICKET-013-04 | HUD Integration — Health Display & Death Screen | 3 | DEV | `backlog` | TICKET-013-03 |
+| TICKET-013-03 | PlayerHealthState with Distance-based Damage | 5 | DEV | `done` | TICKET-013-02 |
+| TICKET-013-04 | HUD Integration — Health Display & Death Screen | 3 | DEV | `ready` | TICKET-013-03 |
 
 **Total committed**: 8 story points
 
 ## Execution Log
 
 ### Interval 1
-- _Progress notes_
+- TICKET-013-03 DEV implementation completed (code commit `e1b078c`, scrum commit `791c348`)
+- PlayerHealthState created with distance-based damage, death freeze sequence
+- PlayerControlState updated with stopMovement() method
+- Main.java updated with PlayerHealthState registration at position 8
+- `./gradlew check` passes, app launches successfully
+- TICKET-013-03 status → `review`, awaiting CO review
 
 ### Interval 2
-- _Progress notes_
+- TICKET-013-03 CO review: approved (merge commit `8f84bef`, review commit `cb344ff`)
+- TICKET-013-03 status → `done` (5 pts completed)
+- TICKET-013-04 status → `ready` (dependency on 013-03 resolved)
 
 ### Interval 3
 - _Progress notes_

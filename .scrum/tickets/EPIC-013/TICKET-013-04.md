@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-013
 ## Stakeholder Request: Wire the existing HUD health display to real health. At 0 HP: display "You Died".
-## Status: `backlog`
+## Status: `ready`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-006-02
