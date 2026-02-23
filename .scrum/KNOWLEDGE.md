@@ -113,14 +113,17 @@ When positioning a player node with `BetterCharacterControl`, calling `node.setL
 
 **Rule**: Always call both `setLocalTranslation()` and `warp()` when positioning a `BetterCharacterControl` node.
 
-### KL-018: BetterCharacterControl.setWalkDirection() needs tpf scaling
+### KL-018: BetterCharacterControl.setWalkDirection() must NOT use tpf scaling
 
 **Source**: TICKET-004-02 (SPRINT-002-01)
 **Date**: 2026-03-17
+**Corrected**: 2026-02-23 (CR-003 hotfix — original entry was incorrect)
 
-`BetterCharacterControl.setWalkDirection(Vector3f)` applies the vector as velocity per physics step. Since it's called every render frame (which may differ from physics step rate), the direction vector should be multiplied by `tpf` (time per frame) for frame-rate-independent movement. Without tpf scaling, movement speed varies with frame rate.
+`BetterCharacterControl.setWalkDirection(Vector3f)` expects a velocity vector in m/s and is already framerate-independent internally. The vector must NOT be multiplied by `tpf`. Multiplying by `tpf` double-applies framerate independence, reducing effective speed by ~60x at 60fps and making movement imperceptible.
 
-**Rule**: Always multiply the walk direction vector by `tpf` when calling `setWalkDirection()`.
+Note: tpf scaling IS correct when using manual `setLocalTranslation()` movement (displacement = velocity × dt), but `setWalkDirection()` on `BetterCharacterControl` handles this internally via the physics engine's fixed timestep.
+
+**Rule**: Do NOT multiply the walk direction vector by `tpf` when calling `BetterCharacterControl.setWalkDirection()`. Pass velocity in m/s directly.
 
 ### KL-019: Use depthFirstTraversal for physics cleanup in AppState.cleanup()
 
