@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-006
 ## Stakeholder Request: A real weapons system requires a basic inventory/hotbar — modular, 9 slots, player spawns with a handgun in slot 1
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 5
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-003-01
 
 ## Traceability
@@ -57,7 +57,7 @@ This ticket also updates `Main.java` to register `InventoryState` in the correct
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: New AppState with input mappings, registration order change in Main.java
 - **SA guidance**: InventoryState wraps Inventory and handles input. Each domain state owns its input mappings. Registration order: BulletAppState → MapState → PlayerInputState → PlayerControlState → InventoryState → WeaponState → HudState. Cleanup must remove all mappings. See ADR-005.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed existing patterns (BaseAppState lifecycle, input mapping ownership per ADR-005). No new libraries, patterns, or structural changes introduced.
 
 ## Definition of Done
 
@@ -89,19 +89,24 @@ This ticket also updates `Main.java` to register `InventoryState` in the correct
 
 ### What worked well
 
-- _To be filled after implementation_
+- Following the established PlayerInputState pattern for input mapping ownership made the implementation straightforward — each domain state owns its mappings, registers them in initialize(), cleans them in cleanup().
+- Using an indexed array (`SLOT_MAPPINGS`) for mapping name lookup in onAction() avoids a chain of if/else-if statements and makes the slot selection logic clean and maintainable.
+- The INVENTORY_MAPPINGS bulk array pattern (matching PlayerInputState's ALL_MAPPINGS) keeps cleanup consistent and prevents mapping leak.
+- Cross-epic dependency worked smoothly — Handgun was available on epic/EPIC-006 via the EPIC-007 sync merge.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Nothing unexpected — the ticket was well-scoped with clear AC. The existing codebase patterns (BaseAppState lifecycle, structural tests, input mapping constants) provided a clear template.
 
 ### For future reference
 
-- _To be filled after implementation_
+- InventoryState implements both ActionListener (for discrete key presses) and AnalogListener (for scroll wheel) — this dual-listener pattern is needed when an AppState handles both discrete and continuous input. Future AppStates with mixed input types should follow this pattern.
+- Scroll wheel wrapping arithmetic: `(slot + 1) % SLOT_COUNT` for forward, `(slot - 1 + SLOT_COUNT) % SLOT_COUNT` for backward. Standard circular buffer indexing.
+- InventoryState.getInventory() is the access point for other AppStates — WeaponState and HudState will call `getState(InventoryState.class).getInventory()`.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None_ (patterns already covered by KL-005, KL-010)
 
 ---
 
