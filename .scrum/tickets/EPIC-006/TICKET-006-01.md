@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-006
 ## Stakeholder Request: A real weapons system requires a basic inventory/hotbar — modular, 9 slots, player spawns with a handgun in slot 1
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-003-01
 
 ## Traceability
@@ -85,19 +85,23 @@ Create the pure Java data model for the inventory system: the `Item` interface, 
 
 ### What worked well
 
-- _To be filled after implementation_
+- Pure Java data model with zero jME dependencies is trivially testable — no headless/structural workarounds needed. Both reflective (structural) and direct behavioral tests work cleanly since there's no jME runtime to avoid.
+- Making Item an interface was straightforward and the StubItem pattern in tests proves the interface works for composition (future weapons will extend Weapon AND implement Item).
+- Slot validation via IllegalArgumentException follows standard Java conventions and is easy to test with assertThrows.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Nothing surprising — this was a clean, well-scoped 3-point ticket. The pure Java scope made it very predictable.
 
 ### For future reference
 
-- _To be filled after implementation_
+- When testing interfaces, a private static StubItem inner class in the test is cleaner than mocking frameworks — keeps the test self-contained with no extra dependencies.
+- Source-level "no jME imports" tests using `Files.readString()` and checking for `com.jme3` provide an extra safety net beyond just structural reflection. This pattern should be reused for any pure-Java module.
+- The SLOT_COUNT constant (public static final int = 9) makes the Inventory extensible if slot count needs to change later.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None_ (learnings are ticket-specific, not broadly applicable yet)
 
 ---
 
