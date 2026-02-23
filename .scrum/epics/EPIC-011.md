@@ -1,6 +1,6 @@
 # EPIC-011: Block Character Model & Walk Animation System
 
-## Status: `review`
+## Status: `accepted`
 
 ## Stakeholder Request
 
@@ -18,44 +18,44 @@ A visible character model transforms the game from an abstract physics sandbox i
 
 ### Must Have (P1)
 
-- [ ] **REQ-011-01**: `BlockCharacterFactory` class in package `com.fps.character` produces a complete block character as a `Node` hierarchy
+- [x] **REQ-011-01**: `BlockCharacterFactory` class in package `com.fps.character` produces a complete block character as a `Node` hierarchy
   - **Test**: `BlockCharacterFactory` exists in `com.fps.character`; calling the factory method returns a `Node` with child nodes/geometries for head, body, left arm, right arm, left leg, right leg
 
-- [ ] **REQ-011-02**: The character model uses a pivot Node pattern for animatable limbs — each arm and leg has a pivot Node positioned at the joint (shoulder/hip) with the limb Geometry offset as a child
+- [x] **REQ-011-02**: The character model uses a pivot Node pattern for animatable limbs — each arm and leg has a pivot Node positioned at the joint (shoulder/hip) with the limb Geometry offset as a child
   - **Test**: The returned Node hierarchy contains `LeftArmPivot`, `RightArmPivot`, `LeftLegPivot`, `RightLegPivot` Nodes; each pivot has a child Geometry representing the limb
 
-- [ ] **REQ-011-03**: The character model has Minecraft-style proportions totaling approximately 1.8 units in height (matching the player's BetterCharacterControl capsule height)
+- [x] **REQ-011-03**: The character model has Minecraft-style proportions totaling approximately 1.8 units in height (matching the player's BetterCharacterControl capsule height)
   - **Test**: The overall bounding extent of the assembled character Node is approximately 1.8 units tall
 
-- [ ] **REQ-011-04**: Each body part uses `Lighting.j3md` with `UseMaterialColors`, `Diffuse`, and `Ambient` parameters set (per KL-020) with distinct colors per body part for visual clarity
+- [x] **REQ-011-04**: Each body part uses `Lighting.j3md` with `UseMaterialColors`, `Diffuse`, and `Ambient` parameters set (per KL-020) with distinct colors per body part for visual clarity
   - **Test**: All Geometry children use `Lighting.j3md` material; each has `UseMaterialColors=true`, `Diffuse`, and `Ambient` colors set
 
-- [ ] **REQ-011-05**: The factory method signature accepts an `AssetManager` parameter and returns a `Node`; the factory uses a static method pattern consistent with existing factories (e.g., `WeaponModelFactory`)
+- [x] **REQ-011-05**: The factory method signature accepts an `AssetManager` parameter and returns a `Node`; the factory uses a static method pattern consistent with existing factories (e.g., `WeaponModelFactory`)
   - **Test**: The factory has a `public static Node createBlockCharacter(AssetManager)` method (or similar); no public constructor
 
-- [ ] **REQ-011-06**: `WalkAnimationControl` class in package `com.fps.character` extends jME's `AbstractControl` and produces a sinusoidal walking animation by rotating the four limb pivot Nodes around the X axis
+- [x] **REQ-011-06**: `WalkAnimationControl` class in package `com.fps.character` extends jME's `AbstractControl` and produces a sinusoidal walking animation by rotating the four limb pivot Nodes around the X axis
   - **Test**: `WalkAnimationControl` exists in `com.fps.character`; it extends `AbstractControl`; it has a `controlUpdate(float tpf)` method
 
-- [ ] **REQ-011-07**: The walking animation swings arms and legs in opposition — left arm and right leg swing forward together, right arm and left leg swing forward together (natural walking gait)
+- [x] **REQ-011-07**: The walking animation swings arms and legs in opposition — left arm and right leg swing forward together, right arm and left leg swing forward together (natural walking gait)
   - **Test**: Visual verification — when the animation plays, opposite limbs swing in the same direction; structurally, left arm pivot and right leg pivot rotate with the same sign, right arm pivot and left leg pivot rotate with the opposite sign
 
-- [ ] **REQ-011-08**: The `WalkAnimationControl` has a method to enable/disable the animation (e.g., `setWalking(boolean)`) — when disabled, limbs return to a neutral (straight down) position
+- [x] **REQ-011-08**: The `WalkAnimationControl` has a method to enable/disable the animation (e.g., `setWalking(boolean)`) — when disabled, limbs return to a neutral (straight down) position
   - **Test**: `setWalking(boolean)` method exists; calling `setWalking(false)` resets all limb pivot rotations to identity (neutral)
 
-- [ ] **REQ-011-09**: The animation swing parameters (max swing angle, swing speed/frequency) are defined as named constants
+- [x] **REQ-011-09**: The animation swing parameters (max swing angle, swing speed/frequency) are defined as named constants
   - **Test**: Constants for swing angle and swing speed exist as fields in `WalkAnimationControl`
 
-- [ ] **REQ-011-10**: All named child Nodes and Geometries in the character model use consistent, documented String names so the animation control can look them up reliably
+- [x] **REQ-011-10**: All named child Nodes and Geometries in the character model use consistent, documented String names so the animation control can look them up reliably
   - **Test**: The factory uses String constants (e.g., `LEFT_ARM_PIVOT`, `RIGHT_LEG_PIVOT`) for node names; the animation control references the same constants or values
 
 ### Should Have (P2)
 
-- [ ] **REQ-011-11**: The factory method accepts an optional color scheme parameter (or uses sensible defaults) so different instances can have different colors (e.g., enemies vs. future player model)
+- [x] **REQ-011-11**: The factory method accepts an optional color scheme parameter (or uses sensible defaults) so different instances can have different colors (e.g., enemies vs. future player model)
   - **Test**: The factory can produce characters with different color schemes; default colors are applied if no scheme is specified
 
 ### Could Have (P3)
 
-- [ ] **REQ-011-12**: Head slightly bobs during walking animation for added realism
+- [x] **REQ-011-12**: Head slightly bobs during walking animation for added realism
   - **Test**: Visual verification — the head node has a subtle vertical oscillation during walk animation
 
 ### Won't Have (this iteration)
@@ -119,24 +119,27 @@ A visible character model transforms the game from an abstract physics sandbox i
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
-- **Date**: _pending_
+- **Accepted / Rejected**: Accepted
+- **Date**: 2026-02-23
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
+- **Validation summary**: All 10 P1 requirements satisfied. P2 (REQ-011-11, optional color scheme) satisfied via overloaded factory method. P3 (REQ-011-12, head bob) satisfied with subtle sinusoidal bob at 2x limb frequency. Both tickets (TICKET-011-01, TICKET-011-02) reviewed and approved by CO. TICKET-011-02 had one fix cycle (ClassCastException on head cast — resolved). Code is clean, well-documented, follows all project conventions (KL-005, KL-020, ADR-008). Epic is ready for CO integration to `game/main`.
 
 ## Learnings
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- All 12 requirements (10 P1, 1 P2, 1 P3) were satisfied — the ticket decomposition mapped cleanly to requirements with no gaps or orphaned requirements.
+- The pivot Node pattern (REQ-011-02) proved critical as SA predicted — it was the architectural key that made the animation (REQ-011-07) work correctly. Good call making it a separate P1 requirement.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- The two-ticket decomposition (factory + control) was well-calibrated at 5 points each. Clean separation of concerns with a clear contract (named constants) between them.
+- Including REQ-011-11 (color scheme, P2) in the factory ticket was efficient — it required minimal incremental effort (method overload + delegation) and avoids a future change to the factory API.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- The stakeholder's request ("minecraft-style block based player with a body, head, arms and legs" + "very basic walking animation while moving") is fully addressed. The block character model matches the description, and the sinusoidal walk animation provides the requested arm/leg swinging.
 
 ### Promoted to KNOWLEDGE.md
 
