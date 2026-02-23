@@ -1,6 +1,6 @@
 # SPRINT-006-02
 
-## Status: `planning`
+## Status: `active`
 ## Duration: 1 sprint interval
 
 ## Sprint Goal
@@ -19,7 +19,7 @@ Implement the player health/damage system and wire the HUD to display real healt
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-013-03 | PlayerHealthState with Distance-based Damage | 5 | DEV | `backlog` | TICKET-013-02 |
+| TICKET-013-03 | PlayerHealthState with Distance-based Damage | 5 | DEV | `ready` | TICKET-013-02 |
 | TICKET-013-04 | HUD Integration — Health Display & Death Screen | 3 | DEV | `backlog` | TICKET-013-03 |
 
 **Total committed**: 8 story points
