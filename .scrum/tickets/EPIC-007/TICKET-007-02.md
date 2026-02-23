@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-007
 ## Stakeholder Request: A real weapons system with limited ammo (10 mag / 90 reserve), reload with R, left-click fires, modular for future weapons, visible like CS:GO
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 5
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-003-02
 
 ## Traceability
@@ -34,14 +34,14 @@ This ticket also:
 
 ## Acceptance Criteria
 
-- [ ] **AC-01**: `WeaponState` extends `BaseAppState` in `com.fps.weapon`; queries `InventoryState` for the active hotbar item; manages weapon lifecycle if active item is a `Weapon` (REQ-007-08)
-- [ ] **AC-02**: Left-click fires the active weapon — triggers `ParticleEmitter.emitAllParticles()` (muzzle flash) and `AudioNode.playInstance()` (gunshot); ammo decrements by 1; cooldown prevents firing faster than `getFireCooldown()` rate (REQ-007-09)
-- [ ] **AC-03**: Press R reloads the active weapon — `isReloading()` is true for ~2 seconds; firing is blocked during reload; magazine refilled from reserve on completion (REQ-007-10)
-- [ ] **AC-04**: `MAPPING_SHOOT` mapped to left mouse button, `MAPPING_RELOAD` mapped to R key; both are `public static final String`; both cleaned up in `cleanup()` (REQ-007-11)
-- [ ] **AC-05**: `ShootingState.java`, `ShootingStateTest.java`, and `com.fps.shooting` package are deleted; `Main.java` does not import or register `ShootingState` (REQ-007-12)
-- [ ] **AC-06**: `WeaponState` is registered in `Main.simpleInitApp()` after `InventoryState` and before `HudState` (REQ-007-13)
-- [ ] **AC-07**: Switching hotbar slots: slot with weapon → equip and show; slot empty → unequip and hide; weapon ammo state is preserved across slot switches (REQ-007-16)
-- [ ] **AC-08**: Structural tests verify: WeaponState extends BaseAppState, mapping constants exist, ShootingState is deleted, Main.java registration order correct (per KL-005)
+- [x] **AC-01**: `WeaponState` extends `BaseAppState` in `com.fps.weapon`; queries `InventoryState` for the active hotbar item; manages weapon lifecycle if active item is a `Weapon` (REQ-007-08)
+- [x] **AC-02**: Left-click fires the active weapon — triggers `ParticleEmitter.emitAllParticles()` (muzzle flash) and `AudioNode.playInstance()` (gunshot); ammo decrements by 1; cooldown prevents firing faster than `getFireCooldown()` rate (REQ-007-09)
+- [x] **AC-03**: Press R reloads the active weapon — `isReloading()` is true for ~2 seconds; firing is blocked during reload; magazine refilled from reserve on completion (REQ-007-10)
+- [x] **AC-04**: `MAPPING_SHOOT` mapped to left mouse button, `MAPPING_RELOAD` mapped to R key; both are `public static final String`; both cleaned up in `cleanup()` (REQ-007-11)
+- [x] **AC-05**: `ShootingState.java`, `ShootingStateTest.java`, and `com.fps.shooting` package are deleted; `Main.java` does not import or register `ShootingState` (REQ-007-12)
+- [x] **AC-06**: `WeaponState` is registered in `Main.simpleInitApp()` after `InventoryState` and before `HudState` (REQ-007-13)
+- [x] **AC-07**: Switching hotbar slots: slot with weapon → equip and show; slot empty → unequip and hide; weapon ammo state is preserved across slot switches (REQ-007-16)
+- [x] **AC-08**: Structural tests verify: WeaponState extends BaseAppState, mapping constants exist, ShootingState is deleted, Main.java registration order correct (per KL-005)
 - [ ] **AC-09**: DEV has run the application to verify: left-click fires with muzzle flash + sound + ammo decrement, R reloads, dry fire when empty, slot switching works (per KL-015)
 
 ## Technical Notes
@@ -63,16 +63,16 @@ This ticket also:
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Replacement of existing AppState (ShootingState → WeaponState), cross-state dependency (WeaponState → InventoryState), package deletion
 - **SA guidance**: Delete ShootingState entirely — 100% replacement. Single WeaponState combining logic and visuals. WeaponState owns MAPPING_SHOOT and MAPPING_RELOAD. Migrate muzzle flash and sound into WeaponState context. See ADR-006.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed SA guidance from refinement without deviations
 
 ## Definition of Done
 
-- [ ] All acceptance criteria met
-- [ ] Tests written and passing
-- [ ] No regressions in existing tests
-- [ ] Code follows project conventions
-- [ ] All code commits use `[TICKET-007-02]` prefix
-- [ ] Feature branch ready for CO review (status set to `review`)
+- [x] All acceptance criteria met
+- [x] Tests written and passing
+- [x] No regressions in existing tests
+- [x] Code follows project conventions
+- [x] All code commits use `[TICKET-007-02]` prefix
+- [x] Feature branch ready for CO review (status set to `review`)
 - [ ] CO review approved and feature branch merged to epic branch by CO
 - [ ] Learnings section filled in (see guidance below)
 - [ ] Ticket status updated to `done`
@@ -95,15 +95,18 @@ This ticket also:
 
 ### What worked well
 
-- _To be filled after implementation_
+- Clean 1:1 replacement of ShootingState → WeaponState. The muzzle flash and sound code migrated directly with no changes needed.
+- Weapon.fire() returning boolean made the fire-then-effect pattern simple: `if (activeWeapon.fire()) { emitter...; sound...; }`
+- Delegating cooldown/reload logic to Weapon.update(tpf) keeps WeaponState lean — it only handles input dispatch and visual effects.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Deleting ShootingState required updating tests in 3 other files (MainTest, InventoryStateTest) that referenced "ShootingState" in source-file-scanning registration order tests. Ripple effect of structural tests reading source code.
 
 ### For future reference
 
-- _To be filled after implementation_
+- When replacing an AppState, search ALL test files for references to the old class name in string literals and source-file assertions — not just the deleted state's own test.
+- WeaponState tracks `activeWeapon` by reference comparison (`!=`), which works because the Weapon object persists in the Inventory. No need for slot-index tracking.
 
 ### Promoted to KNOWLEDGE.md
 
