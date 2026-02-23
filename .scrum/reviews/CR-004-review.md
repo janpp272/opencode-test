@@ -86,10 +86,10 @@
 
 ## Integration Record
 
-- **Merged to**: _Pending_
-- **Merge date**: _Pending_
-- **Merge commit**: _Pending_
-- **Branch deleted**: _Pending_
+- **Merged to**: `main`
+- **Merge date**: 2026-02-23
+- **Merge commit**: `01e1a37`
+- **Branch deleted**: Yes (`hotfix/CR-004` deleted after merge)
 
 ## Learnings
 
