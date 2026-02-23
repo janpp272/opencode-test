@@ -94,19 +94,28 @@ This ticket also updates `Main.java` to register `HudState` as the last custom A
 
 ### What worked well
 
-- _To be filled after implementation_
+- BitmapText with jME's built-in `guiFont` was sufficient for all HUD text elements (crosshair "+", ammo counter "10 / 90", reload indicator "RELOADING...") — no need for external UI frameworks
+- Pure read-only consumer pattern kept HudState cleanly decoupled from gameplay logic; it only queries InventoryState and WeaponState, never mutates them
+- `CullHint.Always` / `CullHint.Inherit` toggle pattern for reload indicator visibility was simple and effective — avoids repeated attach/detach from guiNode
+- SA guidance to use `Unshaded.j3md` for HUD geometry was correct — 2D overlays must not respond to 3D scene lighting
+- All 16 structural tests passed on first full run, and CO review was approved with zero requested changes
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- `WeaponState` did not initially expose a public `getActiveWeapon()` getter — HudState needed this to read magazine ammo, reserve ammo, and reload status. Had to add the getter to WeaponState as part of this ticket's implementation. Cross-state API dependencies should be identified earlier during refinement
+- Low-ammo warning threshold (magazine ≤ 3) and color choice (orange via `ColorRGBA.Orange`) were not fully specified in requirements — had to make a judgement call. Worked out fine but could have been clarified upfront
 
 ### For future reference
 
-- _To be filled after implementation_
+- When creating a new AppState that reads from existing AppStates, verify the required public API (getters) exists on those states before starting implementation — add missing getters as part of the ticket scope
+- `CullHint.Always`/`Inherit` is the preferred pattern for toggling HUD element visibility rather than attaching/detaching nodes each frame
+- HUD text positioning uses screen-space coordinates from `AppSettings` (`getWidth()`/`getHeight()`) — remember that BitmapText y-coordinates are baseline-relative, so centering requires `screenHeight/2 + textHeight/2`
+- Registration order matters: HudState must be registered last (after WeaponState and InventoryState) in `Main.simpleInitApp()` to ensure the states it reads from are available
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- CullHint.Always/Inherit toggle pattern for HUD element visibility (avoids attach/detach churn)
+- Cross-state API dependencies: verify public getters exist on consumed AppStates before starting consumer implementation
 
 ---
 
