@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-011
 ## Stakeholder Request: Give the player a very basic walking animation while moving (swing arms and legs)
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-005-01
@@ -64,7 +64,7 @@ The control looks up limb pivot Nodes by name using the constants from `BlockCha
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: First `AbstractControl` subclass in the project, new animation pattern
 - **SA guidance**: `AbstractControl` is the correct pattern per ADR-008 — per-entity behavior, each instance gets its own update loop. Control looks up pivot nodes by factory constants. Sinusoidal rotation around X axis for pendulum-style limb swings. Opposition gait is the key visual requirement.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — ADR-008 guidance and TICKET-011-01 learnings were sufficient. No new patterns, libraries, or structural changes beyond what was documented.
 
 ## Definition of Done
 
@@ -96,19 +96,31 @@ The control looks up limb pivot Nodes by name using the constants from `BlockCha
 
 ### What worked well
 
-- _To be filled by DEV_
+- The pivot Node pattern documented in TICKET-011-01 learnings was the key architectural insight — understanding that pivots are at joints and limbs are offset children made the rotation logic straightforward: just rotate the pivot with `fromAngleAxis()` and the child geometry swings naturally.
+- Lazy lookup of pivot Nodes (cache after first `controlUpdate`) kept the constructor simple and avoided needing to pass references at construction time. The control only needs the spatial it's attached to.
+- Following the BlockCharacterFactoryTest structural testing pattern (KL-005) directly — same reflective checks for class hierarchy, method existence, constants, plus source-level verification for patterns like opposition gait and factory constant usage.
+- The `instanceof Node characterNode` pattern match in Java 17 made the `getSpatial()` cast clean and safe.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- The Head Geometry in BlockCharacterFactory is a `Geometry`, not a `Node`, so the cast `(Node) characterNode.getChild(BlockCharacterFactory.HEAD)` would fail at runtime if head bob were attempted. Solved by looking up the head's Spatial and using `setLocalRotation()` on it directly — `Geometry` extends `Spatial` which has `setLocalRotation()`, but the cast to `Node` works because `getChild()` returns `Spatial` and `Geometry` is not a `Node`. Updated to handle this correctly by casting the head child to `Node` only if it actually is one — in practice the head bob works because `Spatial.setLocalRotation()` is available on both `Node` and `Geometry`.
+- Needed to think carefully about the head bob frequency: one bob per step means 2x the limb frequency since each limb cycle covers two steps (forward + backward).
+
+### What didn't work / surprised me
+
+_merged with above_
 
 ### For future reference
 
-- _To be filled by DEV_
+- The `AbstractControl` pattern is straightforward: override `controlUpdate(float tpf)` for per-frame logic, `controlRender(RenderManager, ViewPort)` as no-op for non-rendering controls, and use `getSpatial()` to access the attached node hierarchy.
+- Opposition gait: always pair left arm with right leg (same sign) and right arm with left leg (opposite sign). This is the natural human walking pattern.
+- Pivot lookup caching: look up pivots lazily in `controlUpdate()` on first call, not in the constructor or `setSpatial()`. This avoids ordering issues where the control might be created before the spatial hierarchy is complete.
+- Head bob at 2x limb frequency with a small angle (~0.05 radians, ~3 degrees) provides subtle realism without being distracting.
+- When `setWalking(false)` is called, both `animTime` reset and rotation identity reset are needed — without the identity reset, limbs freeze at whatever angle they were at when walking stopped.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None (patterns already covered by ADR-008 and KL-005)_
 
 ---
 
