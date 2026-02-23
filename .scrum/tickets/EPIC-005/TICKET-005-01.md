@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-005
 ## Stakeholder Request: The player needs to walk around on a map with real obstacles — an outdoor map with buildings, kept small and simple with basic colored textures
-## Status: `backlog`
+## Status: `ready`
 ## Story Points: 5
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-002-02
 
 ## Traceability
@@ -92,15 +92,21 @@ This ticket also:
 
 ### What worked well
 
-- _To be filled after implementation_
+- Factory methods (`createGround()`, `createWall()`) kept the code clean and modular — easy to add walls with different dimensions
+- Recursive `removePhysicsControls()` using `depthFirstTraversal` elegantly handles cleanup for any number of physics bodies without manual tracking
+- Using `Unshaded.j3md` with `setColor("Color", ...)` is simpler than `Lighting.j3md` (no need for `UseMaterialColors`, `Diffuse`, `Ambient` boilerplate) and still looks fine for placeholder geometry
+- Delegating SPAWN_POINT to MapState and having PlayerControlState reference it via `MapState.SPAWN_POINT` cleanly separates concerns — map defines where players spawn, player reads it
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Source-level tests checking for absence of `loadTexture`/`loadModel` also match Javadoc comments containing those words — had to reword comments to avoid false positives. Future source-level tests should consider using regex to match only actual code (not comments)
+- Keeping `SPAWN_POINT` as a field in PlayerControlState (delegating to `MapState.SPAWN_POINT`) was necessary to avoid breaking existing tests that reflect on `PlayerControlState.SPAWN_POINT` — a pure removal would cascade test failures
 
 ### For future reference
 
-- _To be filled after implementation_
+- When writing source-level tests that assert `content.contains("someMethod")`, remember that Javadoc/comments are also part of the source string — use code-only patterns or regex if needed
+- The `depthFirstTraversal` + `getControl(RigidBodyControl.class)` pattern is the cleanest way to remove all physics bodies from a Node hierarchy during cleanup
+- Wall positioning formula: position at edge = `(0, height/2, ±groundHalfExtent)` for N/S, `(±groundHalfExtent, height/2, 0)` for E/W; half-extents swap the ground extent and wall thickness axes accordingly
 
 ### Promoted to KNOWLEDGE.md
 
