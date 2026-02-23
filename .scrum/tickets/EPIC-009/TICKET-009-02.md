@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-009
 ## Stakeholder Request: Starting to walk slowly speeds up over like half a second and stopping to walk slows down
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 5
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-004-01
 
 ## Traceability
@@ -56,7 +56,7 @@ The P2 requirement (REQ-009-15 — smooth speed transitions between modes) fits 
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: New acceleration/deceleration model, new movement interpolation pattern
 - **SA guidance**: ADR-007 Decision 2 — linear interpolation, ACCEL_RATE ≈ 2.0, DECEL_RATE ≈ 4.0, asymmetric rates. `moveToward` helper method. Scalar speed, not vector acceleration. Smooth mode transitions are a natural consequence of the target speed + accel/decel model.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed ADR-007 Decision 2 directly, no new patterns or libraries introduced
 
 ## Definition of Done
 
@@ -88,15 +88,19 @@ The P2 requirement (REQ-009-15 — smooth speed transitions between modes) fits 
 
 ### What worked well
 
-- _To be filled after implementation_
+- The `moveToward` helper method is clean and reusable (3 lines). Linear interpolation with clamping is simple and correct by construction — no threshold tuning needed unlike exponential smoothing.
+- ADR-007 Decision 2's rate values (ACCEL_RATE=4.0, DECEL_RATE=8.0) produce the correct timing (0.5s acceleration, 0.25s deceleration) and feel responsive. The asymmetric rates create a satisfying "weighted start, snappy stop" feel.
+- Reflective tests for `moveToward` (testing acceleration, deceleration, clamping, and timing) provide high confidence without needing a display context.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Floating-point precision causes the deceleration frame count to be 16 instead of the mathematically expected 15 at 60fps. `1/60` is not exactly representable in IEEE 754 float, so `8.0 * (1/60f) * 15` doesn't exactly equal `2.0`. Test assertions for frame counts need ±1 tolerance when `tpf` involves non-representable fractions.
+- Deceleration requires storing the last non-zero walk direction (`lastDirection`). Without it, releasing all movement keys sets `walkDirection` to zero, and `zero * currentSpeed = zero` — the player stops instantly despite `currentSpeed > 0`. This is not mentioned in ADR-007 or the ticket but is mechanically necessary for visible deceleration.
 
 ### For future reference
 
-- _To be filled after implementation_
+- When testing frame counts with `tpf = 1/fps`, always use a tolerance range (e.g., ±1 frame) rather than exact equality. Floating-point representation of `1/60`, `1/30`, etc. introduces cumulative rounding errors.
+- The `lastDirection` pattern will also be needed for TICKET-009-03 (mid-air lockout) — the airborne direction is essentially the same concept: preserving direction when input stops driving it.
 
 ### Promoted to KNOWLEDGE.md
 
