@@ -1,6 +1,6 @@
 # EPIC-009: Movement Mechanics Enhancement
 
-## Status: `draft`
+## Status: `refined`
 
 ## Stakeholder Request
 

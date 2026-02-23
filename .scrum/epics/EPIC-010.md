@@ -1,6 +1,6 @@
 # EPIC-010: Debug Visualization Controls
 
-## Status: `draft`
+## Status: `refined`
 
 ## Stakeholder Request
 
