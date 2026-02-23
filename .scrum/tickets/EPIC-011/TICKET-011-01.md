@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-011
 ## Stakeholder Request: Minecraft-style block character model with body, head, arms and legs
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-005-01
