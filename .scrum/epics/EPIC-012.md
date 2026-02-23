@@ -1,6 +1,6 @@
 # EPIC-012: NPC Enemy with Patrol AI
 
-## Status: `draft`
+## Status: `in-progress`
 
 ## Stakeholder Request
 
