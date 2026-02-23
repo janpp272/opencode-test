@@ -277,6 +277,27 @@ BOUNDARIES.md before acting and verify every action is within their role's domai
 6. **PO does NOT read source code to prepare implementation instructions — that is outside PO's domain entirely.**
 7. **PO re-engages only when: (a) a requirement question is escalated, (b) CO notifies PO for Stage 7 acceptance, or (c) a new stakeholder request arrives.**
 
+### KL-023: All agents must be boundary guardians — dual-side awareness and instant escalation
+
+**Source**: Stakeholder directive after KL-001 recurrence (2026-02-23)
+**Date**: 2026-02-23
+**Severity**: CRITICAL — foundational process rule
+
+After the second KL-001 violation (PO orchestrating sprint execution), the stakeholder mandated that **every agent must actively enforce process boundaries from both sides of every handoff**. It is not enough for BOUNDARIES.md to list what each role must not do — every agent must also **refuse improperly routed work** when they are on the receiving end.
+
+**Principles**:
+
+1. **Dual-side accountability**: Both the sender AND the receiver of improperly routed work are responsible for the violation. If PO assigns a ticket to DEV and DEV accepts it, both PO and DEV have violated process.
+2. **Active verification**: Before accepting ANY work request, every agent must verify that the requesting role has the authority to make that request per BOUNDARIES.md's Authorized Work Routing Table.
+3. **Immediate refusal**: If a request violates boundaries, the receiving agent must refuse it immediately — not execute it and report later.
+4. **Cite the rule**: When refusing, cite the specific BOUNDARIES.md section, KL entry, or WORKFLOW.md stage being violated.
+5. **Instant escalation**: Escalate to the level above the highest-ranking participant in the violation. If PO is involved, escalate directly to the Stakeholder since no internal role is above PO.
+6. **Silence is complicity**: An agent that detects a violation and does not refuse/escalate is a participant in the violation.
+
+**Implementation**: Every agent description (po.md, sm.md, dev.md, co.md, sa.md) has been updated with a "CRITICAL: Process Boundary Enforcement (Dual-Side Awareness)" section containing role-specific authorized work sources, refusal examples, and escalation instructions. BOUNDARIES.md has been updated with the Authorized Work Routing Table and Violation Escalation Protocol.
+
+**Rule**: Every agent reads BOUNDARIES.md before accepting work. Every handoff is verified from both sides. Violations are refused and escalated immediately.
+
 ### KL-002: Scrum artifacts on main are invisible to code branches — solved by submodule split
 
 **Source**: Repository restructuring (prior project iteration)

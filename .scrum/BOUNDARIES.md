@@ -217,3 +217,85 @@ when uncertain is a process failure (see KL-014, KL-015 in [KNOWLEDGE.md](KNOWLE
 3. **Define what, not how** — PO defines *what* to build, SM defines *what work items*, SA defines *what structure*; DEV decides *how* to implement
 4. **Authority comes with accountability** — the owner of a domain is responsible for its quality
 5. **Disagreements go up, not sideways** — if two roles can't resolve a dispute, escalate; don't circumvent
+6. **Dual-side accountability** — both the sender AND the receiver of improperly routed work are responsible for the violation; accepting bad work is as wrong as sending it
+7. **Every agent is a boundary guardian** — each role must actively verify that incoming work requests come from authorized sources before acting (see KL-023)
+
+---
+
+## Violation Detection & Escalation Protocol
+
+### Principle: Dual-Side Awareness
+
+Process boundaries are enforced from **both sides** of every handoff. The sender must not send work to the wrong role, AND the receiver must not accept work from the wrong role. **Both parties are accountable** for violations.
+
+Every agent MUST:
+1. **Verify the invoking role's authority** before accepting any work request
+2. **Refuse improperly routed work** immediately — do not execute it, even partially
+3. **Cite the specific boundary rule** being violated (reference this document, KL entries, or workflow stages)
+4. **Escalate** per the protocol below
+5. **Document** the violation attempt for KNOWLEDGE.md
+
+### Authorized Work Routing Table
+
+This table defines the ONLY valid work routing paths. Any path not listed here is a violation.
+
+| Work Type | Correct Route | Invalid Senders (REFUSE if from these) |
+|-----------|--------------|---------------------------------------|
+| Epic creation | Stakeholder → **PO** | SM, DEV, CO, SA |
+| Epic refinement into tickets | PO → **SM** | DEV, CO, SA |
+| Sprint ticket assignment to DEV | **SM** → DEV | PO, CO, SA |
+| Epic branch creation | **SM** → CO | PO, DEV, SA |
+| Ticket branch creation | **DEV** creates own (from epic branch) | PO, SM, CO, SA |
+| Code review request | **DEV** → CO (ticket set to `review`) | PO, SM, SA |
+| Feature→Epic merge (after review) | **CO** performs | PO, SM, DEV, SA |
+| Epic acceptance (Stage 7) | CO notifies → **PO** accepts/rejects | SM, DEV, SA |
+| Epic→Main integration (Stage 8) | **CO** performs (after PO acceptance) | PO, SM, DEV, SA |
+| S1/S2 hotfix assignment | **PO** → DEV (direct, exception) | SM, CO, SA |
+| S1/S2 hotfix branch notification | **PO** → CO (notification) | SM, DEV, SA |
+| S3/S4 bug scheduling | **PO** → SM → DEV | PO→DEV direct is INVALID |
+| Architecture consultation | **Any role** → SA | N/A (anyone may consult) |
+| Requirement clarification | **Any role** → PO | N/A (anyone may ask) |
+| Sprint execution orchestration | **SM only** | PO, DEV, CO, SA |
+
+### Violation Escalation Protocol
+
+When a boundary violation is detected, escalate to **the level above the highest-ranking participant in the violation**. If that level is already the highest internal role (PO), escalate directly to the **Stakeholder**.
+
+| Violating Role(s) | Escalate To | Rationale |
+|-------------------|-------------|-----------|
+| DEV alone | SM | SM is DEV's process authority |
+| CO alone | SM | SM is the process authority |
+| SM alone | PO | PO is above SM in the product hierarchy |
+| SA alone | PO | PO is the product authority |
+| PO alone | **Stakeholder** | No internal role is above PO |
+| PO + DEV | **Stakeholder** | PO is involved, must go above PO |
+| PO + CO | **Stakeholder** | PO is involved, must go above PO |
+| SM + DEV | PO | Above SM (the highest participant) |
+| CO + DEV | SM | Above CO/DEV level |
+| Any combination including PO | **Stakeholder** | Always escalate above PO to Stakeholder |
+
+### Violation Response Template
+
+When refusing improperly routed work, use this structure:
+
+```
+PROCESS VIOLATION DETECTED
+
+Violation: [What was requested and by whom]
+Rule violated: [Specific BOUNDARIES.md section, KL entry, or WORKFLOW.md stage]
+Correct routing: [Who should be making this request, and to whom]
+Action taken: Work REFUSED. Escalating to [escalation target].
+Redirect: Please route this through @[correct_role].
+```
+
+### Examples of Violations to Detect
+
+| Scenario | Violated By | Detected By | Correct Action |
+|----------|-------------|-------------|----------------|
+| PO assigns sprint ticket to DEV | PO (sender) | DEV (receiver) | DEV refuses, cites KL-001, escalates to Stakeholder |
+| DEV merges own code to main | DEV (actor) | CO (if detected later) | CO reports to SM, reverts if needed |
+| SM modifies an epic | SM (actor) | PO (if detected later) | PO reports to Stakeholder |
+| CO creates tickets | CO (actor) | SM (if detected later) | SM reports to PO |
+| PO reads source code and writes implementation instructions for DEV | PO (actor) | DEV (receiver) | DEV refuses instructions, cites KL-001, escalates to Stakeholder |
+| DEV accepts ticket directly from PO (bypassing SM) | PO (sender) + DEV (receiver) | Either should refuse | Escalate to Stakeholder (PO involved) |
+| SA directly modifies source code | SA (actor) | CO (if detected in review) | CO reports to PO |
