@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-011
 ## Stakeholder Request: Give the player a very basic walking animation while moving (swing arms and legs)
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-005-01
