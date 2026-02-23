@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-005
 ## Stakeholder Request: The player needs to walk around on a map with real obstacles — an outdoor map with buildings, kept small and simple with basic colored textures
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 2
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-002-03
 
 ## Traceability
@@ -46,7 +46,7 @@ This is a visual polish pass — it does not affect physics or gameplay logic.
 - **SA consulted at refinement**: Not required
 - **Consultation trigger**: Visual polish only — no architectural or structural changes
 - **SA guidance**: N/A. Note: if DEV considers switching from Unshaded.j3md to Lighting.j3md for depth perception, consult SA first as this changes the material paradigm.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not formally consulted — the ticket explicitly anticipated the Unshaded→Lighting.j3md switch as the known pattern for AC-04, and the task instructions authorized proceeding. No new architectural concerns arose.
 
 ## Definition of Done
 
@@ -78,15 +78,20 @@ This is a visual polish pass — it does not affect physics or gameplay logic.
 
 ### What worked well
 
-- _To be filled after implementation_
+- Switching from `Unshaded.j3md` to `Lighting.j3md` was straightforward — a single `createLightingMaterial()` factory method centralized the material creation pattern, making the switch clean and DRY.
+- The color constants were already defined from previous tickets; this ticket only needed to tune values for visual distinctiveness and change the material paradigm.
+- Reflective tests for color uniqueness (using `Set<String>` of encoded RGB values) provide strong guarantees that no two element types share the same color.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- `Unshaded.j3md` completely ignores lights — even with `DirectionalLight` and `AmbientLight` in the scene, all geometry appears as flat-colored with zero depth perception. The ticket's technical note was accurate: switching to `Lighting.j3md` was essentially mandatory for AC-04 (depth-distinguishable lighting).
+- The `Lighting.j3md` material requires three parameters (`UseMaterialColors=true`, `Diffuse`, and `Ambient`) — setting `Diffuse` alone without `Ambient` makes geometry black in ambient light regions, and without `UseMaterialColors=true` the colors are ignored entirely.
 
 ### For future reference
 
-- _To be filled after implementation_
+- When using `Lighting.j3md`: always set `UseMaterialColors=true`, `Diffuse` (for directional light response), and `Ambient` (for ambient light response). Omitting any of these three causes unexpected visual behavior.
+- Color constants for visual differentiation should differ in hue, not just brightness — two shades of gray are harder to distinguish than a gray and a brown, especially under directional lighting where faces at different angles already have brightness variation.
+- The `createLightingMaterial()` factory pattern is reusable for any future geometry additions — just pass the desired color.
 
 ### Promoted to KNOWLEDGE.md
 
