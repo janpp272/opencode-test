@@ -235,6 +235,7 @@ CO is a potential bottleneck (single role handling all reviews and merges). Miti
 - CO does **not** prioritize work (that's PO + SM)
 - CO does **not** create or modify tickets (that's SM)
 - CO does **not** modify epics or requirements (that's PO)
+- CO does **not** commit scrum artifacts belonging to other roles — CO commits only review documents (`.scrum/reviews/`)
 
 See [BOUNDARIES.md](BOUNDARIES.md) for the full rules.
 

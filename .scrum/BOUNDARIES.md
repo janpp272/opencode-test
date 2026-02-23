@@ -177,6 +177,7 @@ In short:
 | Repo configuration | CO | CO only | All | `[config][CO]` |
 | Git branches (`main`, epic, hotfix) | CO | CO (create/merge/delete), DEV (commit to ticket branches) | All | `[merge]` or `[rollback]` (CO only) |
 | KNOWLEDGE.md | Any role | Each role contributes to their own section | All | `[scrum][<ROLE>]` |
+| PI document (`.scrum/pis/`) | SM | SM (creation + sprint mapping), PO (acceptance record + learnings) | All | `[scrum][SM]` or `[scrum][PO]` |
 
 ---
 

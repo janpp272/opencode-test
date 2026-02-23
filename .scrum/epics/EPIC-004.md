@@ -1,6 +1,6 @@
 # EPIC-004: Physics-Based Player Movement
 
-## Status: `refined`
+## Status: `done`
 
 ## Stakeholder Request
 
@@ -18,33 +18,33 @@ Physics-based movement is the prerequisite for any meaningful gameplay. Without 
 
 ### Must Have (P1)
 
-- [ ] **REQ-004-01**: Bullet physics engine integrated into the application via `BulletAppState`
-  - **Test**: `BulletAppState` is registered in `Main.simpleInitApp()` before all other custom AppStates; `jme3-bullet` and `jme3-bullet-native` are declared as dependencies in `build.gradle.kts`
-- [ ] **REQ-004-02**: Player uses `BetterCharacterControl` attached to a player `Node` for physics-driven movement
+- [x] **REQ-004-01**: Bullet physics engine integrated into the application via `BulletAppState`
+  - **Test**: `BulletAppState` is registered in `Main.simpleInitApp()` before all other custom AppStates; `jme3-jbullet` is declared as a dependency in `build.gradle.kts`
+- [x] **REQ-004-02**: Player uses `BetterCharacterControl` attached to a player `Node` for physics-driven movement
   - **Test**: `PlayerControlState` creates a `Node` with `BetterCharacterControl` attached; movement is driven via `setWalkDirection()` instead of direct camera manipulation
-- [ ] **REQ-004-03**: Gravity — the player is pulled downward and comes to rest on solid surfaces
+- [x] **REQ-004-03**: Gravity — the player is pulled downward and comes to rest on solid surfaces
   - **Test**: When the game launches, the player falls from a slight height and lands on the ground plane; the player does not float or hover
-- [ ] **REQ-004-04**: Collision detection — the player cannot walk through solid geometry (floor, walls, obstacles)
+- [x] **REQ-004-04**: Collision detection — the player cannot walk through solid geometry (floor, walls, obstacles)
   - **Test**: Place a test wall in front of the player; walking into it stops the player rather than passing through
-- [ ] **REQ-004-05**: Jump mechanic — pressing spacebar causes the player to jump
+- [x] **REQ-004-05**: Jump mechanic — pressing spacebar causes the player to jump
   - **Test**: Pressing spacebar while on the ground causes the player to rise and then fall back to the ground; pressing spacebar while airborne has no effect
-- [ ] **REQ-004-06**: Camera follows the physics-driven player node at eye height
+- [x] **REQ-004-06**: Camera follows the physics-driven player node at eye height
   - **Test**: The camera position tracks the player node's world translation plus an eye-height offset; mouse look (yaw/pitch) continues to work as before
-- [ ] **REQ-004-07**: Existing shooting mechanic continues to work without modification
+- [x] **REQ-004-07**: Existing shooting mechanic continues to work without modification
   - **Test**: Left-click still produces a muzzle flash particle effect and gunshot sound; `ShootingState.java` has zero code changes
-- [ ] **REQ-004-08**: WASD movement works relative to the camera's facing direction (strafe/forward/back)
+- [x] **REQ-004-08**: WASD movement works relative to the camera's facing direction (strafe/forward/back)
   - **Test**: Pressing W moves the player in the direction the camera is facing; A/D strafe left/right relative to the camera; S moves backward
 
 ### Should Have (P2)
 
-- [ ] **REQ-004-09**: Player spawns at a configurable spawn point (position defined as a constant, easy to change)
+- [x] **REQ-004-09**: Player spawns at a configurable spawn point (position defined as a constant, easy to change)
   - **Test**: A `SPAWN_POINT` constant exists; changing it changes where the player appears on launch
-- [ ] **REQ-004-10**: Physics parameters (gravity strength, jump force, player dimensions) are defined as named constants, not magic numbers
+- [x] **REQ-004-10**: Physics parameters (gravity strength, jump force, player dimensions) are defined as named constants, not magic numbers
   - **Test**: Constants for gravity, jump force, capsule radius, capsule height, and mass exist in `PlayerControlState` or a shared location
 
 ### Could Have (P3)
 
-- [ ] **REQ-004-11**: Basic physics debug visualization can be toggled (shows collision shapes as wireframes)
+- [x] **REQ-004-11**: Basic physics debug visualization can be toggled (shows collision shapes as wireframes)
   - **Test**: Setting `bulletAppState.setDebugEnabled(true)` renders collision shape outlines
 
 ### Won't Have (this iteration)
@@ -87,8 +87,7 @@ Physics-based movement is the prerequisite for any meaningful gameplay. Without 
 
 ### External Dependencies
 
-- `org.jmonkeyengine:jme3-bullet:3.6.1-stable` — jME Bullet physics Java API
-- `org.jmonkeyengine:jme3-bullet-native:3.6.1-stable` — platform-specific native Bullet library
+- `org.jmonkeyengine:jme3-jbullet:3.6.1-stable` — jME Bullet physics (pure-Java jBullet implementation, see KL-016)
 
 ## Open Questions
 
@@ -111,7 +110,9 @@ Physics-based movement is the prerequisite for any meaningful gameplay. Without 
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: Accepted
+- **Date**: 2026-02-23
+- **Notes**: All 11 requirements verified against source code. 8/8 P1 (Must Have) fully met, 2/2 P2 (Should Have) fully met, 1/1 P3 (Could Have) fully met. REQ-004-05 (jump double-jump guard) — the double-jump prevention is handled internally by `BetterCharacterControl.jump()` which checks `onGround()` before allowing a jump, rather than explicit application-level guard code. This is functionally correct and the preferred pattern — no need to duplicate engine-internal logic.
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
 
@@ -119,19 +120,23 @@ Physics-based movement is the prerequisite for any meaningful gameplay. Without 
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- REQ-004-01 originally referenced `jme3-bullet` + `jme3-bullet-native` which don't exist for jME 3.6.1. The correct dependency is `jme3-jbullet`. Requirements that reference specific library artifacts should be validated against the actual package ecosystem before finalization. Promoted as KL-016.
+- REQ-004-05's double-jump guard is a good example of specifying WHAT behavior is expected (no airborne jumps) without over-specifying HOW — the engine handles it internally. Future requirements should similarly focus on observable behavior.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- The epic was well-scoped. Three tickets across two sprints (8 + 2 pts bridge sprint + 5 pts prior sprint) delivered cleanly. The cross-epic dependency with EPIC-005 was correctly identified and sequenced — EPIC-005's first ticket landed in the same sprint as EPIC-004's last ticket, enabling smooth overlap without blocking.
+- Including a minimal test surface (REQ-004-04 collision test wall) in this epic was valuable for verifying physics before the real map existed in EPIC-005.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- The stakeholder's request naturally split into two epics (physics movement + map). Confirming this split early avoided scope creep — physics could be validated independently before building the map on top.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- KL-016: `jme3-jbullet` for jME 3.4+ (not `jme3-bullet` / `jme3-bullet-native`)
+- KL-017: `BetterCharacterControl.warp()` required alongside `setLocalTranslation()`
+- KL-018: `setWalkDirection()` needs `tpf` scaling
 
 ---
 

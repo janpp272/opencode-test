@@ -1,6 +1,6 @@
 # EPIC-005: Playable Map with Obstacles
 
-## Status: `refined`
+## Status: `done`
 
 ## Stakeholder Request
 
@@ -18,33 +18,33 @@ A real map transforms the experience from "walking on a grey plane" to "explorin
 
 ### Must Have (P1)
 
-- [ ] **REQ-005-01**: New `MapState` AppState in package `com.fps.map` replaces `WorldState`
+- [x] **REQ-005-01**: New `MapState` AppState in package `com.fps.map` replaces `WorldState`
   - **Test**: `MapState` class exists, extends `BaseAppState`, is registered in `Main`; `WorldState` is deleted; game launches with the new map
-- [ ] **REQ-005-02**: Small enclosed outdoor map with a ground plane and perimeter walls
+- [x] **REQ-005-02**: Small enclosed outdoor map with a ground plane and perimeter walls
   - **Test**: The player spawns inside a walled area; walking to any edge encounters a wall; the ground is solid and extends to all perimeter walls
-- [ ] **REQ-005-03**: At least one building the player can enter through a doorway
+- [x] **REQ-005-03**: At least one building the player can enter through a doorway
   - **Test**: A building with walls, a floor, a roof, and at least one doorway exists on the map; the player can walk through the doorway into the interior and back out
-- [ ] **REQ-005-04**: Obstacle variety — walls, crates/boxes, and at least one ramp or staircase
+- [x] **REQ-005-04**: Obstacle variety — walls, crates/boxes, and at least one ramp or staircase
   - **Test**: At least one freestanding wall (partial cover), at least two crates/boxes of varying size, and at least one ramp or staircase exist on the map; the player can walk up the ramp/stairs to reach a higher elevation
-- [ ] **REQ-005-05**: All map geometry has physics collision — the player cannot walk through any surface
+- [x] **REQ-005-05**: All map geometry has physics collision — the player cannot walk through any surface
   - **Test**: Every map element (ground, walls, buildings, crates, ramps) has a `RigidBodyControl` with mass=0 added to the physics space; the player collides with all of them
-- [ ] **REQ-005-06**: Simple colored/textured materials — prototype visuals, no external art assets
+- [x] **REQ-005-06**: Simple colored/textured materials — prototype visuals, no external art assets
   - **Test**: All geometry uses programmatically created materials (colored `Unshaded.j3md` or similar); no `loadTexture()` or `loadModel()` calls referencing external files
-- [ ] **REQ-005-07**: Modular map architecture — map elements are organized as separate Nodes, easy to add/remove/rearrange
+- [x] **REQ-005-07**: Modular map architecture — map elements are organized as separate Nodes, easy to add/remove/rearrange
   - **Test**: The scene graph has distinct named Nodes for ground, perimeter walls, the building, and obstacles; removing any Node (other than ground) does not crash the game
-- [ ] **REQ-005-08**: Player spawn point is defined on the map and the player spawns there
+- [x] **REQ-005-08**: Player spawn point is defined on the map and the player spawns there
   - **Test**: `MapState` defines a `SPAWN_POINT` constant; `PlayerControlState` reads it and positions the player there on initialization
 
 ### Should Have (P2)
 
-- [ ] **REQ-005-09**: Ambient and directional lighting appropriate for an outdoor scene
+- [x] **REQ-005-09**: Ambient and directional lighting appropriate for an outdoor scene
   - **Test**: The map has at least one directional light (sunlight) and one ambient light; geometry casts and receives visible shadows or at minimum has depth-distinguishable lighting
-- [ ] **REQ-005-10**: Map elements use distinct colors to be visually distinguishable (e.g., grey ground, brown crates, beige walls, dark roof)
+- [x] **REQ-005-10**: Map elements use distinct colors to be visually distinguishable (e.g., grey ground, brown crates, beige walls, dark roof)
   - **Test**: Different element types are visually distinguishable by color when viewing the map in-game
 
 ### Could Have (P3)
 
-- [ ] **REQ-005-11**: Basic shadows from directional light to add visual depth
+- [ ] **REQ-005-11**: Basic shadows from directional light to add visual depth — **deferred** (P3, not implemented this iteration)
   - **Test**: Enabling shadow rendering produces visible shadows on the ground from buildings and obstacles
 
 ### Won't Have (this iteration)
@@ -88,7 +88,7 @@ A real map transforms the experience from "walking on a grey plane" to "explorin
 
 | Dependency | Direction | Nature | Status |
 |-----------|-----------|--------|--------|
-| EPIC-004 | blocks this epic | Physics engine must be integrated; `BulletAppState` and `PhysicsSpace` must exist for map collision bodies to work | pending |
+| EPIC-004 | blocks this epic | Physics engine must be integrated; `BulletAppState` and `PhysicsSpace` must exist for map collision bodies to work | resolved |
 | EPIC-001/002/003 (PI-001) | blocks this epic | Core application, player states, shooting — must exist | resolved |
 
 ### External Dependencies
@@ -117,7 +117,9 @@ A real map transforms the experience from "walking on a grey plane" to "explorin
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: Accepted
+- **Date**: 2026-02-23
+- **Notes**: All 10 implemented requirements verified against source code. 8/8 P1 (Must Have) fully met, 2/2 P2 (Should Have) fully met. P3 REQ-005-11 (shadows) explicitly deferred — not required for acceptance. MapState correctly replaces WorldState, all map geometry has physics collision, modular Node architecture with factory methods, programmatic materials using `Lighting.j3md`, proper spawn point integration with PlayerControlState, and outdoor lighting (ambient + directional). Awaiting CO integration to `game/main` for status transition to `done`.
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
 
@@ -125,19 +127,23 @@ A real map transforms the experience from "walking on a grey plane" to "explorin
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- REQ-005-06 explicitly prohibiting `loadTexture()`/`loadModel()` was a proactive requirement derived from CR-001 lessons (KL-012). This prevention-oriented requirement proved valuable — DEV used programmatic `Lighting.j3md` materials throughout, completely avoiding the asset-loading class of bug.
+- REQ-005-07 (modular Node architecture) was well-specified. The resulting scene graph has clearly named Nodes (Ground, PerimeterWalls, Building, Obstacles) that can be independently added/removed. This requirement will make future map expansion trivial.
+- REQ-005-11 (shadows) was correctly prioritized as P3 (Could Have). Shadows add visual polish but aren't essential for the prototype. Deferring was the right call — it avoids complexity without impacting gameplay.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- Four tickets across two sprints (5 + 3 + 3 + 2 pts = 13 pts total) was a good decomposition. The first ticket (MapState foundation with ground + perimeter walls) bridged the EPIC-004→005 transition in SPRINT-002-02, while the remaining three tickets filled SPRINT-002-03.
+- The spawn point integration between MapState (defines `SPAWN_POINT`) and PlayerControlState (reads it) was a clean cross-package interface. SA's guidance to make it a public constant was pragmatic.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- The stakeholder's "keep it simple, basic colored textures" directive was well-captured in REQ-005-06. Using `Lighting.j3md` instead of `Unshaded.j3md` was a good DEV decision that delivers better visual quality while still meeting the "simple prototype" intent.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- KL-019: `depthFirstTraversal` for physics cleanup in AppState.cleanup()
+- KL-020: `Lighting.j3md` requires `UseMaterialColors`, `Diffuse`, and `Ambient` parameters
 
 ---
 
