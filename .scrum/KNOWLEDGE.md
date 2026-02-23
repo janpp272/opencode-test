@@ -203,6 +203,17 @@ Concrete case: `BlockCharacterFactory` creates HEAD as a `Geometry`. `WalkAnimat
 
 **Rule**: When storing references from `Node.getChild()`, always use `Spatial` type unless you are 100% certain the child is a `Node` AND you need `Node`-specific methods (like `getChild()`, `attachChild()`). Never cast `getChild()` results to `Node` without an `instanceof` check.
 
+### KL-026: Source-level absence tests match Javadoc and comments — not just code
+
+**Source**: TICKET-012-01, TICKET-012-02 (SPRINT-005-02)
+**Date**: 2026-02-23
+
+When writing structural tests that assert a source file does NOT contain a certain class name (e.g., `assertFalse(content.contains("BetterCharacterControl"))` to verify no physics is used), the test will also match the class name in Javadoc comments, regular comments, and string literals — not just import statements or code usage.
+
+This was encountered in both TICKET-012-01 and TICKET-012-02, where Javadoc documented what the class does NOT use (mentioning `BetterCharacterControl` and `RigidBodyControl` by name), causing the absence test to fail.
+
+**Rule**: When writing source-level absence tests: (1) rephrase documentation to avoid naming the forbidden classes, OR (2) make the test smarter by checking only import lines and non-comment code, OR (3) accept that documenting what IS NOT used requires not naming it directly.
+
 ---
 
 ## Code Quality & Integration (CO)

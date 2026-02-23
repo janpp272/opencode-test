@@ -1,6 +1,6 @@
 # SPRINT-005-02
 
-## Status: `active`
+## Status: `completed`
 ## Duration: 1 sprint interval
 
 ## Sprint Goal
@@ -54,7 +54,12 @@ Create the NPC enemy with circular patrol AI — after this sprint, a block char
 - All EPIC-012 tickets now done — epic ready for PO acceptance
 
 ### Interval 3
-- _To be filled during sprint_
+- PO accepted EPIC-012 (commit `971fe65`) — all 13 requirements satisfied (12 P1, 1 P2)
+- CO integrated epic/EPIC-012 to game/main (fast-forward to `a1017b3`)
+- CO created tag v0.5.0 for PI-005 completion
+- CO deleted epic/EPIC-012 branch
+- CO updated submodule pointer (commit `779f3be`)
+- SPRINT-005-02 complete — PI-005 fully delivered
 
 ### Interval 4
 - _To be filled during sprint_
@@ -71,49 +76,58 @@ Create the NPC enemy with circular patrol AI — after this sprint, a block char
 ## Sprint Review
 
 ### Completed
-- _To be filled at sprint end_
+- TICKET-012-01: CirclePatrolControl (3 pts) — done
+- TICKET-012-02: EnemyState AppState (5 pts) — done
+- EPIC-012 accepted by PO, integrated to game/main, tagged v0.5.0
 
 ### Not Completed
-- _To be filled at sprint end_
+- None — all planned work completed
 
 ### Velocity
 - **Planned**: 8 points
-- **Completed**: _To be filled_
+- **Completed**: 8 points
 
 ## Retrospective
 
 ### What went well
-- _To be filled at sprint end_
+- Both tickets passed CO review on first attempt — zero findings
+- Integration ticket (TICKET-012-02) was clean ~20 lines of meaningful logic — well-defined APIs from dependency tickets
+- SA's ADR-008 and upfront consultation eliminated all architectural questions
+- Total PI-005 delivered: 18 points across 4 tickets, 2 sprints, 2 epics — all accepted
 
 ### What could improve
-- _To be filled at sprint end_
+- Source-level absence tests match Javadoc/comments too — need to account for class names in documentation (seen in both TICKET-012-01 and TICKET-012-02)
+- Visual verification of enemy behavior was limited to log confirmation in headless CI
 
 ### Action items
-- _To be filled at sprint end_
+- DEV: When writing negative source-level tests (asserting a class is NOT used), account for class name mentions in Javadoc/comments
 
 ## Sprint Learnings
 
 ### Estimation accuracy
 
-- _To be filled at sprint end_
+- TICKET-012-01 (3 pts) was accurate — straightforward AbstractControl with established pattern
+- TICKET-012-02 (5 pts) was accurate — integration ticket with well-defined dependencies
 
 ### Capacity & planning
 
-- _To be filled at sprint end_
+- 8 of 13 points committed (62% utilization). No overflow, no issues. Lower utilization was appropriate given cross-epic dependency.
 
 ### Collaboration observations
 
-- _To be filled at sprint end_
+- Second sprint benefited heavily from SPRINT-005-01 patterns — AbstractControl, structural tests, and factory usage all transferred directly
+- CO reviews were clean (both approved first try) — a marked improvement over SPRINT-005-01 where one fix cycle was needed
 
 ### Ticket learnings review
 
 | Ticket | Key Learning | Promote to KNOWLEDGE.md? |
 |--------|-------------|-------------------------|
-| _To be filled_ | _To be filled_ | _To be filled_ |
+| TICKET-012-01 | Source-level absence tests match Javadoc/comments too | Yes — general testing pitfall |
+| TICKET-012-02 | Integration tickets are clean when dependency APIs are well-defined | No — good practice, not a gotcha |
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- Source-level absence tests and Javadoc/comments (from TICKET-012-01)
 
 ---
 
