@@ -5,9 +5,7 @@
      See PI-FRAMEWORK.md for details. -->
 
 ## Status: `planning`
-## Duration: 1 week
-## Start Date: YYYY-MM-DD
-## End Date: YYYY-MM-DD
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -15,7 +13,7 @@ _One sentence describing the primary objective of this sprint._
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | _DEV name_ | _X_ | _X_ |
 
@@ -30,21 +28,21 @@ _One sentence describing the primary objective of this sprint._
 
 **Total committed**: _X_ story points
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (YYYY-MM-DD)
+### Interval 1
 - _Progress notes_
 
-### Day 2 (YYYY-MM-DD)
+### Interval 2
 - _Progress notes_
 
-### Day 3 (YYYY-MM-DD)
+### Interval 3
 - _Progress notes_
 
-### Day 4 (YYYY-MM-DD)
+### Interval 4
 - _Progress notes_
 
-### Day 5 (YYYY-MM-DD)
+### Interval 5
 - _Progress notes_
 
 ## Blockers

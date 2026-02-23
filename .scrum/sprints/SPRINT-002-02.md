@@ -1,9 +1,7 @@
 # SPRINT-002-02
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-03-22
-## End Date: 2026-03-28
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -11,7 +9,7 @@ Complete EPIC-004 (jump mechanic) and establish the playable map foundation — 
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -39,9 +37,9 @@ Complete EPIC-004 (jump mechanic) and establish the playable map foundation — 
 - Cross-epic dependency: EPIC-004 tickets are completed in this sprint before EPIC-005 work begins. TICKET-004-03 should be implemented first, then TICKET-005-01.
 - TICKET-005-01 replaces WorldState with MapState. This is a significant change that requires updating Main.java registration and deleting the WorldState class.
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-03-22)
+### Interval 1
 - Sprint activated, both tickets set to `ready`
 - TICKET-004-03 (Jump Mechanic) assigned to DEV — implement first to complete EPIC-004
 - TICKET-005-01 (MapState) assigned to DEV — blocked until EPIC-004 accepted and integrated
@@ -49,7 +47,7 @@ Complete EPIC-004 (jump mechanic) and establish the playable map foundation — 
 - DEV completed TICKET-004-03 implementation — MAPPING_JUMP constant, spacebar binding, JUMP_FORCE constant, characterControl.jump() on press, all tests passing
 - TICKET-004-03 moved to `review`, requesting CO code review
 
-### Day 2 (2026-03-23)
+### Interval 2
 - CO reviewed TICKET-004-03: APPROVED, merged to `epic/EPIC-004` (commit 37c1de2)
 - TICKET-004-03 marked `done` (2 pts completed)
 - **EPIC-004 is now complete** — all 3 tickets done (004-01, 004-02, 004-03)
@@ -57,18 +55,18 @@ Complete EPIC-004 (jump mechanic) and establish the playable map foundation — 
 - PO accepts EPIC-004 — physics movement with gravity, collision, and jumping is complete
 - Requesting CO to integrate `epic/EPIC-004` to `game/main` and create version tag
 
-### Day 3 (2026-03-24)
+### Interval 3
 - CO integrated `epic/EPIC-004` to `game/main` (merge commit 0b8f03e), tagged `v0.4.0`
 - CO created `epic/EPIC-005` from updated `game/main` (includes EPIC-004)
 - CO created `ticket/EPIC-005-01` from `epic/EPIC-005`
 - DEV picking up TICKET-005-01 (MapState with Ground Plane and Perimeter Walls)
 
-### Day 4 (2026-03-25)
+### Interval 4
 - DEV completed TICKET-005-01 implementation — MapState with 60×60 ground, 4 perimeter walls (8 units tall), Unshaded materials, explicit physics cleanup, WorldState deleted
 - All tests passing, app launches successfully
 - TICKET-005-01 moved to `review`, requesting CO code review
 
-### Day 5 (2026-03-28)
+### Interval 5
 - CO reviewed TICKET-005-01: APPROVED, merged to `epic/EPIC-005` (commit fef746e)
 - TICKET-005-01 marked `done` (5 pts completed)
 - All sprint tickets complete — 7/7 points delivered

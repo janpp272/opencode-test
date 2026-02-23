@@ -1,9 +1,7 @@
 # SPRINT-002-01
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-03-15
-## End Date: 2026-03-21
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -11,7 +9,7 @@ Integrate Bullet physics engine and implement physics-based player movement — 
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -32,9 +30,9 @@ Integrate Bullet physics engine and implement physics-based player movement — 
 |------|----------------------|------------------------|
 | EPIC-004 | 2 of 3 (TICKET-004-01, TICKET-004-02) | In progress — jump mechanic remains (SPRINT-002-02) |
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-03-15)
+### Interval 1
 - Sprint activated, tickets set to `ready`
 - Requesting CO to create epic branch `epic/EPIC-004`
 - CO created `epic/EPIC-004` from `game/main` @ 834dc3e
@@ -42,24 +40,24 @@ Integrate Bullet physics engine and implement physics-based player movement — 
 - DEV completed TICKET-004-01 implementation. Note: used `jme3-jbullet` instead of `jme3-bullet`+`jme3-bullet-native` (artifacts don't exist for jME 3.6.1)
 - TICKET-004-01 moved to `review`, requesting CO code review
 
-### Day 2 (2026-03-16)
+### Interval 2
 - CO reviewed TICKET-004-01: APPROVED, merged to `epic/EPIC-004` (commit 820a33b)
 - TICKET-004-01 marked `done` (3 pts completed)
 - TICKET-004-01 dependency resolved — TICKET-004-02 unblocked
 - DEV picking up TICKET-004-02
 
-### Day 3 (2026-03-17)
+### Interval 3
 - DEV completed TICKET-004-02 implementation (84 tests passing, application launched successfully)
 - TICKET-004-02 moved to `review`, requesting CO code review
 - Key changes: PlayerControlState refactored to BetterCharacterControl, WorldState ground+pillars have RigidBodyControl(0f), MOVE_SPEED migrated, ShootingState unchanged
 
-### Day 4 (2026-03-18)
+### Interval 4
 - CO reviewed TICKET-004-02: APPROVED, merged to `epic/EPIC-004` (commit c574d5d)
 - TICKET-004-02 marked `done` (5 pts completed)
 - All sprint tickets complete — 8/8 points delivered
-- Sprint completed ahead of schedule (Day 4 of 5)
+- Sprint completed ahead of schedule (Interval 4 of 5)
 
-### Day 5 (2026-03-21)
+### Interval 5
 - Sprint review and retrospective
 
 ## Blockers
@@ -91,7 +89,7 @@ Integrate Bullet physics engine and implement physics-based player movement — 
 - CO review process smooth — both reviews approved on first pass, no changes requested
 - KL-015 process compliance: DEV ran application for both tickets, CO ran tests before reviewing
 - ShootingState zero-change requirement (AC-06) validated KL-010 AppState decoupling pattern
-- Sprint completed on Day 4 of 5 — ahead of schedule
+- Sprint completed on Interval 4 of 5 — ahead of schedule
 
 ### What could improve
 - WorldState.cleanup() doesn't explicitly remove RigidBodyControl from physics space (CO noted as informational — to address in EPIC-005 MapState work)
@@ -111,7 +109,7 @@ Integrate Bullet physics engine and implement physics-based player movement — 
 
 ### Capacity & planning
 
-- 8 of 13 capacity points committed; completed all 8 by Day 4 — suggests room for slightly more ambitious sprint loading, but conservative approach was appropriate for first PI-002 sprint with new physics subsystem
+- 8 of 13 capacity points committed; completed all 8 by Interval 4 — suggests room for slightly more ambitious sprint loading, but conservative approach was appropriate for first PI-002 sprint with new physics subsystem
 
 ### Collaboration observations
 

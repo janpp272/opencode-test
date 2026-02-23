@@ -1,9 +1,7 @@
 # SPRINT-001-03
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-03-08
-## End Date: 2026-03-14
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -13,7 +11,7 @@ Implement shooting mechanic with visual muzzle flash — completing the PI-001 p
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -34,28 +32,28 @@ Implement shooting mechanic with visual muzzle flash — completing the PI-001 p
 |------|----------------------|------------------------|
 | EPIC-003 | All 2 (TICKET-003-01, 003-02) | `done` — PO accepted, integrated to main |
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-03-08)
+### Interval 1
 - Sprint begins
 - TICKET-003-01 moved to in_progress
 - DEV created `ticket/EPIC-003-01` branch, implemented ShootingState with muzzle flash
 - TICKET-003-01 submitted for review
 
-### Day 2 (2026-03-09)
+### Interval 2
 - CO reviewed and approved TICKET-003-01, merged to epic/EPIC-003
 - TICKET-003-01 done (5 pts)
 - TICKET-003-02 moved to in_progress
 - DEV created `ticket/EPIC-003-02` branch, added placeholder sound effect
 
-### Day 3 (2026-03-10)
+### Interval 3
 - CO reviewed and approved TICKET-003-02, merged to epic/EPIC-003
 - TICKET-003-02 done (2 pts)
 - EPIC-003 submitted for PO acceptance
 - PO accepted EPIC-003 (all 9 requirements met)
 - CO integrated epic/EPIC-003 to game/main
 
-### Day 4–5
+### Interval 4–5
 - Sprint closed early — all work complete
 
 ## Blockers

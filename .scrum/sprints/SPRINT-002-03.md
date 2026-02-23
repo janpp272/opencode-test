@@ -1,9 +1,7 @@
 # SPRINT-002-03
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-03-29
-## End Date: 2026-04-04
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -11,7 +9,7 @@ Complete the playable map — add a building, obstacles, and outdoor lighting to
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -39,9 +37,9 @@ Complete the playable map — add a building, obstacles, and outdoor lighting to
 - TICKET-005-04 (lighting) has a soft dependency on 005-02 and 005-03 — it should be done last so all geometry exists for color differentiation. However, it can technically be done earlier since colors can be adjusted when new geometry is added.
 - Recommended implementation order: TICKET-005-02 → TICKET-005-03 → TICKET-005-04 (building first provides the most complex collision test, obstacles add variety, lighting polishes everything at the end).
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-03-29)
+### Interval 1
 - Sprint activated, all 3 tickets set to `ready`, assigned to DEV
 - Recommended order: TICKET-005-02 → TICKET-005-03 → TICKET-005-04
 - CO created `ticket/EPIC-005-02` from `epic/EPIC-005`
@@ -49,20 +47,20 @@ Complete the playable map — add a building, obstacles, and outdoor lighting to
 - DEV completed TICKET-005-02 implementation — BuildingNode with 8 geometry pieces (floor, roof, 3 solid walls, 2 doorway segments, lintel), 10×8 footprint, 1.5×2.5 doorway, all with RigidBodyControl(0f), Unshaded materials, 14 new structural tests
 - TICKET-005-02 moved to `review`, requesting CO code review
 
-### Day 2 (2026-03-30)
+### Interval 2
 - CO reviewed TICKET-005-02: APPROVED (after learnings filled), merged to `epic/EPIC-005` (commit 1527141)
 - TICKET-005-02 marked `done` (3 pts completed)
 - Requesting CO to create `ticket/EPIC-005-03` from `epic/EPIC-005`
 - DEV to pick up TICKET-005-03 (Obstacles — Walls, Crates, and Ramp)
 
-### Day 3 (2026-03-31)
+### Interval 3
 - CO reviewed TICKET-005-03: APPROVED, merged to `epic/EPIC-005` (commit 81ee936)
 - TICKET-005-03 marked `done` (3 pts completed — 6/8 sprint points done)
 - CO noted MapState is 608 lines — SA should evaluate extraction at epic integration gate
 - Requesting CO to create `ticket/EPIC-005-04` from `epic/EPIC-005`
 - DEV to pick up TICKET-005-04 (Outdoor Lighting and Visual Differentiation) — final ticket
 
-### Day 4 (2026-04-01)
+### Interval 4
 - CO created `ticket/EPIC-005-03` from `epic/EPIC-005`
 - DEV completed TICKET-005-03 implementation — ObstaclesNode with freestanding wall, 2 crates (1×1×1 and 1.5³), ramp at 30°, all with RigidBodyControl(0f), 13 new tests
 - TICKET-005-03 moved to `review`
@@ -74,7 +72,7 @@ Complete the playable map — add a building, obstacles, and outdoor lighting to
 - **All sprint tickets complete — EPIC-005 is fully implemented on `epic/EPIC-005`**
 - EPIC-005 ready for PO acceptance
 
-### Day 5 (2026-04-04)
+### Interval 5
 - Sprint review and retrospective completed
 - KL-020 promoted to KNOWLEDGE.md (Lighting.j3md parameters)
 - Sprint marked `completed` — 8/8 points delivered

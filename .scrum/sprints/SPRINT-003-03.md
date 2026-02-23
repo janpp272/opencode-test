@@ -1,9 +1,7 @@
 # SPRINT-003-03
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-04-19
-## End Date: 2026-04-25
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -11,7 +9,7 @@ Complete the HUD — crosshair, ammo counter, hotbar display, reload indicator, 
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -40,29 +38,29 @@ Complete the HUD — crosshair, ammo counter, hotbar display, reload indicator, 
 - Sprint load is 8 points — matches historical velocity.
 - End-to-end integration testing should be performed after both tickets: launch game, verify all systems work together (inventory + weapons + HUD).
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-04-19)
+### Interval 1
 - Sprint activated. TICKET-008-01 → `in-progress`, TICKET-008-02 → `ready`.
 - CO creating `epic/EPIC-008` branch from `main`.
 - DEV implementing TICKET-008-01 (HudState + crosshair + ammo counter + reload indicator + low-ammo warning).
 
-### Day 2 (2026-04-20)
+### Interval 2
 - TICKET-008-01 implemented, reviewed (approved), merged to `epic/EPIC-008`. 3 pts done.
 - TICKET-008-02 → `in-progress`. DEV implementing hotbar display with active slot highlight.
 
-### Day 3 (2026-04-21)
+### Interval 3
 - TICKET-008-02 implemented, reviewed (approved), merged to `epic/EPIC-008`. 5 pts done.
 - All tickets in EPIC-008 complete. 8/8 points delivered.
 - Proceeding to epic integration (epic/EPIC-008 → main).
 
-### Day 4 (2026-04-22)
+### Interval 4
 - EPIC-008 integrated to `main` (merge commit `ebcaa9f`). Tag `v0.3.0` moved to correct PI-003 completion point.
 - Epic branch `epic/EPIC-008` deleted. Submodule pointer updated.
 - Sprint review and retrospective completed. Sprint → `completed`.
 
-### Day 5 (2026-04-25)
-- N/A — sprint completed on Day 4.
+### Interval 5
+- N/A — sprint completed on Interval 4.
 
 ## Blockers
 
@@ -107,7 +105,7 @@ Complete the HUD — crosshair, ammo counter, hotbar display, reload indicator, 
 
 ### Capacity & planning
 
-- 8 points committed against 13-point capacity. Comfortable margin. No unplanned interruptions (no S1/S2 CRs this sprint). Sprint completed ahead of schedule (Day 4 of 5).
+- 8 points committed against 13-point capacity. Comfortable margin. No unplanned interruptions (no S1/S2 CRs this sprint). Sprint completed ahead of schedule (Interval 4 of 5).
 
 ### Collaboration observations
 

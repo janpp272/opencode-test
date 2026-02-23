@@ -1,9 +1,7 @@
 # SPRINT-001-02
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-03-01
-## End Date: 2026-03-07
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -11,7 +9,7 @@ Build the 3D world and player movement — after this sprint, the player can wal
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -32,21 +30,21 @@ Build the 3D world and player movement — after this sprint, the player can wal
 |------|----------------------|------------------------|
 | EPIC-002 | All 2 (TICKET-002-01, 002-02) | Complete — ready for PO acceptance |
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-03-01)
+### Interval 1
 - _Sprint begins_
 
-### Day 2 (2026-03-02)
+### Interval 2
 - _Progress notes_
 
-### Day 3 (2026-03-03)
+### Interval 3
 - _Progress notes_
 
-### Day 4 (2026-03-04)
+### Interval 4
 - _Progress notes_
 
-### Day 5 (2026-03-07)
+### Interval 5
 - _Progress notes_
 
 ## Blockers

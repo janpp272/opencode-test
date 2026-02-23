@@ -1,9 +1,7 @@
 # SPRINT-003-01
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-04-05
-## End Date: 2026-04-11
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -11,7 +9,7 @@ Establish the inventory data model and weapon data model — after this sprint, 
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -41,34 +39,34 @@ Establish the inventory data model and weapon data model — after this sprint, 
 - All three tickets in TICKET-006-01 and TICKET-007-01 are pure Java (no jME dependencies) — they can have real behavioral unit tests, not just structural/reflective tests. This is a first for the project.
 - Sprint load is 11 points against 8-point target velocity. This is above historical average (7.7 pts) but all tickets are well-scoped with clear dependencies, and 2 of 3 are pure Java data model tickets with low integration risk. The 3-point overcommit is deliberate to complete EPIC-006 in one sprint.
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-04-05)
+### Interval 1
 - Sprint activated, all 3 tickets set to `ready`, assigned to DEV
 - EPIC-006 and EPIC-007 set to `in-progress`
 - Cross-epic dependency plan: TICKET-006-01 and TICKET-007-01 are pure data models — implement both, merge both to their epic branches, then integrate both epic branches to `main` before starting TICKET-006-02 (which needs code from both packages). TICKET-006-02 will branch from `epic/EPIC-006` after it's synced with `main` containing both data models.
 - @CO requested to create `epic/EPIC-006` and `epic/EPIC-007` from `game/main`
 
-### Day 2 (2026-04-06)
+### Interval 2
 - TICKET-006-01 completed: Item interface, ItemType enum, Inventory class — CO reviewed and merged to `epic/EPIC-006` (commit `03ae4d5`)
 - TICKET-007-01 completed: Weapon abstract class, Handgun concrete class — CO reviewed and merged to `epic/EPIC-007` (commit `ab15045`)
 - Cross-epic sync: CO merged `epic/EPIC-007` into `epic/EPIC-006` so Handgun class is available for TICKET-006-02
 - TICKET-006-02 ready to start: both data model dependencies met
 
-### Day 3 (2026-04-07)
+### Interval 3
 - TICKET-006-02 completed: InventoryState AppState — CO reviewed and merged to `epic/EPIC-006` (commit `a75af7d`)
 - All EPIC-006 tickets done (2/2). EPIC-006 ready for PO acceptance and integration to `main`
 - EPIC-007 has 1/3 tickets done — epic branch stays open for SPRINT-003-02
 - CO integrating `epic/EPIC-006` to `main`, updating submodule pointer
 
-### Day 4 (2026-04-08)
+### Interval 4
 - EPIC-006 integrated to `game/main` (merge commit `ccec0de`), all tests pass, app launches
 - `epic/EPIC-006` branch deleted
 - Submodule pointer updated in outer repo (commit `c44757b`)
 - `epic/EPIC-007` synced with main (merge commit `33b39e4`)
 - Sprint complete — all 3 tickets done, 11/11 points delivered
 
-### Day 5 (2026-04-11)
+### Interval 5
 - Sprint review and retrospective completed
 
 ## Blockers

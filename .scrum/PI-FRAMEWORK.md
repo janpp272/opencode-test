@@ -49,7 +49,7 @@ PI (3-4 sprints)
 
 | Artifact | Unchanged? | Notes |
 |----------|-----------|-------|
-| Sprints (1 week) | ✅ Yes | Sprint cadence, planning, retro unchanged |
+| Sprints | ✅ Yes | Sprint cadence, planning, retro unchanged |
 | Sprint Reviews | ⚠️ Modified | Internal team checkpoint, not stakeholder demo |
 | Sprint Retros | ✅ Yes | Continue as-is — process improvement every sprint |
 | Epics | ✅ Yes | Epics still have requirements, acceptance, etc. |

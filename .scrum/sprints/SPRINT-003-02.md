@@ -1,9 +1,7 @@
 # SPRINT-003-02
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-04-12
-## End Date: 2026-04-18
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -11,7 +9,7 @@ Complete the weapon system — WeaponState replaces ShootingState, firing and re
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -39,20 +37,20 @@ Complete the weapon system — WeaponState replaces ShootingState, firing and re
 - Dependencies from SPRINT-003-01 (006-01, 006-02, 007-01) are marked with ✅ indicating they must be complete before this sprint starts. If SPRINT-003-01 has carryover, this sprint is at risk.
 - Sprint load is 8 points — matches historical velocity exactly.
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-04-12)
+### Interval 1
 - TICKET-007-02 status → `in-progress`, assigned to DEV
 - TICKET-007-03 status → `ready`, assigned to DEV
 - CO tasked with verifying `epic/EPIC-007` is synced with `main`
 - DEV starting TICKET-007-02 implementation (WeaponState core + ShootingState deletion)
 
-### Day 2 (2026-04-13)
+### Interval 2
 - TICKET-007-02 implementation complete — WeaponState created, ShootingState deleted, Main.java updated
 - `./gradlew check` passes (BUILD SUCCESSFUL), all tests green including 12 new WeaponStateTest tests
 - TICKET-007-02 status → `review`, sent to CO for code review
 
-### Day 3 (2026-04-14)
+### Interval 3
 - CO reviewed TICKET-007-02: APPROVED, no issues found
 - CO merged `ticket/EPIC-007-02` → `epic/EPIC-007` (merge commit `2a926a9`)
 - CO deleted branch `ticket/EPIC-007-02`
@@ -60,12 +58,12 @@ Complete the weapon system — WeaponState replaces ShootingState, firing and re
 - TICKET-007-02 status → `done` (5 points complete)
 - TICKET-007-03 status → `in-progress`, DEV starting implementation
 
-### Day 4 (2026-04-15)
+### Interval 4
 - TICKET-007-03 implementation complete — WeaponModelFactory created, WeaponState updated with weapon model, recoil, reload animation
 - `./gradlew check` passes (BUILD SUCCESSFUL), all tests green including 12 new WeaponModelFactoryTest tests
 - TICKET-007-03 status → `review`, sent to CO for code review
 
-### Day 5 (2026-04-18)
+### Interval 5
 - CO reviewed TICKET-007-03: APPROVED, no issues found
 - CO merged `ticket/EPIC-007-03` → `epic/EPIC-007` (merge commit `44aec8e`)
 - CO deleted branch `ticket/EPIC-007-03`

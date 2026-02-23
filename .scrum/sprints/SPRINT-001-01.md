@@ -1,9 +1,7 @@
 # SPRINT-001-01
 
 ## Status: `completed`
-## Duration: 1 week
-## Start Date: 2026-02-22
-## End Date: 2026-02-28
+## Duration: 1 sprint interval
 
 ## Sprint Goal
 
@@ -11,7 +9,7 @@ Establish the project foundation: Gradle build system, application shell with jM
 
 ## Capacity
 
-| Developer | Available Days | Story Points Capacity |
+| Developer | Available Intervals | Story Points Capacity |
 |-----------|---------------|----------------------|
 | DEV | 5 | 13 |
 
@@ -33,21 +31,21 @@ Establish the project foundation: Gradle build system, application shell with jM
 |------|----------------------|------------------------|
 | EPIC-001 | All 3 (TICKET-001-01, 001-02, 001-03) | Complete — ready for PO acceptance |
 
-## Daily Progress
+## Execution Log
 
-### Day 1 (2026-02-22)
+### Interval 1
 - _Sprint begins_
 
-### Day 2 (2026-02-23)
+### Interval 2
 - _Progress notes_
 
-### Day 3 (2026-02-24)
+### Interval 3
 - _Progress notes_
 
-### Day 4 (2026-02-25)
+### Interval 4
 - _Progress notes_
 
-### Day 5 (2026-02-28)
+### Interval 5
 - _Progress notes_
 
 ## Blockers
