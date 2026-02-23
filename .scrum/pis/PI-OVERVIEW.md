@@ -16,18 +16,18 @@ See [templates/pi.md](../templates/pi.md) for the PI template.
 | PI-003 | Inventory, Weapon System & HUD | completed | v0.3.0 | SPRINT-003-01 to 003-03 (3) | 9-slot hotbar, handgun with ammo/reload, CS:GO-style weapon model, full HUD |
 | PI-004 | Advanced Movement & Debug Controls | completed | v0.4.0 → v0.4.1 | SPRINT-004-01 to 004-02 (2) | Sprint, sneak, acceleration/deceleration, mid-air lockout, F5 debug toggle |
 | PI-005 | NPC Enemy with Block Character Model | completed | v0.5.0 → v0.5.1 | SPRINT-005-01 to 005-02 (2) | Block character enemy walks in a circle with walking animation |
-| PI-006 | Hostile NPC — Pathfinding, Chase AI & Player Health | planning | — | _SM to plan_ | NPC detects, pathfinds to, and damages player; health system with death state |
+| PI-006 | Hostile NPC — Pathfinding, Chase AI & Player Health | completed | v0.6.0 | SPRINT-006-01 to 006-02 (2) | NPC detects, pathfinds to, and damages player; health system with death state |
 
 ## Cumulative Stats
 
 | Metric | Value |
 |--------|-------|
-| Total PIs completed | 5 |
-| Total epics delivered | 12 (EPIC-001 through EPIC-012) |
-| Total sprints completed | 13 |
+| Total PIs completed | 6 |
+| Total epics delivered | 13 (EPIC-001 through EPIC-013) |
+| Total sprints completed | 15 |
 | Total CRs/bugs resolved | 4 (CR-001 S1, CR-002 S2, CR-003 S1, CR-004 S2) |
-| Current version | v0.5.1 |
-| Active subsystems | core, player, map, inventory, weapon, hud, character, enemy |
+| Current version | v0.6.0 |
+| Active subsystems | core, player, map, inventory, weapon, hud, character, enemy, ai |
 
 ---
 

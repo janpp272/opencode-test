@@ -1,6 +1,6 @@
 # EPIC-013: Hostile NPC — Pathfinding, Chase AI, Contact Damage & Player Health
 
-## Status: `draft`
+## Status: `done`
 
 ## Stakeholder Request
 
@@ -179,27 +179,30 @@ This is the first gameplay loop that creates tension and stakes: the player has 
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: Accepted — 2026-02-23
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
+- **Verification notes**: All 21 P1 requirements verified in source. All 4 P2 and 2 P3 requirements also delivered. 22/22 automated checks passed: all 6 new classes exist in correct packages, CirclePatrolControl deleted, Pathfinder interface has correct method signature, EnemyBehaviorControl extends AbstractControl with PATROL/CHASE enum, detection/hysteresis constants correct (5.0f/7.0f), constructor injection confirmed (no AppState imports), PlayerHealthState has getHealth()/isAlive() with 100 HP initial, DAMAGE_RADIUS and DAMAGE_PER_SECOND constants present, death logic disables sibling AppStates, HudState has "You Died" message, Main.java registration order correct, no physics imports in enemy classes, Grid2D built from scene graph traversal. All 5 test files exist. `./gradlew check` BUILD SUCCESSFUL. v0.6.0 tagged, epic branch cleaned up.
 
 ## Learnings
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- The 21 P1 + 4 P2 + 2 P3 requirement structure worked well for this complex epic. SA consultation before writing requirements was essential — it shaped 5 requirements (REQ-013-11, -19, -21, -23 and scoped pathfinding to grid A*) that wouldn't have existed otherwise.
+- Requiring constructor injection (REQ-013-11) as a P1 requirement was valuable — it enforces testability at the requirements level, not just as a code review preference.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- The epic was well-sized at 21 story points across 4 tickets and 2 sprints. SA's suggested ticket ordering (pathfinder → behavior control → health → HUD) was correct and created clean dependency chains.
+- Including the P3 requirements (color change on chase, PathUtils) was worth it — they were delivered without impacting the timeline and added meaningful gameplay feedback.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- The stakeholder's 6 answers to clarifying questions were clear and sufficient. The key decisions (proper pathfinding, 5-unit detection, continuous damage, freeze-on-death) all mapped cleanly to testable requirements.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None (no new broadly-applicable learnings beyond KL-027/KL-028 already promoted from CR-004)_
 
 ---
 
