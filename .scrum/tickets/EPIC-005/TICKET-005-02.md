@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-005
 ## Stakeholder Request: The player needs to walk around on a map with real obstacles — an outdoor map with buildings, kept small and simple with basic colored textures
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-002-03
 
 ## Traceability
@@ -81,19 +81,27 @@ SA recommends building dimensions of ~10×8 units with doorways ≥1.2m wide × 
 
 ### What worked well
 
-- _To be filled after implementation_
+- Factory method pattern (`createBuilding()`, `createBuildingBox()`) kept the building construction clean and consistent — each geometry follows the same create-material-position-attach-physics flow, reducing duplication
+- Wall segmentation approach for the doorway (left segment + right segment + lintel above the gap) was straightforward to reason about and produces correct collision — no need for boolean CSG or complex mesh operations
+- `depthFirstTraversal` in `removePhysicsControls()` automatically handles cleanup of all building physics bodies with zero additional code — adding 8 new geometries to BuildingNode required no changes to the cleanup path
+- Positioning the building via `buildingNode.setLocalTranslation(BUILDING_POSITION)` after constructing all children in local space made the geometry math much simpler — all wall positions are relative to building center
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Half-extent math for jME `Box` requires careful attention: `Box(halfX, halfY, halfZ)` creates a box centered at the geometry's local origin, so positioning walls at building edges means offsetting by `halfWidth - halfThick` rather than `halfWidth` to avoid the wall extending beyond the building footprint
+- The doorway side segment width calculation (`halfWidth - halfDoorway`) and centering (`-halfWidth + sideSegHalfWidth`) needed pen-and-paper verification — easy to get off-by-half-thickness errors that leave visible gaps or overlaps between wall segments
+- Building needed to be offset significantly from origin (15, 0, -10) to avoid the spawn point at (0, 2, 0); this wasn't in the original ticket estimate but was a quick constant to add
 
 ### For future reference
 
-- _To be filled after implementation_
+- **Doorway pattern**: Split a wall into left/right side segments + lintel rather than using boolean subtraction. Calculate `sideSegWidth = wallHalfWidth - doorwayHalfWidth`, position each side segment centered on its own half, and add a lintel spanning the doorway width at `DOORWAY_HEIGHT` to `WALL_HEIGHT`. This pattern generalizes to windows (add a sill below as well)
+- **Building local-space construction**: Build all children relative to (0,0,0), then translate the parent Node. This avoids recalculating every child position when the building moves
+- **Enclosed space sizing**: SA guidance of doorway ≥1.2m wide × 2.2m tall relative to player capsule (0.8×1.8) worked well — the 1.5×2.5 doorway feels natural with enough clearance. Future openings should maintain at least 0.4 units margin beyond player capsule dimensions
+- **Physics registration pattern**: Every `createBuildingBox()` call must be followed by `addStaticPhysics()` — forgetting this on any surface means the player passes through it. Consider whether a combined helper would be safer for future tickets with more geometry
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None yet — doorway segmentation pattern and building local-space construction are candidates if reused in TICKET-005-03 or later_
 
 ---
 
