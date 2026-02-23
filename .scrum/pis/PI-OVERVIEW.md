@@ -15,6 +15,7 @@ See [templates/pi.md](../templates/pi.md) for the PI template.
 | PI-002 | Physics Movement & Playable Map | completed | v0.2.0 → v0.2.1 | SPRINT-002-01 to 002-03 (3) | Physics-driven outdoor map with gravity, collision, jumping, building, walls, crates, ramps |
 | PI-003 | Inventory, Weapon System & HUD | completed | v0.3.0 | SPRINT-003-01 to 003-03 (3) | 9-slot hotbar, handgun with ammo/reload, CS:GO-style weapon model, full HUD |
 | PI-004 | Advanced Movement & Debug Controls | completed | v0.4.0 → v0.4.1 | SPRINT-004-01 to 004-02 (2) | Sprint, sneak, acceleration/deceleration, mid-air lockout, F5 debug toggle |
+| PI-005 | NPC Enemy with Block Character Model | planning | — | _SM to plan_ | Block character enemy walks in a circle with walking animation |
 
 ## Cumulative Stats
 
