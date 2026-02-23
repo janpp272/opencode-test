@@ -10,3 +10,4 @@
 | [ADR-006](ADR-006.md) | Weapon System Architecture & ShootingState Replacement | `accepted` | 2026-02-23 |
 | [ADR-007](ADR-007.md) | Player Movement State Machine | `accepted` | 2026-02-23 |
 | [ADR-008](ADR-008.md) | NPC Entity Patterns — AbstractControl, Shared Model Factory, and Scene-Graph Movement | `accepted` | 2026-02-23 |
+| [ADR-009](ADR-009.md) | Hostile NPC Architecture — Pathfinding, Chase AI, Contact Damage & Player Health | `accepted` | 2026-02-23 |
