@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-007
 ## Stakeholder Request: A real weapons system with limited ammo (10 mag / 90 reserve), reload with R, left-click fires, modular for future weapons, visible like CS:GO
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-003-01
 
 ## Traceability
@@ -58,7 +58,7 @@ Key behaviors: fire() decrements magazine and resets cooldown; startReload() beg
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: New package (`com.fps.weapon`), new domain (weapon system), cross-package dependency (weapon → inventory)
 - **SA guidance**: Weapon as abstract class implementing Item — Template Method pattern. Handgun parameters as public static final constants. Pure Java, no jME dependencies. See ADR-006.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — implementation followed SA guidance exactly (Template Method pattern, pure Java, abstract class + concrete Handgun).
 
 ## Definition of Done
 
@@ -90,15 +90,20 @@ Key behaviors: fire() decrements magazine and resets cooldown; startReload() beg
 
 ### What worked well
 
-- _To be filled after implementation_
+- Template Method pattern was an excellent fit for the weapon data model. The abstract `Weapon` class encapsulates all shared state machine logic (fire, reload, cooldown timers), while concrete subclasses like `Handgun` only provide parameters via abstract methods. Adding a new weapon type requires zero changes to the base class — just implement 6 abstract methods.
+- Pure Java (no jME) design enabled real behavioral unit tests for the first time in this project. Unlike prior tickets that relied solely on structural/reflective tests (KL-005), we could directly test fire(), reload state transitions, cooldown mechanics, and partial reload math.
+- The `protected Weapon(int magazineAmmo, int reserveAmmo)` constructor design allows the Handgun to start fully loaded via `super(MAGAZINE_CAPACITY, MAX_RESERVE_AMMO)` while still enabling test subclasses with arbitrary initial ammo states.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Testing partial-reserve reload scenarios (e.g., 0 in magazine, 5 in reserve) is impossible through the Handgun alone because its constructor always starts with 10/90 ammo. Reaching a specific low-reserve state through Handgun requires dozens of fire-reload cycles. The private `TestWeapon` inner class pattern (extending Weapon with custom initial ammo) was the clean solution — avoids reflection and keeps tests readable.
 
 ### For future reference
 
-- _To be filled after implementation_
+- **TestWeapon pattern for weapon tests**: When testing edge-case ammo states, create a private `TestWeapon extends Weapon` inner class in the test file with a constructor accepting arbitrary `(magAmmo, reserveAmmo)`. This avoids tedious fire-reload cycling and keeps tests deterministic and fast.
+- **Weapon constructor is `protected`**: Future weapon subclasses should call `super(initialMag, initialReserve)` in their constructors. The base class handles all state initialization.
+- **canFire() checks three conditions**: magazine > 0, not reloading, and cooldownRemaining <= 0. All three must be true. Tests should cover each condition independently.
+- **Reload math preserves partial magazines**: `ammoNeeded = capacity - currentMag`, `ammoAvailable = min(ammoNeeded, reserve)`. This handles both "reserve has plenty" and "reserve runs out" cases in a single formula.
 
 ### Promoted to KNOWLEDGE.md
 
