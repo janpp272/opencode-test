@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-009
 ## Stakeholder Request: If the player jumps he cannot affect the normal physical forces — no movement or acceleration/deceleration mid-air
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 5
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-004-01
 
 ## Traceability
@@ -57,7 +57,7 @@ Implement the grounded/airborne movement state machine per ADR-007 Decision 1 an
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: New movement state machine (grounded/airborne), airborne velocity capture, physics API usage pattern
 - **SA guidance**: ADR-007 covers all decisions. Use `isOnGround()` (Decision 1), separate direction+speed storage (Decision 3), sprint/sneak tracked but not applied while airborne (Decision 4). No manual `isAirborne` boolean. Jump guard explicit even if `BetterCharacterControl.jump()` handles it internally.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed ADR-007 decisions directly, no new patterns or libraries introduced.
 
 ## Definition of Done
 
@@ -89,15 +89,19 @@ Implement the grounded/airborne movement state machine per ADR-007 Decision 1 an
 
 ### What worked well
 
-- _To be filled after implementation_
+- ADR-007's decision to use `isOnGround()` as the authoritative signal made the grounded/airborne branching trivially simple — a single `if/else` in `update()` with no state machine boilerplate.
+- Separating direction (Vector3f) and speed (float) per ADR-007 Decision 3 made the airborne path clean: `airborneDirection.mult(airborneSpeed * tpf)` — no risk of tpf double-scaling.
+- The `wasOnGround` transition detector pattern is minimal (one boolean, updated once per frame) and correctly captures both jump transitions and falling-off-ledge transitions without any special-case logic.
+- Building on TICKET-009-01 (sprint/sneak) and TICKET-009-02 (acceleration) made this ticket straightforward — `currentSpeed` and `lastDirection` were already there, so velocity capture was just `airborneDirection.set(lastDirection); airborneSpeed = currentSpeed;`.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Nothing unexpected — the ticket was well-scoped by the dependencies on TICKET-009-01 and TICKET-009-02 which provided all the groundwork.
 
 ### For future reference
 
-- _To be filled after implementation_
+- The `wasOnGround` field is NOT a manual `isAirborne` boolean — it is a single-frame transition detector that is updated at the end of each `update()` frame. This distinction matters because it detects the *moment* of leaving the ground (for velocity capture), not the ongoing airborne state (which is `!isOnGround()`).
+- Sprint/sneak booleans are still tracked by `onAction()` while airborne (input layer is physics-agnostic), but target speed computation is gated inside the `if (onGround)` branch. If the player holds sprint before landing, acceleration toward sprint speed begins immediately upon landing — no explicit "on-land" event needed.
 
 ### Promoted to KNOWLEDGE.md
 
