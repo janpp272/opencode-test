@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-004
 ## Stakeholder Request: The player needs physics-based movement with gravity, collision, and jumping on a map with real obstacles
-## Status: `backlog`
+## Status: `ready`
 ## Story Points: 2
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-002-02
 
 ## Traceability
@@ -78,15 +78,18 @@ This is independently testable (unlike the tightly-coupled movement refactor in 
 
 ### What worked well
 
-- _To be filled after implementation_
+- BetterCharacterControl.jump() handles ground detection internally, making implementation very simple — no custom isOnGround() logic needed
+- Adding MAPPING_JUMP to ALL_MAPPINGS array meant the listener registration in PlayerControlState picked it up automatically with zero changes to the registration code
+- The ticket's detailed implementation plan matched reality exactly; no surprises during implementation
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Nothing surprising — this was a clean 2-point ticket with well-defined scope and clear acceptance criteria
 
 ### For future reference
 
-- _To be filled after implementation_
+- BetterCharacterControl.setJumpForce() takes a Vector3f; the Y component controls jump height. A value of 300f produces a reasonable FPS jump feel with GRAVITY=30f and MASS=80f
+- Jump only needs to be triggered on key press (isPressed==true), not release — BetterCharacterControl handles the impulse timing internally
 
 ### Promoted to KNOWLEDGE.md
 
