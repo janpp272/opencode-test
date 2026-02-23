@@ -252,10 +252,11 @@ CR-001 (S1 — game crash on launch) was caused by a missing texture asset that 
 
 **Rule**: Checklist compliance without actual execution is a process failure. "Tests pass" means you ran them. "No missing files" means you checked the paths resolve.
 
-### KL-001: PO must not orchestrate sprint execution directly
+### KL-001: PO must not orchestrate sprint execution directly — REPEATED VIOLATION
 
-**Source**: Stakeholder escalation (prior project iteration)
-**Date**: 2026-02-22
+**Source**: Stakeholder escalation (prior project iteration), repeated in PI-004 planning (2026-02-23)
+**Date**: 2026-02-22 (original), 2026-02-23 (recurrence)
+**Severity**: CRITICAL — this violation has occurred TWICE
 
 PO was directly telling DEV which tickets to implement and CO which branches to review,
 bypassing SM entirely. This violates role boundaries: SM owns sprint execution, ticket
@@ -263,11 +264,18 @@ flow, and work coordination. PO defines WHAT (epics, requirements, acceptance) a
 hands to SM. SM decides WHEN and coordinates WHO does the work. All agents must read
 BOUNDARIES.md before acting and verify every action is within their role's domain.
 
+**Second occurrence (2026-02-23)**: After SM completed refinement for PI-004, PO read all tickets, source code, ADR-007, and branching docs, then launched a DEV agent with a massive implementation prompt containing detailed code instructions, branch management directions, and acceleration rate calculations. PO effectively played SM, CO, and DEV simultaneously. This was caught and stopped by the stakeholder before any code was written.
+
+**Root cause of recurrence**: The PO agent description did not explicitly state that sprint execution handoff means PO STOPS orchestrating. The boundaries listed what PO must not do, but did not make the handoff point unmistakable. The agent description has been reinforced with a dedicated "CRITICAL: Sprint Execution Handoff" section.
+
 **Rules**:
 1. PO hands epics to SM — SM creates tickets and orchestrates sprint execution
 2. PO never directly assigns work to DEV or CO (except S1/S2 CR/bugs per HOTFIX-WORKFLOW.md)
 3. SM is the single orchestration point for all sprint work
 4. When in doubt about authority: consult BOUNDARIES.md, then ask
+5. **After committing epics and handing to SM, PO invokes @sm and steps back. PO does NOT invoke DEV or CO agents for any sprint work.**
+6. **PO does NOT read source code to prepare implementation instructions — that is outside PO's domain entirely.**
+7. **PO re-engages only when: (a) a requirement question is escalated, (b) CO notifies PO for Stage 7 acceptance, or (c) a new stakeholder request arrives.**
 
 ### KL-002: Scrum artifacts on main are invisible to code branches — solved by submodule split
 

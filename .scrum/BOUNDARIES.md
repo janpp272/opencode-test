@@ -56,6 +56,8 @@ In short:
 - **Create or manage git branches** — that is CO's domain
 - **Make architecture decisions** — PO can express needs, but SA decides architecture
 - **Directly instruct DEV on how to implement** — PO defines *what*, not *how*
+- **Orchestrate sprint execution** — after handing epics to SM, PO steps back entirely. SM coordinates all implementation work with DEV and CO. PO does NOT invoke DEV or CO agents for sprint work. PO re-engages only at Stage 7 (PO Acceptance) or when a requirement question is escalated. **This rule has been violated twice (see KL-001) — it is the single most important PO boundary.**
+- **Read source code to prepare technical instructions** — PO's domain is requirements and acceptance, not implementation details
 
 ---
 
