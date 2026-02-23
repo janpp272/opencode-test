@@ -1,6 +1,6 @@
 # EPIC-010: Debug Visualization Controls
 
-## Status: `refined`
+## Status: `accepted`
 
 ## Stakeholder Request
 
@@ -18,25 +18,25 @@ Debug information cluttering the screen during normal gameplay breaks immersion 
 
 ### Must Have (P1)
 
-- [ ] **REQ-010-01**: `DebugState` AppState in package `com.fps.core` manages debug visualization toggles
+- [x] **REQ-010-01**: `DebugState` AppState in package `com.fps.core` manages debug visualization toggles
   - **Test**: `DebugState` extends `BaseAppState`; it is in the `com.fps.core` package
 
-- [ ] **REQ-010-02**: F5 key toggles the visibility of jME's built-in stats display (FPS counter and stat panels)
+- [x] **REQ-010-02**: F5 key toggles the visibility of jME's built-in stats display (FPS counter and stat panels)
   - **Test**: `MAPPING_TOGGLE_DEBUG` is mapped to `KeyInput.KEY_F5`; pressing F5 toggles `setDisplayStatView()` and `setDisplayFps()` between true and false
 
-- [ ] **REQ-010-03**: F5 key also toggles Bullet physics debug wireframes
+- [x] **REQ-010-03**: F5 key also toggles Bullet physics debug wireframes
   - **Test**: Pressing F5 calls `bulletAppState.setDebugEnabled()` to toggle physics wireframe visibility
 
-- [ ] **REQ-010-04**: All debug visualizations default to OFF on game launch
+- [x] **REQ-010-04**: All debug visualizations default to OFF on game launch
   - **Test**: On application start, the stats display is not visible (FPS counter and stat panels hidden); physics debug wireframes are not visible; `PHYSICS_DEBUG` in `Main.java` is changed to `false`
 
-- [ ] **REQ-010-05**: `DebugState` owns the `MAPPING_TOGGLE_DEBUG` input mapping and cleans it up in `cleanup()`
+- [x] **REQ-010-05**: `DebugState` owns the `MAPPING_TOGGLE_DEBUG` input mapping and cleans it up in `cleanup()`
   - **Test**: `MAPPING_TOGGLE_DEBUG` is a `public static final String` in `DebugState`; the mapping is registered in `initialize()` and removed in `cleanup()`
 
-- [ ] **REQ-010-06**: `DebugState` is registered in `Main.simpleInitApp()` after `HudState` (last custom AppState)
+- [x] **REQ-010-06**: `DebugState` is registered in `Main.simpleInitApp()` after `HudState` (last custom AppState)
   - **Test**: In `Main.java`, `DebugState` registration appears after `HudState`
 
-- [ ] **REQ-010-07**: `Main.java` calls `setDisplayStatView(false)` and `setDisplayFps(false)` in `simpleInitApp()` to hide stats on startup
+- [x] **REQ-010-07**: `Main.java` calls `setDisplayStatView(false)` and `setDisplayFps(false)` in `simpleInitApp()` to hide stats on startup
   - **Test**: `simpleInitApp()` contains calls to `setDisplayStatView(false)` and `setDisplayFps(false)` before or after AppState registration
 
 ### Should Have (P2)
@@ -105,7 +105,8 @@ _None for this epic._
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: accepted
+- **Date**: 2026-02-23
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
 
