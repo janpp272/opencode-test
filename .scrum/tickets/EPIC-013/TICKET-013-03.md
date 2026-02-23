@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-013
 ## Stakeholder Request: Need a health system for the player. Collision between NPC and player causes continuous damage. At 0 HP: freeze game and display "You Died".
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-006-02
@@ -69,7 +69,7 @@ Create `PlayerHealthState` in `com.fps.player` as a new `BaseAppState` that owns
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: New AppState, cross-domain dependency (player→enemy), health/damage architecture
 - **SA guidance**: ADR-009 Decision 2 and Decision 3 — dedicated `PlayerHealthState` in `com.fps.player`. Distance-based collision. Damage in player domain. Death via disabling sibling AppStates. Registration after EnemyState, before HudState.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed ADR-009 Decisions 2 and 3 exactly. The `stopMovement()` method on PlayerControlState was a minor addition consistent with ADR-009's guidance to zero walkDirection through PlayerControlState rather than importing BetterCharacterControl directly. No new libraries, patterns, or structural changes were introduced.
 
 ## Definition of Done
 
@@ -103,15 +103,24 @@ This is the **single source of truth** for ticket completion. A ticket is done w
 
 ### What worked well
 
-- _To be filled by DEV after implementation_
+- ADR-009 Decisions 2 and 3 provided extremely clear architectural guidance — the implementation was a near-direct transcription of the ADR. No ambiguity in design.
+- Adding `stopMovement()` to PlayerControlState cleanly encapsulates the BetterCharacterControl interaction, keeping PlayerHealthState free of physics imports (AC-10).
+- The sub-integer damage accumulation pattern (tracking `damageFraction` separately from the integer `health`) ensures no DPS is lost to integer truncation at high frame rates.
+- Structural/reflective tests (KL-005) effectively verify all acceptance criteria without needing a running jME Application.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV after implementation_
+- The damage calculation needed sub-integer tracking: with 25 DPS and 60fps, each frame deals ~0.4 HP. Without fractional accumulation, integer truncation would make the player effectively invulnerable. The `damageFraction` field resolves this cleanly.
+
+### What didn't work / surprised me
+
+- Nothing surprised me significantly. The ticket was well-scoped and the ADR covered all design decisions.
 
 ### For future reference
 
-- _To be filled by DEV after implementation_
+- When doing continuous DPS with integer health, always accumulate fractional damage separately and convert to integer damage only when the fraction exceeds 1.0. This avoids frame-rate-dependent damage due to integer truncation.
+- The `stopMovement()` pattern on PlayerControlState is reusable for any future scenario that needs to halt player movement from outside (e.g., cutscenes, stun effects).
+- KL-026 compliance: source-level absence tests must not name the forbidden class in Javadoc comments within the tested file. The test file can name them in assertion messages since that's test code, not production code.
 
 ### Promoted to KNOWLEDGE.md
 
