@@ -1,6 +1,6 @@
 # EPIC-008: Heads-Up Display (HUD)
 
-## Status: `refined`
+## Status: `in-progress`
 
 ## Stakeholder Request
 

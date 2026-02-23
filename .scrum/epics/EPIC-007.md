@@ -1,6 +1,6 @@
 # EPIC-007: Weapon System & Handgun
 
-## Status: `refined`
+## Status: `done`
 
 ## Stakeholder Request
 

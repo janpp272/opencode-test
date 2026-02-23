@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-008
 ## Stakeholder Request: A HUD is needed to display ammo, hotbar, and gameplay info — PO has discretion on details
-## Status: `backlog`
+## Status: `done`
 ## Story Points: 3
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-003-03
 
 ## Traceability

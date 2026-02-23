@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-006
 ## Stakeholder Request: A real weapons system requires a basic inventory/hotbar — modular, 9 slots, player spawns with a handgun in slot 1
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-003-01

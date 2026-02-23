@@ -1,6 +1,6 @@
 # EPIC-006: Inventory & Hotbar System
 
-## Status: `refined`
+## Status: `in-progress`
 
 ## Stakeholder Request
 

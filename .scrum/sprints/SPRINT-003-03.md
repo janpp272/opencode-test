@@ -1,6 +1,6 @@
 # SPRINT-003-03
 
-## Status: `planning`
+## Status: `active`
 ## Duration: 1 week
 ## Start Date: 2026-04-19
 ## End Date: 2026-04-25
@@ -21,8 +21,8 @@ Complete the HUD — crosshair, ammo counter, hotbar display, reload indicator, 
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-008-01 | HudState with Crosshair and Ammo Counter | 3 | DEV | `backlog` | TICKET-006-02 ✅, TICKET-007-02 ✅ |
-| TICKET-008-02 | Hotbar Display with Active Slot Highlight | 5 | DEV | `backlog` | TICKET-008-01 |
+| TICKET-008-01 | HudState with Crosshair and Ammo Counter | 3 | DEV | `done` | TICKET-006-02 ✅, TICKET-007-02 ✅ |
+| TICKET-008-02 | Hotbar Display with Active Slot Highlight | 5 | DEV | `in-progress` | TICKET-008-01 ✅ |
 
 **Total committed**: 8 story points
 
@@ -43,10 +43,13 @@ Complete the HUD — crosshair, ammo counter, hotbar display, reload indicator, 
 ## Daily Progress
 
 ### Day 1 (2026-04-19)
-- _Progress notes_
+- Sprint activated. TICKET-008-01 → `in-progress`, TICKET-008-02 → `ready`.
+- CO creating `epic/EPIC-008` branch from `main`.
+- DEV implementing TICKET-008-01 (HudState + crosshair + ammo counter + reload indicator + low-ammo warning).
 
 ### Day 2 (2026-04-20)
-- _Progress notes_
+- TICKET-008-01 implemented, reviewed (approved), merged to `epic/EPIC-008`. 3 pts done.
+- TICKET-008-02 → `in-progress`. DEV implementing hotbar display with active slot highlight.
 
 ### Day 3 (2026-04-21)
 - _Progress notes_
