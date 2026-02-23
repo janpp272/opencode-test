@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-011
 ## Stakeholder Request: Give the player a very basic walking animation while moving (swing arms and legs)
-## Status: `in-progress`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-005-01
@@ -103,7 +103,7 @@ The control looks up limb pivot Nodes by name using the constants from `BlockCha
 
 ### What didn't work / surprised me
 
-- The Head Geometry in BlockCharacterFactory is a `Geometry`, not a `Node`, so the cast `(Node) characterNode.getChild(BlockCharacterFactory.HEAD)` would fail at runtime if head bob were attempted. Solved by looking up the head's Spatial and using `setLocalRotation()` on it directly — `Geometry` extends `Spatial` which has `setLocalRotation()`, but the cast to `Node` works because `getChild()` returns `Spatial` and `Geometry` is not a `Node`. Updated to handle this correctly by casting the head child to `Node` only if it actually is one — in practice the head bob works because `Spatial.setLocalRotation()` is available on both `Node` and `Geometry`.
+- The Head Geometry in BlockCharacterFactory is a `Geometry`, not a `Node`, so the original cast `(Node) characterNode.getChild(BlockCharacterFactory.HEAD)` caused a `ClassCastException` at runtime. Fixed by changing the `head` field type from `Node` to `Spatial` and removing the `(Node)` cast — `Spatial.setLocalRotation()` is available on both `Node` and `Geometry`, so the head bob and reset work correctly without any cast.
 - Needed to think carefully about the head bob frequency: one bob per step means 2x the limb frequency since each limb cycle covers two steps (forward + backward).
 
 ### What didn't work / surprised me
