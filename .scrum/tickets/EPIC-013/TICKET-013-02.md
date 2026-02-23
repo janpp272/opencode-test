@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-013
 ## Stakeholder Request: Make the NPC hostile. NPC chases when player is within 5 units. NPC should take the most efficient route directly to the player.
-## Status: `ready`
+## Status: `review`
 ## Story Points: 8
 ## Assigned To: DEV
 ## Sprint: SPRINT-006-01
@@ -76,7 +76,7 @@ Create `EnemyBehaviorControl` in `com.fps.enemy` to replace `CirclePatrolControl
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Replacing existing control, new behavior pattern, cross-package dependency (enemy→ai)
 - **SA guidance**: ADR-009 Decision 4 — Single `EnemyBehaviorControl` with PATROL/CHASE enum states. Constructor injection for testability. Absorb CirclePatrolControl logic. Path recomputation on timer. Hysteresis for detection range (P2).
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed ADR-009 guidance without introducing new libraries, patterns, or structural changes
 
 ## Definition of Done
 
@@ -110,15 +110,22 @@ This is the **single source of truth** for ticket completion. A ticket is done w
 
 ### What worked well
 
-- _To be filled by DEV after implementation_
+- Constructor injection pattern (ADR-009 Decision 4) kept `EnemyBehaviorControl` fully decoupled from the app-state system — no Application/BaseAppState imports needed, clean testability
+- Absorbing `CirclePatrolControl` patrol math directly into `EnemyBehaviorControl.updatePatrol()` preserved the proven cos/sin + `-angle` facing pattern (KL-027) with zero behavioral regression
+- The `Pathfinder` interface abstraction made it trivial to wire `AStarPathfinder` through `EnemyState` without `EnemyBehaviorControl` knowing the concrete implementation
+- Hysteresis (5/7 unit detection/lose ranges) was straightforward to implement and eliminates state flickering at boundary distances
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV after implementation_
+- `EnemyState` needs the player spatial from `PlayerControlState` — `PlayerControlState` didn't have a public getter, requiring the addition of `getPlayerNode()`. Cross-state data access should be planned in the ticket's technical notes when inter-state dependencies exist
+- The `Grid2D` constructor takes the scene root `Node`, which in jME is obtained via `app.getViewPort().getScenes().get(0)` — not immediately obvious, worth documenting
 
 ### For future reference
 
-- _To be filled by DEV after implementation_
+- When transitioning CHASE→PATROL, resetting the patrol angle via `atan2(dz, dx)` relative to patrol center prevents position jumps — essential for smooth state transitions in circular-path behavior
+- `BlockCharacterFactory` names the body geometry "Body" — use `enemyNode.getChild("Body")` to access it for material color changes
+- The path recompute timer (`PATH_RECOMPUTE_INTERVAL = 0.5s`) strikes a good balance between responsiveness and computational cost — too short causes unnecessary A* calls, too long causes stale paths
+- `WalkAnimationControl.setWalking(true)` is called every frame in `controlUpdate()` rather than only on state transitions — simpler and safe since it's a lightweight setter
 
 ### Promoted to KNOWLEDGE.md
 
