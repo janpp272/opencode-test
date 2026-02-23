@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-007
 ## Stakeholder Request: A real weapons system with limited ammo (10 mag / 90 reserve), reload with R, left-click fires, modular for future weapons, visible like CS:GO
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-003-02
 
 ## Traceability
@@ -54,7 +54,7 @@ Optionally (P3), create a `WeaponModelFactory` class to separate model construct
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Weapon model geometry, camera-following positioning, WeaponModelFactory extraction
 - **SA guidance**: Camera-following Node pattern per KL-007. Lighting.j3md materials per KL-020. Positioning constants as public static final. WeaponModelFactory for model construction (P3). Single WeaponState combining logic and visuals. See ADR-006.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — followed existing SA guidance (KL-007 camera-following, KL-020 Lighting.j3md materials, WeaponModelFactory extraction). No new patterns or libraries introduced.
 
 ## Definition of Done
 
@@ -86,15 +86,19 @@ Optionally (P3), create a `WeaponModelFactory` class to separate model construct
 
 ### What worked well
 
-- _To be filled after implementation_
+- WeaponModelFactory cleanly separates model construction from WeaponState lifecycle — easy to test structurally and swap models later
+- KL-007 camera-following pattern integrates naturally with recoil/reload offsets via addLocal() on the computed position
+- Recoil and reload animations are simple offset + lerp patterns that require no additional jME animation framework
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Muzzle flash repositioning from fixed camera offsets to barrel-tip required computing the position relative to the weapon model position rather than the camera, which is cleaner but means flash position depends on weapon position calculation order
 
 ### For future reference
 
-- _To be filled after implementation_
+- When adding animation offsets (recoil, reload), apply them to the computed camera-relative position via addLocal() before setting the node translation — this avoids needing separate child nodes for each animation axis
+- Recovery rate = magnitude / desired_duration (e.g., 0.05 / 0.1s = 0.5 units/s for recoil)
+- Show/hide weapon model via CullHint.Always / CullHint.Inherit rather than detach/attach to avoid repeated scene graph modifications
 
 ### Promoted to KNOWLEDGE.md
 
