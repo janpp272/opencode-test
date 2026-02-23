@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-005
 ## Stakeholder Request: The player needs to walk around on a map with real obstacles — an outdoor map with buildings, kept small and simple with basic colored textures
-## Status: `backlog`
+## Status: `ready`
 ## Story Points: 3
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-002-03
 
 ## Traceability
@@ -81,15 +81,20 @@ These obstacles create navigation challenges, cover positions, and elevation cha
 
 ### What worked well
 
-- _To be filled after implementation_
+- The `createBuildingBox()` helper pattern from TICKET-005-02 translated directly into `createObstacleBox()` — reusing the same factory-method approach made adding new obstacle types trivial (create box, set material, set position, attach, add physics).
+- Building in world coordinates and attaching directly to ObstaclesNode (rather than translating the parent Node) kept the math simple for obstacles scattered across the map.
+- Using a 30° ramp angle (well under the 45° BetterCharacterControl limit) gave comfortable margin for reliable slope walking.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- Ramp positioning requires careful trigonometry: the center Y position must account for `sin(angle) * halfLength` so the low end rests on the ground plane. Easy to get wrong if you don't draw it out.
+- The `Quaternion.fromAngleAxis()` API requires the angle in radians and a unit vector — `Math.toRadians()` is essential to avoid using degrees directly.
 
 ### For future reference
 
-- _To be filled after implementation_
+- For rotated physics bodies (like the ramp), `RigidBodyControl(0f)` correctly inherits the geometry's rotation — no special physics shape configuration needed.
+- When adding new obstacle types in the future, follow the pattern: create factory method → attach to ObstaclesNode → call `addStaticPhysics()`. The `depthFirstTraversal` cleanup handles any number of physics bodies automatically (KL-019).
+- Distinct color constants per obstacle type (CRATE_COLOR, OBSTACLE_WALL_COLOR, RAMP_COLOR) will make the visual-differentiation ticket (TICKET-005-04) straightforward.
 
 ### Promoted to KNOWLEDGE.md
 
