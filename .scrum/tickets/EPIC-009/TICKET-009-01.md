@@ -2,9 +2,9 @@
 
 ## Epic: EPIC-009
 ## Stakeholder Request: Base speed 2 units/sec, sprint with L-Shift (1.3×), sneak with L-Control (0.5×)
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 5
-## Assigned To: unassigned
+## Assigned To: DEV
 ## Sprint: SPRINT-004-01
 
 ## Traceability
@@ -59,18 +59,18 @@ Per KL-003, input declarations and their processing are merged into a single tic
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: Modification of two AppStates, new input mappings, new movement mode logic
 - **SA guidance**: ADR-007 covers the full architectural guidance. Sprint/sneak mappings in `PlayerInputState`, processing in `PlayerControlState` — follows existing input ownership pattern (ADR-006). Sprint priority over sneak per ADR-007 Decision 5. All constants as `public static final float`.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed ADR-007 guidance exactly, no new libraries or structural changes needed.
 
 ## Definition of Done
 
-- [ ] All acceptance criteria met
-- [ ] Tests written and passing
-- [ ] No regressions in existing tests
-- [ ] Code follows project conventions
-- [ ] All code commits use `[TICKET-009-01]` prefix
-- [ ] Feature branch ready for CO review (status set to `review`)
+- [x] All acceptance criteria met
+- [x] Tests written and passing
+- [x] No regressions in existing tests
+- [x] Code follows project conventions
+- [x] All code commits use `[TICKET-009-01]` prefix
+- [x] Feature branch ready for CO review (status set to `review`)
 - [ ] CO review approved and feature branch merged to epic branch by CO
-- [ ] Learnings section filled in (see guidance below)
+- [x] Learnings section filled in (see guidance below)
 - [ ] Ticket status updated to `done`
 
 ## Branch & Commits
@@ -91,15 +91,18 @@ Per KL-003, input declarations and their processing are merged into a single tic
 
 ### What worked well
 
-- _To be filled after implementation_
+- ADR-007 provided clear, unambiguous guidance — the sprint priority rule (`if sprint → else if sneak → else walk`) and the input ownership pattern (mappings in `PlayerInputState`, processing in `PlayerControlState`) mapped directly to code with no interpretation needed.
+- The existing `ActionListener` pattern in `PlayerControlState` made adding sprint/sneak tracking trivial — just two new `case` clauses in the existing `switch`.
+- Structural/reflective tests (KL-005) cover all acceptance criteria without needing a display context. Source-level tests (reading source code with `Files.readString`) effectively verify structural patterns like sprint-before-sneak priority ordering.
 
 ### What didn't work / surprised me
 
-- _To be filled after implementation_
+- The existing `PlayerInputStateTest` had a hardcoded count test (`allMappingsContainsAllNineMappings`) that needed updating when we added sprint/sneak to `ALL_MAPPINGS`. This is fragile — count-based tests break on any mapping addition. The set-membership tests are more robust.
 
 ### For future reference
 
-- _To be filled after implementation_
+- Speed changes between walk/sprint/sneak are instant in this ticket (no acceleration ramp). This is explicitly acceptable per the ticket description — TICKET-009-02 adds smooth transitions via the acceleration/deceleration system. The `targetSpeed` variable is already structured to plug directly into the acceleration model.
+- The `cleanup()` method in `PlayerInputState` iterates `ALL_MAPPINGS` to remove all mappings. Since sprint/sneak were added to `ALL_MAPPINGS`, they're automatically cleaned up — no separate cleanup code needed. This pattern scales well.
 
 ### Promoted to KNOWLEDGE.md
 
