@@ -1,6 +1,6 @@
 # EPIC-012: NPC Enemy with Patrol AI
 
-## Status: `review`
+## Status: `accepted`
 
 ## Stakeholder Request
 
@@ -18,45 +18,45 @@ A visible, animated, moving enemy is the first step toward actual FPS gameplay. 
 
 ### Must Have (P1)
 
-- [ ] **REQ-012-01**: `EnemyState` AppState in package `com.fps.enemy` extends `BaseAppState` and manages the enemy lifecycle (spawn, attach to scene, cleanup)
+- [x] **REQ-012-01**: `EnemyState` AppState in package `com.fps.enemy` extends `BaseAppState` and manages the enemy lifecycle (spawn, attach to scene, cleanup)
   - **Test**: `EnemyState` exists in `com.fps.enemy`; it extends `BaseAppState`; it has `initialize()` and `cleanup()` methods
 
-- [ ] **REQ-012-02**: On initialization, `EnemyState` spawns exactly one enemy using `BlockCharacterFactory.createBlockCharacter()` from `com.fps.character`
+- [x] **REQ-012-02**: On initialization, `EnemyState` spawns exactly one enemy using `BlockCharacterFactory.createBlockCharacter()` from `com.fps.character`
   - **Test**: `EnemyState.initialize()` calls the factory; the resulting Node is attached to `rootNode`
 
-- [ ] **REQ-012-03**: The enemy spawns at a fixed position on the map that is visible to the player from the default spawn point — approximately 10-15 units from map center in an open area
+- [x] **REQ-012-03**: The enemy spawns at a fixed position on the map that is visible to the player from the default spawn point — approximately 10-15 units from map center in an open area
   - **Test**: The enemy spawn position is a named constant in `EnemyState`; the position is within the playable map area (within ±30 units per axis); the enemy is visible when the game launches
 
-- [ ] **REQ-012-04**: `CirclePatrolControl` class in package `com.fps.enemy` extends jME's `AbstractControl` and moves the enemy in a circular path
+- [x] **REQ-012-04**: `CirclePatrolControl` class in package `com.fps.enemy` extends jME's `AbstractControl` and moves the enemy in a circular path
   - **Test**: `CirclePatrolControl` exists in `com.fps.enemy`; it extends `AbstractControl`; it has a `controlUpdate(float tpf)` method
 
-- [ ] **REQ-012-05**: The circular patrol uses angular velocity computed from linear speed and radius (`angularSpeed = speed / radius`); position is updated each frame using `sin`/`cos` with tpf-scaled angle advancement
+- [x] **REQ-012-05**: The circular patrol uses angular velocity computed from linear speed and radius (`angularSpeed = speed / radius`); position is updated each frame using `sin`/`cos` with tpf-scaled angle advancement
   - **Test**: The patrol control has fields for `radius`, `speed`, and `center`; position is computed as `center + (radius * cos(angle), y, radius * sin(angle))`; `angle` advances by `angularSpeed * tpf` each frame
 
-- [ ] **REQ-012-06**: The enemy walks at 0.9× the player's base speed: `ENEMY_SPEED = MOVE_SPEED * 0.9f` (~1.8 units/sec)
+- [x] **REQ-012-06**: The enemy walks at 0.9× the player's base speed: `ENEMY_SPEED = MOVE_SPEED * 0.9f` (~1.8 units/sec)
   - **Test**: The enemy speed constant equals `PlayerControlState.MOVE_SPEED * 0.9f`; the enemy is noticeably slower than the player when observed side by side
 
-- [ ] **REQ-012-07**: The enemy always faces the direction of travel — it rotates around the Y axis to face tangent to the circle path
+- [x] **REQ-012-07**: The enemy always faces the direction of travel — it rotates around the Y axis to face tangent to the circle path
   - **Test**: Each frame, the enemy's local rotation is set to face the tangent direction of the circle (perpendicular to the radius); the enemy does not face the circle center or away from it
 
-- [ ] **REQ-012-08**: The enemy's `WalkAnimationControl` is set to walking (`setWalking(true)`) while patrolling so the limb animation plays continuously
+- [x] **REQ-012-08**: The enemy's `WalkAnimationControl` is set to walking (`setWalking(true)`) while patrolling so the limb animation plays continuously
   - **Test**: The `WalkAnimationControl` attached to the enemy character is in the walking state during patrol; arms and legs visibly swing
 
-- [ ] **REQ-012-09**: The patrol circle radius is a named constant with a sensible default (approximately 5 units) that produces an easily observable circular path
+- [x] **REQ-012-09**: The patrol circle radius is a named constant with a sensible default (approximately 5 units) that produces an easily observable circular path
   - **Test**: `PATROL_RADIUS` constant exists; the enemy visibly walks in a circle that can be observed from the player's starting position
 
-- [ ] **REQ-012-10**: The enemy has no physics body — no `BetterCharacterControl`, no `RigidBodyControl`, no collision with the player or map geometry; movement is purely scene graph based (`setLocalTranslation`)
+- [x] **REQ-012-10**: The enemy has no physics body — no `BetterCharacterControl`, no `RigidBodyControl`, no collision with the player or map geometry; movement is purely scene graph based (`setLocalTranslation`)
   - **Test**: The enemy Node has no physics controls attached; the player can walk through the enemy; the enemy walks through walls if its path intersects any
 
-- [ ] **REQ-012-11**: `EnemyState` is registered in `Main.simpleInitApp()` after `WeaponState` and before `HudState`
+- [x] **REQ-012-11**: `EnemyState` is registered in `Main.simpleInitApp()` after `WeaponState` and before `HudState`
   - **Test**: In `Main.java`, `EnemyState` registration appears after `WeaponState` and before `HudState` in the AppState registration order
 
-- [ ] **REQ-012-12**: `EnemyState.cleanup()` properly detaches the enemy Node from the scene graph and removes all controls
+- [x] **REQ-012-12**: `EnemyState.cleanup()` properly detaches the enemy Node from the scene graph and removes all controls
   - **Test**: After cleanup, the enemy Node is no longer attached to `rootNode`; all controls are removed from the enemy Node
 
 ### Should Have (P2)
 
-- [ ] **REQ-012-13**: The patrol circle center is at the enemy's spawn position so the enemy patrols around its spawn point
+- [x] **REQ-012-13**: The patrol circle center is at the enemy's spawn position so the enemy patrols around its spawn point
   - **Test**: The patrol center matches the spawn position constant
 
 ### Could Have (P3)
@@ -126,10 +126,11 @@ _None for this epic._
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
-- **Date**: _pending_
+- **Accepted / Rejected**: Accepted
+- **Date**: 2026-02-23
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
+- **Notes**: All 12 P1 requirements (REQ-012-01 through REQ-012-12) satisfied. P2 requirement (REQ-012-13) also satisfied. Both tickets (TICKET-012-01, TICKET-012-02) passed CO review with zero must-fix findings. Implementation is clean, well-documented, and follows established project patterns (ADR-008, KL-005, KL-010). Ready for CO integration to `game/main`.
 
 ## Learnings
 
