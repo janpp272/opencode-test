@@ -1,6 +1,6 @@
 # EPIC-011: Block Character Model & Walk Animation System
 
-## Status: `in-progress`
+## Status: `review`
 
 ## Stakeholder Request
 

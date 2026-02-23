@@ -19,8 +19,8 @@ Build the shared block character model factory and walking animation system — 
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-011-01 | BlockCharacterFactory — Minecraft-Style Block Character Model | 5 | DEV | `ready` | None |
-| TICKET-011-02 | WalkAnimationControl — Sinusoidal Limb Animation | 5 | DEV | `ready` | TICKET-011-01 |
+| TICKET-011-01 | BlockCharacterFactory — Minecraft-Style Block Character Model | 5 | DEV | `done` | None |
+| TICKET-011-02 | WalkAnimationControl — Sinusoidal Limb Animation | 5 | DEV | `done` | TICKET-011-01 |
 
 **Total committed**: 10 story points
 
@@ -41,10 +41,19 @@ Build the shared block character model factory and walking animation system — 
 ## Execution Log
 
 ### Interval 1
-- _To be filled during sprint_
+- TICKET-011-01 implemented by DEV — BlockCharacterFactory with pivot Node hierarchy, 30 structural tests
+- DEV commit: `54256a6`, all tests pass, app launches
+- CO review: approved with zero findings — merged to epic/EPIC-011 (fast-forward)
+- CO review commits: `57a68b1`, `39cd651`
 
 ### Interval 2
-- _To be filled during sprint_
+- TICKET-011-02 implemented by DEV — WalkAnimationControl with sinusoidal animation, opposition gait, head bob (P3)
+- DEV commit: `b4fadb0`, all tests pass, app launches
+- CO review: changes-requested — ClassCastException: head field cast to Node but HEAD is Geometry
+- DEV fix commit: `923fdb3` — changed head field from Node to Spatial
+- CO re-review: approved — merged to epic/EPIC-011 (fast-forward)
+- CO review/status commits: `311ddec`, `d4ee61a`
+- All EPIC-011 tickets now done — epic ready for PO acceptance
 
 ### Interval 3
 - _To be filled during sprint_
