@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-013
 ## Stakeholder Request: Make the NPC hostile. NPC chases when player is within 5 units. NPC should take the most efficient route directly to the player.
-## Status: `backlog`
+## Status: `ready`
 ## Story Points: 8
 ## Assigned To: DEV
 ## Sprint: SPRINT-006-01

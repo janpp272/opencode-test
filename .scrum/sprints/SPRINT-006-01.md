@@ -1,6 +1,6 @@
 # SPRINT-006-01
 
-## Status: `planning`
+## Status: `active`
 ## Duration: 1 sprint interval
 
 ## Sprint Goal
@@ -19,15 +19,18 @@ Build the A* pathfinding system and integrate it into the enemy behavior with PA
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-013-01 | Grid-based A* Pathfinder (`com.fps.ai`) | 5 | DEV | `backlog` | None |
-| TICKET-013-02 | EnemyBehaviorControl with PATROL/CHASE States | 8 | DEV | `backlog` | TICKET-013-01 |
+| TICKET-013-01 | Grid-based A* Pathfinder (`com.fps.ai`) | 5 | DEV | `done` | None |
+| TICKET-013-02 | EnemyBehaviorControl with PATROL/CHASE States | 8 | DEV | `ready` | TICKET-013-01 |
 
 **Total committed**: 13 story points
 
 ## Execution Log
 
 ### Interval 1
-- _Progress notes_
+- TICKET-013-01 DEV implementation completed (code commit `65fa1d7`, scrum commit `451e0cf`)
+- TICKET-013-01 CO review: approved (merge commit `e9e3a23`, review commit `d3e8501`)
+- TICKET-013-01 status → `done` (5 pts completed)
+- TICKET-013-02 status → `ready` (dependency on 013-01 resolved)
 
 ### Interval 2
 - _Progress notes_
