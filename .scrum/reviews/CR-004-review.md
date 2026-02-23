@@ -3,7 +3,7 @@
 ## Review Type: `hotfix`
 ## Reference: CR-004
 ## Title: Enemy head detached from body & enemy orientation not following travel direction
-## Status: `changes-requested`
+## Status: `approved`
 ## Reviewed by: CO
 ## Date: 2026-02-23
 
@@ -26,7 +26,7 @@
 - [x] Functions and modules have clear, single responsibilities
 
 ### Completeness
-- [ ] No missing files or imports
+- [x] No missing files or imports
 - [x] No dead code or unused dependencies
 - [x] All new files are properly referenced/exported
 - [x] Configuration files are updated where needed
@@ -57,13 +57,13 @@
 
 | # | File | Line(s) | Issue | Assigned To |
 |---|------|---------|-------|------------|
-| 1 | `CirclePatrolControl.java` | 133-134 | **Stale Javadoc**: The `controlUpdate` method Javadoc still says `"The Spatial is rotated to face the tangent direction (angle + PI/2 around the Y axis)"` but the code now uses `-angle`. This directly contradicts the implementation and will mislead future developers. Must be updated to describe the correct `-angle` formula. | DEV |
+| 1 | `CirclePatrolControl.java` | 133-134 | **~~Stale Javadoc~~** ✅ **Resolved in `388fec4`**: Javadoc now correctly describes `{@code -angle}` formula with jME3 +Z-forward context. | DEV |
 
 ### Should Fix (recommended)
 
 | # | File | Line(s) | Issue | Assigned To |
 |---|------|---------|-------|------------|
-| 1 | `CirclePatrolControlTest.java` | 296 | **Stale section header comment**: The test section header reads `// Source-level — tangent direction (angle + PI/2)` but the test below now verifies `-angle`. Should be updated to `// Source-level — tangent direction (-angle)` for consistency. | DEV |
+| 1 | `CirclePatrolControlTest.java` | 296 | **~~Stale section header comment~~** ✅ **Resolved in `388fec4`**: Section header now reads `// Source-level — tangent direction (-angle)`. | DEV |
 
 ### Notes (informational)
 
@@ -74,11 +74,12 @@
 - **`./gradlew check` passed**: BUILD SUCCESSFUL — all tests pass (4 tasks, 4 up-to-date).
 - **Fix is minimal**: Only 3 files changed, 19 insertions / 11 deletions. All changes are directly related to the two bugs. No scope creep.
 - **No SA consultation needed**: Fix is a constant value adjustment and math correction with no architectural impact.
+- **Re-review (388fec4)**: Both review items resolved. Javadoc on `controlUpdate` now correctly describes `{@code -angle}` with jME3 +Z-forward context. Test section header updated to `(-angle)`. No other changes — diff is 4 lines across 2 files (documentation only). `./gradlew check` → BUILD SUCCESSFUL.
 
 ## Integration Decision
 
-- [ ] **Approved**: Ready to merge (hotfix→main)
-- [x] **Changes Requested**: Must-fix items need resolution before merge
+- [x] **Approved**: Ready to merge (hotfix→main)
+- [ ] **Changes Requested**: Must-fix items need resolution before merge
 - [ ] **Blocked**: Architectural or structural issues require SA consultation
 
 **Note**: CO must not approve if the Learnings Verification checkbox above is unchecked.
