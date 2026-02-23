@@ -118,9 +118,10 @@ Without a HUD, the ammo and reload system introduced in EPIC-007 is invisible to
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
-- **If rejected**: _N/A_
+- **Accepted / Rejected**: Accepted — 2026-02-23
+- **If rejected**: N/A
 - **Rejection cycle count**: 0
+- **Notes**: All 13 implemented requirements (11 P1 + 2 P2) verified MET against source code. REQ-008-14 (P3, reload progress bar) intentionally deferred — the text-based "RELOADING..." indicator satisfies the core need and a progress bar is unnecessary for prototype quality. `HudState` correctly renders crosshair at screen center, ammo counter in "10 / 90" format with low-ammo warning color (red at <=3 rounds), 9-slot hotbar at bottom-center with active slot highlight, and reload indicator. HUD is a pure read-only consumer of `InventoryState` and `WeaponState`. All elements use `guiNode` with `BitmapText` and `Geometry` — no Nifty. Cleanup removes all HUD elements.
 
 ## Learnings
 

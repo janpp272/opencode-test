@@ -1,6 +1,6 @@
 # EPIC-006: Inventory & Hotbar System
 
-## Status: `in-progress`
+## Status: `done`
 
 ## Stakeholder Request
 
@@ -108,23 +108,26 @@ _None for this epic._
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
-- **If rejected**: _N/A_
+- **Accepted / Rejected**: Accepted — 2026-02-23
+- **If rejected**: N/A
 - **Rejection cycle count**: 0
+- **Notes**: All 10 requirements (9 P1 + 1 P2) verified MET against source code. `Item` interface, `ItemType` enum, and `Inventory` class are pure Java with zero jME dependencies. `InventoryState` correctly manages hotbar input (keys 1-9, scroll wheel with wrapping), spawns Handgun in slot 0, and cleans up all mappings. Registration order in `Main.java` is correct.
 
 ## Learnings
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- Writing explicit test criteria for each requirement (e.g., "Item is an interface, not a class") made acceptance verification unambiguous — every requirement could be verified by reading the source code directly.
+- REQ-006-07's coupling to EPIC-007 (placing a `Handgun` instance) created a cross-epic dependency within the same sprint. This was anticipated during planning and resolved via epic branch syncs, but future PIs should consider whether such coupling warrants merging the data model tickets.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- Scoping the inventory as generic (Item interface, not weapon-specific) paid off — the `InventoryState` has no awareness of weapons and will require zero changes when non-weapon items are added in future PIs.
+- The 9-slot hotbar with only 1 item feels sparse in the current prototype, but establishes the infrastructure for future content without rework.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- Stakeholder decisions on inventory scope were clear and complete — no mid-sprint clarifications needed. The Q&A session before epic creation resolved all ambiguity upfront.
 
 ### Promoted to KNOWLEDGE.md
 

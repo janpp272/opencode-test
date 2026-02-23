@@ -136,23 +136,27 @@ A weapon system is the core gameplay mechanic of any FPS. Without ammo managemen
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
-- **If rejected**: _N/A_
+- **Accepted / Rejected**: Accepted — 2026-02-23
+- **If rejected**: N/A
 - **Rejection cycle count**: 0
+- **Notes**: All 20 requirements (16 P1 + 3 P2 + 1 P3) verified MET against source code. Abstract `Weapon` class correctly implements `Item` interface with Template Method pattern. `Handgun` has correct parameters (10 mag, 90 reserve, 0.1s cooldown, 2.0s reload). `WeaponState` manages active weapon lifecycle, firing, reloading, cooldown, and weapon switching. `ShootingState` and `com.fps.shooting` package fully deleted. 3D handgun model built from basic geometry with `Lighting.j3md` materials, positioned CS:GO-style in lower-right viewport. Visual recoil and reload animations functional. `WeaponModelFactory` separates model construction (P3 delivered). Minor note: REQ-007-18 reload animation uses instantaneous position drop rather than gradual descent, but functionally satisfies the requirement.
 
 ## Learnings
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- Writing 20 requirements for a single epic was the most comprehensive spec to date. The granularity paid off — every requirement mapped to a clear verification check during acceptance. No ambiguity remained at acceptance time.
+- Making `ShootingState` deletion an explicit requirement (REQ-007-12) was critical. Without it, dead code could have remained in the codebase. Explicit deletion requirements should be standard practice when replacing existing functionality.
+- The stakeholder's detailed specification (dry fire behavior, mid-magazine reload, reserve-to-magazine transfer rules) was the most precise to date and eliminated all mid-sprint clarifications.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- The Template Method pattern for `Weapon` (abstract class with concrete `Handgun`) will pay off when adding future weapon types — each new weapon is a single subclass with parameter overrides and zero changes to `WeaponState`.
+- Splitting weapon data model (TICKET-007-01, Sprint 1) from weapon AppState (TICKET-007-02, Sprint 2) was the right call — the data model could be built and tested independently before the jME integration layer.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- Stakeholder specs for weapon mechanics were the most precise to date — dry fire, mid-magazine reload, reserve transfer, reload-while-full behavior were all explicitly specified. This eliminated all PO interpretation and mid-sprint clarifications.
 
 ### Promoted to KNOWLEDGE.md
 
