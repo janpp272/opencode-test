@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-011
 ## Stakeholder Request: Minecraft-style block character model with body, head, arms and legs
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-005-01
@@ -101,19 +101,24 @@ An optional color scheme parameter (P2) allows different instances to have diffe
 
 ### What worked well
 
-- _To be filled by DEV_
+- The WeaponModelFactory pattern was an excellent reference — following it directly kept the implementation consistent and fast. Private constructor, static factory, `createLightingMaterial()` helper all translated cleanly.
+- Structural/reflective tests (KL-005) provided thorough coverage of the factory's API surface, constants, and source-level patterns without needing a jME display context.
+- Source-level tests (reading the .java file as a string) effectively verified the pivot Node pattern — checking that limbs are children of pivots, not of the root character node.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- The vertical layout math required care: head (0.4) + body (0.6) + legs (0.5) = 1.5, not 1.8. The ticket anticipated this ("+ spacing") but the exact gap distribution between hip and neck needed to be worked out. Used 0.1 hip gap + 0.2 neck gap = 0.3 spacing to reach 1.8 total.
+- jME Box uses half-extents, not full dimensions — this is easy to forget when the ticket describes body parts in full sizes (e.g., "0.4 x 0.4 x 0.4" head means `new Box(0.2f, 0.2f, 0.2f)`).
 
 ### For future reference
 
-- _To be filled by DEV_
+- The pivot Node pattern: pivot at joint position, geometry child offset by `-limbHeight/2` in Y. When WalkAnimationControl rotates the pivot around X, the geometry swings like a pendulum from the joint. This is the key insight for TICKET-011-02.
+- The overloaded `createBlockCharacter(AssetManager, headColor, bodyColor, armColor, legColor)` method supports enemy vs. player color differentiation — TICKET-012-02 (EnemyState) can use custom colors.
+- Named constants (LEFT_ARM_PIVOT, etc.) are the coupling contract with WalkAnimationControl — TICKET-011-02 should reference these constants, not duplicate the strings.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None (patterns already covered by KL-005, KL-020, and ADR-008)_
 
 ---
 
