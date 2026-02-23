@@ -1,6 +1,6 @@
 # SPRINT-005-01
 
-## Status: `active`
+## Status: `completed`
 ## Duration: 1 sprint interval
 
 ## Sprint Goal
@@ -56,7 +56,11 @@ Build the shared block character model factory and walking animation system — 
 - All EPIC-011 tickets now done — epic ready for PO acceptance
 
 ### Interval 3
-- _To be filled during sprint_
+- PO accepted EPIC-011 (commit `31c6c67`) — all 12 requirements satisfied (10 P1, 1 P2, 1 P3)
+- CO integrated epic/EPIC-011 to game/main (fast-forward to `923fdb3`)
+- CO deleted epic/EPIC-011 branch
+- CO updated submodule pointer (commit `e55cf5a`)
+- SPRINT-005-01 complete — all work done
 
 ### Interval 4
 - _To be filled during sprint_
@@ -73,49 +77,58 @@ Build the shared block character model factory and walking animation system — 
 ## Sprint Review
 
 ### Completed
-- _To be filled at sprint end_
+- TICKET-011-01: BlockCharacterFactory (5 pts) — done
+- TICKET-011-02: WalkAnimationControl (5 pts) — done (one fix cycle for ClassCastException)
+- EPIC-011 accepted by PO, integrated to game/main
 
 ### Not Completed
-- _To be filled at sprint end_
+- None — all planned work completed
 
 ### Velocity
 - **Planned**: 10 points
-- **Completed**: _To be filled_
+- **Completed**: 10 points
 
 ## Retrospective
 
 ### What went well
-- _To be filled at sprint end_
+- Clean ticket breakdown — both tickets were right-sized at 5 points each
+- SA's ADR-008 provided clear guidance, no ambiguity during implementation
+- Pivot Node pattern worked exactly as designed
+- DEV delivered both tickets with comprehensive structural tests (30 tests each)
+- P3 head bob feature was implemented as a bonus
 
 ### What could improve
-- _To be filled at sprint end_
+- TICKET-011-02 had a ClassCastException bug (head cast to Node instead of Spatial) that CO caught during review. DEV should have caught this during manual testing.
+- The bug was noted in learnings but the fix wasn't committed — ensure learnings match committed code.
 
 ### Action items
-- _To be filled at sprint end_
+- DEV: Pay closer attention to type safety when mixing Node and Geometry — test runtime behavior before review
 
 ## Sprint Learnings
 
 ### Estimation accuracy
 
-- _To be filled at sprint end_
+- Both tickets estimated at 5 points, completed well within that. Estimates were accurate.
 
 ### Capacity & planning
 
-- _To be filled at sprint end_
+- 10 of 13 points committed (77% utilization). No overflow, no idle capacity. Good sprint sizing.
 
 ### Collaboration observations
 
-- _To be filled at sprint end_
+- SA consultation upfront (ADR-008) eliminated architectural questions during implementation
+- CO review caught a real runtime bug — the review process works
 
 ### Ticket learnings review
 
 | Ticket | Key Learning | Promote to KNOWLEDGE.md? |
 |--------|-------------|-------------------------|
-| _To be filled_ | _To be filled_ | _To be filled_ |
+| TICKET-011-01 | jME Box uses half-extents, not full dimensions; spacing gaps needed to hit height target | No — jME-specific detail |
+| TICKET-011-02 | Geometry does not extend Node — use Spatial type when holding references that might be either | Yes — general jME type safety rule |
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- Spatial vs Node vs Geometry type safety (from TICKET-011-02)
 
 ---
 

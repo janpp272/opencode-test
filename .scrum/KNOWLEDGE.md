@@ -192,6 +192,17 @@ For horizontal slot layouts, center formula: `totalWidth = slotCount * slotWidth
 
 **Rule**: Always use explicit z-values for layered HUD elements to prevent z-fighting. Use `Unshaded.j3md` for all HUD geometry.
 
+### KL-025: jME Spatial vs Node vs Geometry type safety — use Spatial for references that could be either
+
+**Source**: TICKET-011-02 (SPRINT-005-01)
+**Date**: 2026-02-23
+
+In jME's scene graph, `Geometry` does **not** extend `Node` — both extend `Spatial`. When holding a reference to a scene graph child that could be either a `Node` or a `Geometry`, use the `Spatial` type to avoid `ClassCastException`. This is especially important when looking up children by name using `Node.getChild(String)`, which returns `Spatial`.
+
+Concrete case: `BlockCharacterFactory` creates HEAD as a `Geometry`. `WalkAnimationControl` initially declared its `head` field as `Node` and cast the `getChild()` return value, causing a `ClassCastException` at runtime. Changing to `Spatial` fixed it — `setLocalRotation()` is available on `Spatial`, so no cast is needed.
+
+**Rule**: When storing references from `Node.getChild()`, always use `Spatial` type unless you are 100% certain the child is a `Node` AND you need `Node`-specific methods (like `getChild()`, `attachChild()`). Never cast `getChild()` results to `Node` without an `instanceof` check.
+
 ---
 
 ## Code Quality & Integration (CO)
