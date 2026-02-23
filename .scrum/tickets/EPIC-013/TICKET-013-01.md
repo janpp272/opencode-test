@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-013
 ## Stakeholder Request: Make the NPC hostile and attack the player. Proper pathfinding. NPC should take the most efficient route directly to the player.
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-006-01
@@ -63,7 +63,7 @@ Per ADR-009: `com.fps.ai` is domain-neutral infrastructure — not tied to `com.
 - **SA consulted at refinement**: Yes
 - **Consultation trigger**: New package (`com.fps.ai`), new architectural pattern (pathfinding infrastructure)
 - **SA guidance**: ADR-009 Decision 1 — Grid-based A* in `com.fps.ai`. Pathfinder interface for algorithm swapping. Grid2D built from scene-graph inspection. 0.5-unit cell size. NPC radius buffer for obstacle clearance. Path smoothing as P2 enhancement.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — implementation followed ADR-009 guidance exactly, no new libraries or structural changes required
 
 ## Definition of Done
 
@@ -97,15 +97,21 @@ This is the **single source of truth** for ticket completion. A ticket is done w
 
 ### What worked well
 
-- _To be filled by DEV after implementation_
+- Grid2D, AStarPathfinder, and PathUtils are pure computation classes with no jME Application dependency (only Vector3f). This allowed writing full functional unit tests (not just structural/reflective) that run headlessly, giving high confidence in correctness.
+- The dual-constructor pattern for Grid2D (manual `(int, int, float)` for testing + scene-graph `(Node, float, float)` for production) cleanly separates concerns and makes pathfinding logic fully testable without a scene graph.
+- Chebyshev distance heuristic with 8-connected grid provides natural diagonal movement and is admissible/consistent, so A* finds optimal paths.
+- Path smoothing via collinear waypoint removal (cross-product check) is simple and effective — reduces straight-line paths to just start+end waypoints.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV after implementation_
+- Grid2D scene-graph construction needs Y-axis filtering to avoid treating ground planes and building floors as obstacles. Used two thresholds: skip geometry with top Y < 0.2 (ground/floors) and skip geometry with bottom Y > 2.0 (roofs/high lintels that don't block ground navigation). This ensures the doorway lintel above 2.5m doesn't block pathfinding through the doorway.
+- The entity radius buffer expansion uses a square kernel (not circular) for simplicity. For the current map this is conservative but correct — slightly more blocking than necessary at corners, but never under-blocks.
 
 ### For future reference
 
-- _To be filled by DEV after implementation_
+- When adding the scene-graph-based Grid2D construction in the NPC integration ticket, ensure `updateGeometricState()` has been called on the scene Node before passing it to Grid2D constructor, otherwise `getWorldBound()` may return stale or null bounds.
+- The A* implementation re-adds nodes to the PriorityQueue when costs improve (lazy deletion pattern). For very large grids, consider using an indexed priority queue for O(log n) decrease-key instead.
+- Corner-cutting prevention: diagonal moves require both adjacent orthogonal cells to be walkable. This prevents the NPC from cutting through wall corners.
 
 ### Promoted to KNOWLEDGE.md
 
