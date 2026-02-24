@@ -168,19 +168,24 @@ This completes the core FPS combat loop: see enemy → aim → shoot → enemy t
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- The 16 P1 + 2 P2 structure worked well. SA consultation shaped 6 requirements directly (REQ-014-01 scene-graph ray, -02 parent traversal, -06 death orchestration in EnemyHealthControl, -08/-12 MAX_LIFETIME failsafes, -15 alertToPlayer, -17 method extraction). This continues the pattern from EPIC-013 where SA consultation before writing requirements is essential.
+- The stakeholder's confirmation to remove the disengage range (REQ-014-14) was a good example of KL-014 — PO identified a conflict between aggro-on-hit and the existing hysteresis system, proposed a simpler solution (remove disengage entirely), and got sign-off. The result is cleaner code and better gameplay.
+- REQ-014-13 (dead enemy guard) was a critical safety requirement that might have been missed without SA's proactive identification of the cross-reference hazard.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- Epic was well-sized at 21 story points across 5 tickets and 2 sprints — identical to EPIC-013. SA's ticket ordering proved optimal again.
+- P3 hit marker (REQ-014-19) was correctly scoped as Could Have — it was not delivered, which is fine for a P3. The core combat loop is complete without it.
+- The decision to scope out headshots, health bars, and respawn kept the epic focused on the fundamental combat loop. All of these are natural follow-up epics.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- Three rounds of stakeholder Q&A were needed: initial feature request → clarifying questions (7 answers) → aggro-on-hit confirmation with PO recommendation to remove disengage. The stakeholder's responses were clear and decisive throughout.
+- PO's recommendation to remove the disengage range was well-received — proactive contradiction per KL-014 added value rather than creating friction.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None yet_
+- _None (no new broadly-applicable learnings identified)_
 
 ---
 
