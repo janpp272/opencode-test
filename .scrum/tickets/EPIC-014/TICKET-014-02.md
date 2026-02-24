@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-014
 ## Stakeholder Request: NPC has 100 HP, dies in 4 shots (25 damage per hit). On death, behavior and walk animation are disabled, death animation is triggered.
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-007-01
@@ -22,14 +22,14 @@ Wire `EnemyHealthControl` into `EnemyState` (attach to enemy Node during constru
 
 ## Acceptance Criteria
 
-- [ ] **AC-01**: `EnemyHealthControl` exists in `com.fps.enemy`, extends `AbstractControl`
-- [ ] **AC-02**: `EnemyHealthControl` has methods: `takeDamage(int amount)`, `getHealth()` returning int, `isAlive()` returning boolean
-- [ ] **AC-03**: Initial health is 100 (`MAX_HEALTH = 100`). A `DAMAGE_PER_SHOT` constant equals 25
-- [ ] **AC-04**: `EnemyHealthControl` is attached to the enemy Node in `EnemyState` during construction
-- [ ] **AC-05**: When a ray hit identifies an enemy (TICKET-014-01), `WeaponState` retrieves `EnemyHealthControl` via `getControl()` and calls `takeDamage(25)`
-- [ ] **AC-06**: When health ≤ 0, the death sequence fires: `EnemyBehaviorControl` is disabled, `WalkAnimationControl` is disabled, and `DeathAnimationControl` is attached to the Node
-- [ ] **AC-07**: Structural tests verify: class exists, extends AbstractControl, correct method signatures, initial health is 100, DAMAGE_PER_SHOT is 25, death sequence disables controls
-- [ ] **AC-08**: `./gradlew check` passes and the application launches without errors via `cd game && ./run.sh`
+- [x] **AC-01**: `EnemyHealthControl` exists in `com.fps.enemy`, extends `AbstractControl`
+- [x] **AC-02**: `EnemyHealthControl` has methods: `takeDamage(int amount)`, `getHealth()` returning int, `isAlive()` returning boolean
+- [x] **AC-03**: Initial health is 100 (`MAX_HEALTH = 100`). A `DAMAGE_PER_SHOT` constant equals 25
+- [x] **AC-04**: `EnemyHealthControl` is attached to the enemy Node in `EnemyState` during construction
+- [x] **AC-05**: When a ray hit identifies an enemy (TICKET-014-01), `WeaponState` retrieves `EnemyHealthControl` via `getControl()` and calls `takeDamage(25)`
+- [x] **AC-06**: When health ≤ 0, the death sequence fires: `EnemyBehaviorControl` is disabled, `WalkAnimationControl` is disabled, and `DeathAnimationControl` is attached to the Node
+- [x] **AC-07**: Structural tests verify: class exists, extends AbstractControl, correct method signatures, initial health is 100, DAMAGE_PER_SHOT is 25, death sequence disables controls
+- [x] **AC-08**: `./gradlew check` passes and the application launches without errors via `cd game && ./run.sh`
 
 ## Technical Notes
 
@@ -47,7 +47,7 @@ Wire `EnemyHealthControl` into `EnemyState` (attach to enemy Node during constru
 - **SA consulted at refinement**: Yes (epic-level)
 - **Consultation trigger**: New control class (EnemyHealthControl), cross-package dependency weapon→enemy
 - **SA guidance**: Separate control for health (SRP — not mixed into EnemyBehaviorControl). Direct control lookup via `getControl()` for damage communication. Cross-package dep weapon→enemy is acceptable for 1 producer/1 consumer; monitor for future `Damageable` interface need.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed ADR-010 Decisions 3 and 4 exactly (EnemyHealthControl as separate AbstractControl, direct getControl() lookup for damage communication). No new patterns or libraries introduced.
 
 ## Definition of Done
 
@@ -79,15 +79,18 @@ Wire `EnemyHealthControl` into `EnemyState` (attach to enemy Node during constru
 
 ### What worked well
 
-- _To be filled by DEV_
+- ADR-010 was very clear on the architecture — Decisions 3 and 4 mapped directly to implementation with no ambiguity. The `getControl()` sibling lookup pattern for death orchestration was clean and required no new infrastructure.
+- Creating a minimal `DeathAnimationControl` stub (empty `controlUpdate`/`controlRender`) allowed the full death sequence wiring to compile and be tested structurally, deferring animation details to TICKET-014-04.
+- TICKET-014-01's hit detection (parent-chain traversal to `CHARACTER_NODE`) provided the exact enemy Node reference needed — the damage wiring was a straightforward addition of 4 lines to `performHitDetection()`.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- No surprises — the 5-point estimate was accurate. The work was largely mechanical: one new control, one stub, two single-point modifications (EnemyState, WeaponState), and structural tests.
 
 ### For future reference
 
-- _To be filled by DEV_
+- The `EnemyHealthControl.takeDamage()` method includes an early return guard for already-dead enemies (`if (health <= 0) return`). This prevents double-triggering the death sequence if multiple shots land on the same frame or after death. Future tickets dealing with multi-enemy scenarios should preserve this guard.
+- The cross-package import `com.fps.weapon → com.fps.enemy.EnemyHealthControl` is now established. Per ADR-010 Decision 8, if a third dependency is added from weapon to enemy, consider a `Damageable` interface refactor.
 
 ### Promoted to KNOWLEDGE.md
 
