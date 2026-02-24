@@ -19,15 +19,18 @@ Complete the combat loop with death animation and integration guards — enemy d
 
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
-| TICKET-014-04 | Death Animation — DeathAnimationControl | 3 | DEV | `backlog` | TICKET-014-02 |
-| TICKET-014-05 | Integration Guards & Aggro-on-Hit | 5 | DEV | `backlog` | TICKET-014-01, TICKET-014-02, TICKET-014-04 |
+| TICKET-014-04 | Death Animation — DeathAnimationControl | 3 | DEV | `done` | TICKET-014-02 |
+| TICKET-014-05 | Integration Guards & Aggro-on-Hit | 5 | DEV | `ready` | TICKET-014-01, TICKET-014-02, TICKET-014-04 |
 
 **Total committed**: 8 story points
 
 ## Execution Log
 
 ### Interval 1
-- _Progress notes_
+- TICKET-014-04 DEV implementation completed, CO review approved, merged to epic branch
+- DeathAnimationControl implemented: 3-phase state machine (TIPPING→WAITING→REMOVING), tip-over rotation, MAX_LIFETIME failsafe
+- TICKET-014-04 status → `done` (3 pts completed)
+- TICKET-014-05 dependencies resolved → status `ready`
 
 ### Interval 2
 - _Progress notes_

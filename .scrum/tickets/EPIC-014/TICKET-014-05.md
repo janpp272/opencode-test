@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-014
 ## Stakeholder Request: Guard against dead enemies, remove chase disengage range, and make NPC aggro when shot
-## Status: `backlog`
+## Status: `ready`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-007-02
