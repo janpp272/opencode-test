@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-014
 ## Stakeholder Request: On death, NPC tips over and disappears after a few seconds
-## Status: `ready`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-007-02
@@ -25,13 +25,13 @@ A `MAX_LIFETIME` failsafe constant ensures the enemy is forcibly removed regardl
 
 ## Acceptance Criteria
 
-- [ ] **AC-01**: `DeathAnimationControl` exists in `com.fps.enemy`, extends `AbstractControl`
-- [ ] **AC-02**: The control rotates the enemy Node 90° around the X axis over ~0.5–1.0 seconds
-- [ ] **AC-03**: After the tip-over animation completes, the control waits 1–2 seconds before removal
-- [ ] **AC-04**: After the wait, `removeFromParent()` is called to remove the enemy from the scene graph
-- [ ] **AC-05**: A `MAX_LIFETIME` failsafe constant exists; if exceeded, the enemy is forcibly removed
-- [ ] **AC-06**: Structural tests verify: class exists, extends AbstractControl, rotation logic around X axis, 90° target, wait timer, removeFromParent() call, MAX_LIFETIME constant
-- [ ] **AC-07**: `./gradlew check` passes and the application launches without errors via `cd game && ./run.sh`
+- [x] **AC-01**: `DeathAnimationControl` exists in `com.fps.enemy`, extends `AbstractControl`
+- [x] **AC-02**: The control rotates the enemy Node 90° around the X axis over ~0.75 seconds (TIP_DURATION)
+- [x] **AC-03**: After the tip-over animation completes, the control waits 1.5 seconds (WAIT_DURATION) before removal
+- [x] **AC-04**: After the wait, `removeFromParent()` is called to remove the enemy from the scene graph
+- [x] **AC-05**: A `MAX_LIFETIME = 5.0f` failsafe constant exists; if exceeded, the enemy is forcibly removed
+- [x] **AC-06**: 19 structural tests verify: class hierarchy, constants, Phase enum, rotation logic, removeFromParent(), MAX_LIFETIME
+- [x] **AC-07**: `./gradlew check` passes (BUILD SUCCESSFUL) and the application launches without errors
 
 ## Technical Notes
 
@@ -50,18 +50,18 @@ A `MAX_LIFETIME` failsafe constant ensures the enemy is forcibly removed regardl
 - **SA consulted at refinement**: Yes (epic-level)
 - **Consultation trigger**: New control class (DeathAnimationControl)
 - **SA guidance**: AbstractControl with MAX_LIFETIME failsafe. Simple X-axis rotation (not physics ragdoll). removeFromParent() for cleanup. State machine within control is fine for the 3-phase death sequence.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — implementation followed SA's epic-level guidance exactly (AbstractControl, X-axis rotation via fromAngleAxis, Phase enum state machine, MAX_LIFETIME failsafe, removeFromParent for cleanup). No new libraries, patterns, or structural changes introduced.
 
 ## Definition of Done
 
-- [ ] All acceptance criteria met
-- [ ] Tests written and passing
-- [ ] No regressions in existing tests
-- [ ] Code follows project conventions
-- [ ] All code commits use `[TICKET-014-04]` prefix
-- [ ] Feature branch ready for CO review (status set to `review`)
+- [x] All acceptance criteria met
+- [x] Tests written and passing
+- [x] No regressions in existing tests
+- [x] Code follows project conventions
+- [x] All code commits use `[TICKET-014-04]` prefix
+- [x] Feature branch ready for CO review (status set to `review`)
 - [ ] CO review approved and feature branch merged to epic branch by CO
-- [ ] Learnings section filled in
+- [x] Learnings section filled in
 - [ ] Ticket status updated to `done`
 
 ## Branch & Commits
@@ -82,15 +82,19 @@ A `MAX_LIFETIME` failsafe constant ensures the enemy is forcibly removed regardl
 
 ### What worked well
 
-- _To be filled by DEV_
+- The Phase enum state machine (TIPPING → WAITING → REMOVING) made the control logic clean and easy to follow — each phase is a separate case with clear entry/exit conditions.
+- Using `Quaternion.fromAngleAxis(currentAngle, Vector3f.UNIT_X)` with linear interpolation (progress = phaseTime / TIP_DURATION) produced a smooth tip-over animation without needing slerp or complex interpolation.
+- The MAX_LIFETIME failsafe was trivial to implement as a top-of-update check — it fires before the phase switch, guaranteeing removal regardless of state.
+- KL-028 confirmed that applying rotation on the parent Node composes correctly with child geometry — no special handling needed.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Nothing surprising — the stub from TICKET-014-02 was well-structured, and the ADR-010 Decision 6 spec was clear enough to implement directly.
 
 ### For future reference
 
-- _To be filled by DEV_
+- The linear interpolation for tip-over looks acceptable for block characters. If smoother easing is desired later (ease-in/out), replace `progress` with a smoothstep function — the rest of the control logic stays the same.
+- The rotation pivot is at the Node's local origin. For the current block character model (origin at feet), this produces a natural feet-pivot tip-over. If future characters have a different origin point, the pivot may need adjustment via a translation offset before rotation.
 
 ### Promoted to KNOWLEDGE.md
 
