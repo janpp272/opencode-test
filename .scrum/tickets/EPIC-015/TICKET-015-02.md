@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Reusable click-based menu buttons for all menu screens
-## Status: `ready`
+## Status: `review`
 ## Story Points: 2
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-01
@@ -57,7 +57,7 @@ The button should:
 - **SA consulted at refinement**: Yes — via EPIC-015 SA consultation
 - **Consultation trigger**: New UI pattern — reusable button component
 - **SA guidance**: Programmatic guiNode UI, Quad + BitmapText + 2D hit-testing, consistent with HudState pattern (KL-022). No external UI library.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed established patterns (Quad+Unshaded+BitmapText from HudState/KL-022). No new libraries, patterns, or structural changes introduced.
 
 ## Definition of Done
 
@@ -89,15 +89,18 @@ The button should:
 
 ### What worked well
 
-- _To be filled by DEV_
+- HudState provided an excellent reference implementation for the Quad + Unshaded.j3md + BitmapText pattern. The MenuButton constructor closely follows the same structure (material creation, quad geometry, BitmapText positioning).
+- Wrapping background and label in a container Node simplifies attachTo/detachFromParent — one call handles both geometries.
+- The structural/reflective test pattern (KL-005) was straightforward to apply; all 26 tests pass in headless CI with no jME runtime context needed.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- KL-026 hit immediately: the Javadoc mentioned "ActionListener" by name to describe what MenuButton does NOT do, and the source-level absence test caught it. Had to rephrase documentation to avoid naming the forbidden class. This is the third time KL-026 has applied — the pattern is reliable.
 
 ### For future reference
 
-- _To be filled by DEV_
+- BitmapText renders from its top-left corner, so vertical centering requires `y + (height + lineHeight) / 2` — not `y + (height - lineHeight) / 2`. This is because guiNode Y=0 is at the bottom and BitmapText's setLocalTranslation y specifies the top of the text.
+- The `updateHover` method tracks previous hover state to avoid redundant material color changes every frame. This is a minor optimization but keeps the pattern clean for menu AppStates that call updateHover in their update loop.
 
 ### Promoted to KNOWLEDGE.md
 
