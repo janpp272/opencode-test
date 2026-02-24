@@ -20,7 +20,7 @@ Implement hitscan hit detection, NPC health/damage system, and tracer visuals â€
 | Ticket | Title | Points | Assigned To | Status | Dependencies |
 |--------|-------|--------|------------|--------|-------------|
 | TICKET-014-01 | Hitscan Hit Detection & Scene-Graph Raycast | 5 | DEV | `done` | None |
-| TICKET-014-02 | NPC Health, Damage & Death Trigger | 5 | DEV | `ready` | TICKET-014-01 |
+| TICKET-014-02 | NPC Health, Damage & Death Trigger | 5 | DEV | `done` | TICKET-014-01 |
 | TICKET-014-03 | Tracer Visuals â€” TracerControl & TracerFactory | 3 | DEV | `ready` | TICKET-014-01 |
 
 **Total committed**: 13 story points
@@ -34,7 +34,9 @@ Implement hitscan hit detection, NPC health/damage system, and tracer visuals â€
 - TICKET-014-02 and TICKET-014-03 dependencies resolved â†’ status `ready`
 
 ### Interval 2
-- _Progress notes_
+- TICKET-014-02 DEV implementation completed, CO review approved, merged to epic branch
+- EnemyHealthControl created (100 HP, 25 dmg/shot, death trigger), DeathAnimationControl stub, WeaponState damage wiring
+- TICKET-014-02 status â†’ `done` (5 pts completed)
 
 ### Interval 3
 - _Progress notes_

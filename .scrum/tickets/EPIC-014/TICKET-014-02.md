@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-014
 ## Stakeholder Request: NPC has 100 HP, dies in 4 shots (25 damage per hit). On death, behavior and walk animation are disabled, death animation is triggered.
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-007-01
