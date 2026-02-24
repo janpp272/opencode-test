@@ -1,6 +1,6 @@
 # EPIC-014: Weapon Damage Pipeline, NPC Health, Tracers & Death Animation
 
-## Status: `draft`
+## Status: `accepted`
 
 ## Stakeholder Request
 
@@ -18,60 +18,60 @@ This completes the core FPS combat loop: see enemy → aim → shoot → enemy t
 
 ### Must Have (P1)
 
-- [ ] **REQ-014-01**: When the player fires (left-click while weapon is ready), a scene-graph ray is cast from the camera position in the camera's forward direction. The ray uses `Ray` + `collideWith()` on rootNode — NOT `physicsSpace.rayTest()`.
+- [x] **REQ-014-01**: When the player fires (left-click while weapon is ready), a scene-graph ray is cast from the camera position in the camera's forward direction. The ray uses `Ray` + `collideWith()` on rootNode — NOT `physicsSpace.rayTest()`.
   - **Test**: Source uses `Ray`, `collideWith()`, `CollisionResults`. Source does NOT import or call `physicsSpace.rayTest()`.
 
-- [ ] **REQ-014-02**: When the ray hits a Geometry, the code walks up the scene graph (parent chain) to find an ancestor Node named `BlockCharacterFactory.CHARACTER_NODE`. If found, the hit is identified as an enemy hit.
+- [x] **REQ-014-02**: When the ray hits a Geometry, the code walks up the scene graph (parent chain) to find an ancestor Node named `BlockCharacterFactory.CHARACTER_NODE`. If found, the hit is identified as an enemy hit.
   - **Test**: Source traverses parent chain and checks against the CHARACTER_NODE constant.
 
-- [ ] **REQ-014-03**: An `EnemyHealthControl` class exists in `com.fps.enemy` extending `AbstractControl`. It has: `takeDamage(int amount)`, `getHealth()` returning int, `isAlive()` returning boolean. Initial health is 100. Each shot deals 25 damage (4 shots to kill).
+- [x] **REQ-014-03**: An `EnemyHealthControl` class exists in `com.fps.enemy` extending `AbstractControl`. It has: `takeDamage(int amount)`, `getHealth()` returning int, `isAlive()` returning boolean. Initial health is 100. Each shot deals 25 damage (4 shots to kill).
   - **Test**: Class exists, extends AbstractControl, has correct method signatures, initial health is 100, DAMAGE_PER_SHOT constant is 25.
 
-- [ ] **REQ-014-04**: `EnemyHealthControl` is attached to the enemy Node during construction in `EnemyState`.
+- [x] **REQ-014-04**: `EnemyHealthControl` is attached to the enemy Node during construction in `EnemyState`.
   - **Test**: Source in EnemyState creates and attaches EnemyHealthControl to the enemy Node.
 
-- [ ] **REQ-014-05**: When a ray hit identifies an enemy, `WeaponState` retrieves the `EnemyHealthControl` from the hit enemy's Node and calls `takeDamage(25)`.
+- [x] **REQ-014-05**: When a ray hit identifies an enemy, `WeaponState` retrieves the `EnemyHealthControl` from the hit enemy's Node and calls `takeDamage(25)`.
   - **Test**: Source gets EnemyHealthControl via `getControl()` and calls `takeDamage()`.
 
-- [ ] **REQ-014-06**: When `EnemyHealthControl` detects health ≤ 0, it triggers the death sequence: disables `EnemyBehaviorControl` on the same Node, disables `WalkAnimationControl` on the same Node, and attaches a `DeathAnimationControl` to the Node.
+- [x] **REQ-014-06**: When `EnemyHealthControl` detects health ≤ 0, it triggers the death sequence: disables `EnemyBehaviorControl` on the same Node, disables `WalkAnimationControl` on the same Node, and attaches a `DeathAnimationControl` to the Node.
   - **Test**: Source disables EnemyBehaviorControl and WalkAnimationControl, creates and attaches DeathAnimationControl on death.
 
-- [ ] **REQ-014-07**: A `DeathAnimationControl` class exists in `com.fps.enemy` extending `AbstractControl`. It rotates the enemy Node 90° around the X axis over approximately 0.5–1.0 seconds (tipping over), then waits 1–2 seconds, then calls `removeFromParent()` to remove the enemy from the scene graph.
+- [x] **REQ-014-07**: A `DeathAnimationControl` class exists in `com.fps.enemy` extending `AbstractControl`. It rotates the enemy Node 90° around the X axis over approximately 0.5–1.0 seconds (tipping over), then waits 1–2 seconds, then calls `removeFromParent()` to remove the enemy from the scene graph.
   - **Test**: Class exists, extends AbstractControl, source contains rotation logic (X axis, 90°), a wait timer, and `removeFromParent()` call.
 
-- [ ] **REQ-014-08**: `DeathAnimationControl` has a `MAX_LIFETIME` failsafe constant. If the control has been active longer than this duration, the enemy is forcibly removed from the scene graph regardless of animation state.
+- [x] **REQ-014-08**: `DeathAnimationControl` has a `MAX_LIFETIME` failsafe constant. If the control has been active longer than this duration, the enemy is forcibly removed from the scene graph regardless of animation state.
   - **Test**: MAX_LIFETIME constant exists, source contains a time-based failsafe removal.
 
-- [ ] **REQ-014-09**: A `TracerControl` class exists in `com.fps.weapon` extending `AbstractControl`. It is attached to a small elongated Box geometry (approximately 0.05 × 0.05 × 0.2 units) with an `Unshaded.j3md` yellow or white material. The tracer lerps from the muzzle position to the hit point, then self-removes via `removeFromParent()`.
+- [x] **REQ-014-09**: A `TracerControl` class exists in `com.fps.weapon` extending `AbstractControl`. It is attached to a small elongated Box geometry (approximately 0.05 × 0.05 × 0.2 units) with an `Unshaded.j3md` yellow or white material. The tracer lerps from the muzzle position to the hit point, then self-removes via `removeFromParent()`.
   - **Test**: Class exists, extends AbstractControl, source creates Box geometry with Unshaded material, contains lerp logic and removeFromParent().
 
-- [ ] **REQ-014-10**: A `TracerFactory` class (or static factory method) exists in `com.fps.weapon` that creates the tracer Geometry with the TracerControl attached, ready to be attached to the scene graph.
+- [x] **REQ-014-10**: A `TracerFactory` class (or static factory method) exists in `com.fps.weapon` that creates the tracer Geometry with the TracerControl attached, ready to be attached to the scene graph.
   - **Test**: Factory class/method exists, returns a Spatial with TracerControl attached.
 
-- [ ] **REQ-014-11**: When the player fires and a hit is detected, a tracer is spawned (via TracerFactory) from the weapon muzzle position to the hit point and attached to rootNode.
+- [x] **REQ-014-11**: When the player fires and a hit is detected, a tracer is spawned (via TracerFactory) from the weapon muzzle position to the hit point and attached to rootNode.
   - **Test**: Source creates tracer on fire, attaches to rootNode, passes muzzle and hit positions.
 
-- [ ] **REQ-014-12**: `TracerControl` has a `MAX_LIFETIME` failsafe constant. If the tracer has not reached its target within this duration, it is forcibly removed.
+- [x] **REQ-014-12**: `TracerControl` has a `MAX_LIFETIME` failsafe constant. If the tracer has not reached its target within this duration, it is forcibly removed.
   - **Test**: MAX_LIFETIME constant exists, source contains failsafe removal logic.
 
-- [ ] **REQ-014-13**: `PlayerHealthState` is guarded against dead or removed enemies. When checking enemy distance for contact damage, it verifies the enemy is still alive (via `EnemyHealthControl.isAlive()`) and still in the scene graph (parent is not null) before applying damage.
+- [x] **REQ-014-13**: `PlayerHealthState` is guarded against dead or removed enemies. When checking enemy distance for contact damage, it verifies the enemy is still alive (via `EnemyHealthControl.isAlive()`) and still in the scene graph (parent is not null) before applying damage.
   - **Test**: Source checks `isAlive()` or parent null before applying contact damage to the player.
 
-- [ ] **REQ-014-14**: The disengage range in `EnemyBehaviorControl` is removed. Once the NPC enters CHASE state (either by proximity detection at 5 units OR by being shot), it chases the player indefinitely until the NPC dies. The `DETECTION_LOSE_RANGE` constant (7 units) is removed or made ineffective.
+- [x] **REQ-014-14**: The disengage range in `EnemyBehaviorControl` is removed. Once the NPC enters CHASE state (either by proximity detection at 5 units OR by being shot), it chases the player indefinitely until the NPC dies. The `DETECTION_LOSE_RANGE` constant (7 units) is removed or made ineffective.
   - **Test**: Source does NOT contain logic to transition from CHASE back to PATROL based on distance. The DETECTION_LOSE_RANGE constant is removed or the transition-to-PATROL-on-distance logic is removed.
 
-- [ ] **REQ-014-15**: `EnemyBehaviorControl` has a public `alertToPlayer()` method that immediately transitions the NPC to CHASE state regardless of current distance. This is called by `WeaponState` when a shot hits the enemy.
+- [x] **REQ-014-15**: `EnemyBehaviorControl` has a public `alertToPlayer()` method that immediately transitions the NPC to CHASE state regardless of current distance. This is called by `WeaponState` when a shot hits the enemy.
   - **Test**: Method `alertToPlayer()` exists on EnemyBehaviorControl, source sets state to CHASE. WeaponState calls alertToPlayer() on hit.
 
-- [ ] **REQ-014-16**: When the ray does NOT hit an enemy (hits world geometry or nothing), no damage is dealt. A tracer is still spawned from the muzzle to the hit point (or to a max-range point if nothing is hit).
+- [x] **REQ-014-16**: When the ray does NOT hit an enemy (hits world geometry or nothing), no damage is dealt. A tracer is still spawned from the muzzle to the hit point (or to a max-range point if nothing is hit).
   - **Test**: Source handles the no-enemy-hit case without calling takeDamage(). Tracer is spawned regardless of what was hit.
 
 ### Should Have (P2)
 
-- [ ] **REQ-014-17**: The hit detection logic in `WeaponState` is extracted into a well-defined private method (e.g., `performHitDetection()` or similar), keeping the `fire()` method manageable.
+- [x] **REQ-014-17**: The hit detection logic in `WeaponState` is extracted into a well-defined private method (e.g., `performHitDetection()` or similar), keeping the `fire()` method manageable.
   - **Test**: Source has a separate method for hit detection logic, called from the fire path.
 
-- [ ] **REQ-014-18**: When the ray hits nothing (no collision at all), the tracer travels to a point at maximum weapon range along the camera's forward direction. A `MAX_RANGE` constant defines this distance.
+- [x] **REQ-014-18**: When the ray hits nothing (no collision at all), the tracer travels to a point at maximum weapon range along the camera's forward direction. A `MAX_RANGE` constant defines this distance.
   - **Test**: MAX_RANGE constant exists, source calculates a max-range point when no collision occurs.
 
 ### Could Have (P3)
@@ -160,7 +160,7 @@ This completes the core FPS combat loop: see enemy → aim → shoot → enemy t
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: Accepted
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
 
