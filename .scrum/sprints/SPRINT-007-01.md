@@ -1,6 +1,6 @@
 # SPRINT-007-01
 
-## Status: `planning`
+## Status: `active`
 ## Duration: 1 sprint interval
 
 ## Sprint Goal
