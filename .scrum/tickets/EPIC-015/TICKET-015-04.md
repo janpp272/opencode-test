@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: ESC opens pause menu that freezes game; resume, quit to menu, quit to desktop
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-01
@@ -63,7 +63,7 @@ PauseMenuState should be always-attached (registered in Main.java) but its UI el
 - **SA consulted at refinement**: Yes — via EPIC-015 SA consultation
 - **Consultation trigger**: ESC key mapping conflict with jME default, input ownership
 - **SA guidance**: Delete default ESC mapping first (done in T1). PauseMenuState owns its own ESC mapping. Follows input ownership pattern from PlayerInputState.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed existing patterns from MainMenuState (T3) and SA guidance from refinement. No new libraries, patterns, or structural changes introduced.
 
 ## Definition of Done
 
@@ -95,15 +95,18 @@ PauseMenuState should be always-attached (registered in Main.java) but its UI el
 
 ### What worked well
 
-- _To be filled by DEV_
+- MainMenuState (T3) provided an excellent reference pattern — PauseMenuState follows the same lifecycle, button layout, click handling, and hover update approach almost identically
+- Separating UI visibility (show/hide via uiAttached flag) from AppState enable/disable allows PauseMenuState to remain always-enabled while only showing UI when PAUSED
+- GameManager's requestState() + returnToMainMenu() abstraction made button handlers trivially simple — PauseMenuState doesn't need to know about gameplay AppState management
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Had to decide between two approaches for UI visibility: (1) using onEnable/onDisable to attach/detach UI, or (2) keeping state always enabled with manual show/hide. Chose approach (2) because the ESC listener needs to be active even when the pause menu is not visible (to detect ESC during PLAYING)
 
 ### For future reference
 
-- _To be filled by DEV_
+- Always-attached menu states that need to listen for key events regardless of UI visibility should manage UI attachment separately from AppState enable/disable
+- The click listener guards with `!uiAttached` instead of `!isEnabled()` since the state stays enabled; this prevents phantom clicks when the menu is hidden
 
 ### Promoted to KNOWLEDGE.md
 
