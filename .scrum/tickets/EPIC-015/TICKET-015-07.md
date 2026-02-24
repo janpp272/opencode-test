@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Death screen with Restart, Return to Main Menu, and Quit to Desktop buttons
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 2
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-02
@@ -63,7 +63,7 @@ HudState needs to register a mouse click listener for these buttons, active only
 - **SA consulted at refinement**: Yes — via EPIC-015 SA consultation
 - **Consultation trigger**: Extending existing AppState vs new AppState for death screen
 - **SA guidance**: Buttons in HudState — extend existing death overlay, don't create a new AppState. Death already freezes gameplay. Keep it in HudState for cohesion.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No additional consultation needed — followed existing SA guidance (buttons in HudState, not a new AppState). Used established MenuButton + click listener pattern from MainMenuState/PauseMenuState.
 
 ## Definition of Done
 
@@ -95,15 +95,24 @@ HudState needs to register a mouse click listener for these buttons, active only
 
 ### What worked well
 
-- _To be filled by DEV_
+- The MenuButton + ActionListener pattern from MainMenuState/PauseMenuState transferred cleanly to HudState. Creating three buttons followed the exact same constructor/attachTo/isClicked/updateHover pattern.
+- Using `onDisable()` to detect the DEAD state and show death buttons was a clean solution to the timing problem where HudState gets disabled before `update()` can show the buttons.
+- The `returnToMainMenu()` + `startGame()` sequence for restart leverages existing GameManager reset infrastructure from TICKET-015-05 — no new methods needed.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- HudState is a gameplay AppState that gets disabled in the DEAD state (GameManager disables all gameplay states). This means `update()` doesn't run when the player is dead, so the original ticket assumption of showing buttons in `update()` wouldn't work. Had to use `onDisable()` to detect DEAD state and show the death overlay there instead.
+- The existing `deathMessage` visibility code in `update()` (setting CullHint.Inherit when `!isAlive()`) has the same timing issue — it may not execute because HudState is disabled in the same frame the player dies. The `onDisable()` approach fixes this for both the message and buttons.
+
+### What didn't work / surprised me
+
+- _merged with above_
 
 ### For future reference
 
-- _To be filled by DEV_
+- When a gameplay AppState needs to react to the DEAD state, `onDisable()` is the right place to detect it (check `gameManager.getCurrentState() == GameState.DEAD`) since `update()` won't run after the state is disabled.
+- The `deathButtonsVisible` flag gates click processing in the ActionListener, which continues to fire even when the AppState is disabled (because it's registered with InputManager, not tied to enabled state).
+- Hover effects can be updated in the click listener callback as a fallback when `update()` is not running. Not ideal for smooth hover feedback but functional for the death screen use case.
 
 ### Promoted to KNOWLEDGE.md
 
