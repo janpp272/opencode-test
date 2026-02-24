@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-014
 ## Stakeholder Request: Shooting should have a visual tracer (CS:GO style) — small elongated box from muzzle to hit point
-## Status: `ready`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-007-01
@@ -24,14 +24,14 @@ Wire tracer spawning into `WeaponState`: on every fire event, spawn a tracer fro
 
 ## Acceptance Criteria
 
-- [ ] **AC-01**: `TracerControl` exists in `com.fps.weapon`, extends `AbstractControl`
-- [ ] **AC-02**: TracerControl is attached to a Box geometry (~0.05 × 0.05 × 0.2) with `Unshaded.j3md` material (yellow or white)
-- [ ] **AC-03**: TracerControl lerps from muzzle position to hit point, then calls `removeFromParent()`
-- [ ] **AC-04**: TracerControl has a `MAX_LIFETIME` failsafe constant; if exceeded, the tracer is forcibly removed
-- [ ] **AC-05**: `TracerFactory` class or static factory method exists in `com.fps.weapon`, returns a Spatial with TracerControl attached
-- [ ] **AC-06**: When the player fires, a tracer is spawned regardless of what was hit (enemy, world geometry, or nothing) and attached to rootNode
-- [ ] **AC-07**: Structural tests verify: TracerControl exists, extends AbstractControl, Box geometry usage, Unshaded material, MAX_LIFETIME constant, lerp logic, removeFromParent(), TracerFactory returns Spatial with TracerControl
-- [ ] **AC-08**: `./gradlew check` passes and the application launches without errors via `cd game && ./run.sh`
+- [x] **AC-01**: `TracerControl` exists in `com.fps.weapon`, extends `AbstractControl`
+- [x] **AC-02**: TracerControl is attached to a Box geometry (~0.05 × 0.05 × 0.2) with `Unshaded.j3md` material (yellow or white)
+- [x] **AC-03**: TracerControl lerps from muzzle position to hit point, then calls `removeFromParent()`
+- [x] **AC-04**: TracerControl has a `MAX_LIFETIME` failsafe constant; if exceeded, the tracer is forcibly removed
+- [x] **AC-05**: `TracerFactory` class or static factory method exists in `com.fps.weapon`, returns a Spatial with TracerControl attached
+- [x] **AC-06**: When the player fires, a tracer is spawned regardless of what was hit (enemy, world geometry, or nothing) and attached to rootNode
+- [x] **AC-07**: Structural tests verify: TracerControl exists, extends AbstractControl, Box geometry usage, Unshaded material, MAX_LIFETIME constant, lerp logic, removeFromParent(), TracerFactory returns Spatial with TracerControl
+- [x] **AC-08**: `./gradlew check` passes and the application launches without errors via `cd game && ./run.sh`
 
 ## Technical Notes
 
@@ -50,7 +50,7 @@ Wire tracer spawning into `WeaponState`: on every fire event, spawn a tracer fro
 - **SA consulted at refinement**: Yes (epic-level)
 - **Consultation trigger**: New visual effect control (TracerControl)
 - **SA guidance**: Box geometry with Unshaded material. MAX_LIFETIME failsafe on all self-removing controls. Factory pattern for tracer creation. No particle emitter needed — simple geometry lerp is sufficient.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed existing SA guidance (ADR-010 Decision 5, KL-020). No new libraries, patterns, or structural changes introduced.
 
 ## Definition of Done
 
@@ -82,15 +82,19 @@ Wire tracer spawning into `WeaponState`: on every fire event, spawn a tracer fro
 
 ### What worked well
 
-- _To be filled by DEV_
+- The factory pattern (TracerFactory) cleanly separates tracer creation (Box + Unshaded material + TracerControl) from the spawning logic in WeaponState. WeaponState only needs one line to create a tracer.
+- Reusing the existing camera-relative offset constants (WEAPON_FORWARD_OFFSET, WEAPON_DOWN_OFFSET, WEAPON_RIGHT_OFFSET) for muzzle position calculation kept the muzzle-to-tracer alignment consistent with the weapon model position.
+- The `interpolateLocal(start, end, t)` method on Vector3f provided clean lerp without needing manual component math.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Nothing significant surprised me. The implementation was straightforward because the architecture (ADR-010 Decision 5) and material guidance (KL-020) were well-specified.
 
 ### For future reference
 
-- _To be filled by DEV_
+- Tracer speed is set at 2000 units/sec, which gives near-instant travel for typical engagement distances (<50 units). If future weapons need slower-moving projectiles (rockets, grenades), the speed could be parameterized as a TracerControl constructor parameter.
+- TracerFactory returns Spatial (not Geometry) as the public API type — this follows KL-025 guidance and allows future changes to the tracer's internal structure without breaking callers.
+- The MAX_LIFETIME failsafe (2.0f seconds) is generous relative to typical tracer travel time (~0.1s for 200 units). This ensures cleanup even for extreme max-range shots (200 units / 2000 speed = 0.1s).
 
 ### Promoted to KNOWLEDGE.md
 
