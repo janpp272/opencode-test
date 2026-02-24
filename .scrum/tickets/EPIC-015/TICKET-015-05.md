@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Quitting to main menu and starting again fully resets the game
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-02
@@ -62,7 +62,7 @@ Key implementation:
 - **SA consulted at refinement**: Yes — via EPIC-015 SA consultation
 - **Consultation trigger**: Highest-risk item — game reset via detach/reattach, physics space handling
 - **SA guidance**: Detach/reattach leverages existing lifecycle contracts (KL-010). BulletAppState excluded. Physics space empties during cleanup (KL-019). Dependency order on reattach must match original Main.java. Fresh instances = guaranteed clean state.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed SA's pre-existing guidance from EPIC-015 consultation exactly (detach/reattach pattern, BulletAppState persistence, reverse teardown order, fresh instances for clean state). No new architectural decisions needed.
 
 ## Definition of Done
 
@@ -94,15 +94,22 @@ Key implementation:
 
 ### What worked well
 
-- _To be filled by DEV_
+- SA's pre-refinement guidance on detach/reattach pattern was spot-on — fresh instances guarantee clean state without needing explicit field resets
+- Tracking attached instances in a list (rather than doing class-based getState lookups) made both detach and applyGameplayStates much cleaner and more reliable
+- BulletAppState persistence simplifies the reset — physics space empties naturally as each AppState removes its own controls in cleanup() (KL-019)
+- The reverse-order detach pattern mirrors constructor/destructor ordering, preventing dependency issues during teardown
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- The original `returnToMainMenu()` was detaching BulletAppState — this would have broken physics on restart since the space would be gone when new AppStates try to add controls
+- The original `applyGameplayStates()` used class-based `getState()` lookups which would fail after detach (states are gone from the StateManager)
+- PlayerHealthState's `triggerDeath()` was not notifying GameManager, so the cursor wouldn't become visible on death — easy to miss since the death freeze worked visually
 
 ### For future reference
 
-- _To be filled by DEV_
+- When tracking detachable AppStates, always use instance references (not class-based lookups) — the StateManager no longer knows about them after detach
+- BulletAppState should be treated as infrastructure (like the StateManager itself) — attach once, never detach
+- The null-check guard on BulletAppState in startGame() is essential for idempotent restart behavior
 
 ### Promoted to KNOWLEDGE.md
 
