@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Add game state management — main menu, pause, death states with proper transitions and cursor management
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-01
@@ -68,7 +68,7 @@ This ticket is the foundation — all other EPIC-015 tickets depend on it.
 - **SA consulted at refinement**: Yes — via EPIC-015 SA consultation
 - **Consultation trigger**: New architectural pattern — game state machine, centralized cursor management
 - **SA guidance**: GameManager as single coordinator (REQ-015-02/03). Programmatic state machine with validated transitions. Cursor management centralized — remove from PlayerControlState. BulletAppState excluded from batch ops. ADR-011 recommended.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — implementation followed ADR-011 directly, no new patterns or libraries introduced
 
 ## Definition of Done
 
@@ -100,15 +100,20 @@ This ticket is the foundation — all other EPIC-015 tickets depend on it.
 
 ### What worked well
 
-- _To be filled by DEV_
+- GameSettings as a plain POJO with no jME dependencies enabled full behavioral testing (not just structural) — all getters/setters tested with actual values
+- The VALID_TRANSITIONS map using EnumSet is clean and readable — transition validation is a simple map lookup
+- GameManager.initialize() setting state directly to PLAYING (bypassing requestState) avoids the MAIN_MENU→PLAYING transition which would batch-enable states that are already enabled
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Had to be careful with the setCursorVisible absence test in PlayerControlState (KL-026) — Javadoc/comments can contain the forbidden method name. Used line-by-line scanning that skips comment lines to avoid false positives.
+- GameManager.initialize() cannot use requestState() for the initial PLAYING state because the transition MAIN_MENU→PLAYING would call applyGameplayStates() which tries to enable states that may not be fully initialized yet. Direct state assignment is safer for the bootstrap case.
 
 ### For future reference
 
-- _To be filled by DEV_
+- When later tickets implement MAIN_MENU boot sequence, GameManager.initialize() should stay at MAIN_MENU and NOT call requestState(PLAYING). The menu states will trigger the transition.
+- BulletAppState exclusion from GAMEPLAY_STATES is critical — adding it would cause physics to be disabled during pause, which may not properly resume. This must be maintained as new AppStates are added.
+- The GAMEPLAY_STATES list order should match Main.java registration order for consistency and future detach/reattach reset (ADR-011 Decision 4).
 
 ### Promoted to KNOWLEDGE.md
 
