@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-014
 ## Stakeholder Request: Guard against dead enemies, remove chase disengage range, and make NPC aggro when shot
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-007-02
@@ -53,7 +53,7 @@ Three integration-level changes that complete the combat loop:
 - **SA consulted at refinement**: Yes (epic-level)
 - **Consultation trigger**: Cross-state integration, behavioral change to existing control
 - **SA guidance**: Guard PlayerHealthState against dead enemies. Direct method call for alertToPlayer() (no event bus needed). Removing disengage is a simplification that reduces complexity. Cross-package dep weapon→enemy already established.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: Not needed — changes were straightforward per SA guidance at refinement
 
 ## Definition of Done
 
@@ -85,15 +85,19 @@ Three integration-level changes that complete the combat loop:
 
 ### What worked well
 
-- _To be filled by DEV_
+- All three integration changes (guard, disengage removal, aggro-on-hit) were cleanly independent — each touched a different source file's logic with minimal overlap
+- Removing `transitionToPatrol()` and `DETECTION_LOSE_RANGE` was a clean simplification — no cascading breakage in the behavior control
+- The `alertToPlayer()` method pattern (check state before transitioning) avoids redundant `transitionToChase()` calls when already chasing
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Existing tests for `DETECTION_LOSE_RANGE` needed to be updated to absence tests — straightforward but required careful attention to ensure no test was left referencing the removed constant
+- KL-026 applies here: the absence test for `transitionToPatrol` must skip comment lines to avoid false matches in Javadoc
 
 ### For future reference
 
-- _To be filled by DEV_
+- When removing behavior (like disengage), convert existing presence tests to absence tests (`assertThrows(NoSuchFieldException.class, ...)`) rather than just deleting them — the test now documents the deliberate removal
+- The cross-package guard pattern (PlayerHealthState checking EnemyHealthControl.isAlive()) is reusable for any future cross-domain liveness check
 
 ### Promoted to KNOWLEDGE.md
 
