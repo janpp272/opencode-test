@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: ESC opens pause menu that freezes game; resume, quit to menu, quit to desktop
-## Status: `review`
+## Status: `done`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-01

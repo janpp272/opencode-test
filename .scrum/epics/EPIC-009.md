@@ -1,6 +1,6 @@
 # EPIC-009: Movement Mechanics Enhancement
 
-## Status: `accepted`
+## Status: `done`
 
 ## Stakeholder Request
 

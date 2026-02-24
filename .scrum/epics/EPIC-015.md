@@ -1,6 +1,6 @@
 # EPIC-015: Main Menu, Pause Menu, Settings & Game State Management
 
-## Status: `in-progress`
+## Status: `done`
 
 ## Stakeholder Request
 

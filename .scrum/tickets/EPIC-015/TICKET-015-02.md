@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Reusable click-based menu buttons for all menu screens
-## Status: `review`
+## Status: `done`
 ## Story Points: 2
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-01

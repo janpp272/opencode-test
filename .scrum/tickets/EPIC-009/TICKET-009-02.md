@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-009
 ## Stakeholder Request: Starting to walk slowly speeds up over like half a second and stopping to walk slows down
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-004-01

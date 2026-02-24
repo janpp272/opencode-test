@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Main menu with Start, Settings, and Quit buttons — game launches into menu, not gameplay
-## Status: `review`
+## Status: `done`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-01

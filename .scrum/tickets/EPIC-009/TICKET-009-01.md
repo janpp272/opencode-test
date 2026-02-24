@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-009
 ## Stakeholder Request: Base speed 2 units/sec, sprint with L-Shift (1.3×), sneak with L-Control (0.5×)
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-004-01

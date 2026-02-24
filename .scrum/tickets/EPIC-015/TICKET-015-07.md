@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Death screen with Restart, Return to Main Menu, and Quit to Desktop buttons
-## Status: `review`
+## Status: `done`
 ## Story Points: 2
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-02

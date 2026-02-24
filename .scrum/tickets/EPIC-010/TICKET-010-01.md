@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-010
 ## Stakeholder Request: Move debug info to a toggle with F5 — default would be invisible
-## Status: `review`
+## Status: `done`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-004-02

@@ -18,17 +18,18 @@ See [templates/pi.md](../templates/pi.md) for the PI template.
 | PI-005 | NPC Enemy with Block Character Model | completed | v0.5.0 → v0.5.1 | SPRINT-005-01 to 005-02 (2) | Block character enemy walks in a circle with walking animation |
 | PI-006 | Hostile NPC — Pathfinding, Chase AI & Player Health | completed | v0.6.0 | SPRINT-006-01 to 006-02 (2) | NPC detects, pathfinds to, and damages player; health system with death state |
 | PI-007 | Weapon Damage Pipeline, NPC Health, Tracers & Death Animation | completed | v0.7.0 | SPRINT-007-01 to 007-02 (2) | Hitscan damage, NPC health/death, bullet tracers, aggro-on-hit |
+| PI-008 | Main Menu, Pause Menu, Settings & Game State Management | delivered | v0.8.0 | SPRINT-008-01 to 008-02 (2) | Game state management, main menu, pause menu, settings, game reset, death screen buttons |
 
 ## Cumulative Stats
 
 | Metric | Value |
 |--------|-------|
-| Total PIs completed | 7 |
-| Total epics delivered | 14 |
-| Total sprints completed | 17 |
+| Total PIs completed | 8 |
+| Total epics delivered | 15 |
+| Total sprints completed | 19 |
 | Total CRs/bugs resolved | 4 (CR-001 S1, CR-002 S2, CR-003 S1, CR-004 S2) |
-| Current version | v0.7.0 |
-| Active subsystems | core, player, map, inventory, weapon, hud, character, enemy, ai |
+| Current version | v0.8.0 |
+| Active subsystems | core, player, map, inventory, weapon, hud, character, enemy, ai, menu |
 
 ---
 

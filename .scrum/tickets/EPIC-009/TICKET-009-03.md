@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-009
 ## Stakeholder Request: If the player jumps he cannot affect the normal physical forces — no movement or acceleration/deceleration mid-air
-## Status: `review`
+## Status: `done`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-004-01

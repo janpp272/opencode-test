@@ -391,3 +391,36 @@ branch after the branch point.
 
 This ensures all agents always see the latest `.scrum/` files regardless of which
 code branch they are working on in `game/`.
+
+### KL-029: Always-enabled menu AppStates need separate UI visibility management
+
+**Source**: TICKET-015-04 (PauseMenuState), PI-008 Sprint 008-01 retro
+**Date**: 2026-02-24
+
+Menu AppStates that need to listen for key events at all times (e.g., PauseMenuState listening for ESC regardless of whether the pause menu is visible) must stay always-enabled. Since `onEnable()`/`onDisable()` can't be used for UI visibility in this case, use a separate `uiAttached` boolean flag to track whether UI elements are attached to guiNode. Click listener callbacks must guard on `uiAttached` (not `isEnabled()`) to prevent phantom clicks when the menu is hidden.
+
+**Rule**: For always-enabled menu states with global key listeners, manage UI visibility separately from AppState enable/disable using a dedicated flag.
+
+---
+
+### KL-030: Track detachable AppStates by instance reference, not class-based lookups
+
+**Source**: TICKET-015-05 (Game Reset), PI-008 Sprint 008-02 retro
+**Date**: 2026-02-24
+
+When implementing detach/reattach patterns for AppStates (e.g., game reset), track attached instances in a list rather than using `getState(SomeState.class)` lookups. After an AppState is detached from the StateManager, class-based lookups return null — so you can't use them to find states you need to detach. Store instance references when attaching, and iterate the list when detaching.
+
+**Rule**: Use instance references (stored in a list) for any AppStates that will be detached and reattached. Class-based StateManager lookups fail after detach.
+
+---
+
+### KL-031: Disabled gameplay AppStates — update() won't run, use onDisable() for state detection
+
+**Source**: TICKET-015-07 (Death Screen Buttons), PI-008 Sprint 008-02 retro
+**Date**: 2026-02-24
+
+When GameManager transitions to the DEAD state, it disables all gameplay AppStates. This means `update()` does NOT run on disabled states. If a gameplay AppState (e.g., HudState) needs to show UI when the player dies, it cannot do so in `update()`. Instead, use `onDisable()` to detect the DEAD state (check `gameManager.getCurrentState() == GameState.DEAD`) and show the UI there.
+
+Additionally, `ActionListener` callbacks registered with `InputManager` continue to fire regardless of whether the AppState is enabled or disabled — they are not tied to the AppState lifecycle. Gate action processing with a visibility flag (e.g., `deathButtonsVisible`) rather than checking `isEnabled()`.
+
+**Rule**: For gameplay AppStates that need to react to the DEAD state, use `onDisable()` to detect it. Gate InputManager listeners with visibility flags, not AppState enabled state.
