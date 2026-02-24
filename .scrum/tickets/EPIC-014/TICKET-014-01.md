@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-014
 ## Stakeholder Request: Add hitscan damage pipeline — when the player fires, a raycast determines what was hit (enemy or world geometry)
-## Status: `ready`
+## Status: `review`
 ## Story Points: 5
 ## Assigned To: DEV
 ## Sprint: SPRINT-007-01
@@ -49,7 +49,7 @@ This ticket establishes the foundation of the damage pipeline — subsequent tic
 - **SA consulted at refinement**: Yes (epic-level consultation covers this ticket)
 - **Consultation trigger**: New capability — scene-graph raycast for hit detection
 - **SA guidance**: Use scene-graph ray (not physics ray — NPC has no physics body per ADR-009). Parent-chain traversal to CHARACTER_NODE for enemy identification. Direct control lookup preferred over event bus (1 producer, 1 consumer). Method extraction recommended (REQ-014-17).
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — implementation followed ADR-010 guidance directly (scene-graph ray, parent-chain traversal, method extraction). No new libraries or patterns introduced.
 
 ## Definition of Done
 
@@ -81,15 +81,18 @@ This ticket establishes the foundation of the damage pipeline — subsequent tic
 
 ### What worked well
 
-- _To be filled by DEV_
+- Storing `rootNode` as an instance field during `initialize()` was cleaner than re-fetching it via `app.getViewPort().getScenes().get(0)` each time — the rootNode reference was already obtained for `weaponModelNode` attachment, just needed to be promoted from local to field scope.
+- Setting instance fields (`lastHitPoint`, `lastHitEnemy`) rather than returning a result object from `performHitDetection()` keeps the API simple and avoids creating a new class for this ticket alone. Subsequent tickets can access results via getters.
+- KL-026 absence test pattern: checking only non-comment lines (skipping lines starting with `//`, `*`, `/*`) avoids false positives from Javadoc mentioning the forbidden API. This is more robust than avoiding the name entirely in documentation.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Nothing unexpected — the scene-graph ray API (`Ray` + `collideWith()` + `CollisionResults`) worked exactly as documented in ADR-010. The parent-chain traversal to `CHARACTER_NODE` was straightforward.
 
 ### For future reference
 
-- _To be filled by DEV_
+- The `findCharacterAncestor()` helper method is reusable — if future tickets need to identify enemy nodes from a spatial reference, this same pattern applies. Consider making it package-private if other weapon-package classes need it.
+- The hit result fields (`lastHitPoint`, `lastHitEnemy`) are set per-shot and persist until the next shot. TICKET-014-02 (damage) and TICKET-014-03 (tracer) should read these immediately after `performHitDetection()` sets them, within the same `onAction()` call flow.
 
 ### Promoted to KNOWLEDGE.md
 
