@@ -18,104 +18,104 @@ Menus and game state management transform the project from a "tech demo that dro
 
 ### Must Have (P1)
 
-- [ ] **REQ-015-01**: A `GameState` enum exists in `com.fps.core` with values: `MAIN_MENU`, `PLAYING`, `PAUSED`, `DEAD`.
+- [x] **REQ-015-01**: A `GameState` enum exists in `com.fps.core` with values: `MAIN_MENU`, `PLAYING`, `PAUSED`, `DEAD`.
   - **Test**: Enum exists in correct package with all four values.
 
-- [ ] **REQ-015-02**: A `GameManager` class exists in `com.fps.core` extending `BaseAppState`. It owns the current `GameState` and is the single point of control for all state transitions via a `requestState(GameState)` method.
+- [x] **REQ-015-02**: A `GameManager` class exists in `com.fps.core` extending `BaseAppState`. It owns the current `GameState` and is the single point of control for all state transitions via a `requestState(GameState)` method.
   - **Test**: Class exists, extends BaseAppState, has `requestState()` method, `getCurrentState()` method.
 
-- [ ] **REQ-015-03**: `GameManager` validates state transitions. Invalid transitions (e.g., pausing from main menu, resuming when not paused) are rejected or ignored — they do not crash or produce undefined behavior.
+- [x] **REQ-015-03**: `GameManager` validates state transitions. Invalid transitions (e.g., pausing from main menu, resuming when not paused) are rejected or ignored — they do not crash or produce undefined behavior.
   - **Test**: Source contains transition validation logic.
 
-- [ ] **REQ-015-04**: `GameManager` manages cursor visibility. Cursor is visible and unlocked in `MAIN_MENU`, `PAUSED`, and `DEAD` states. Cursor is hidden and locked in `PLAYING` state. No other AppState modifies cursor visibility.
+- [x] **REQ-015-04**: `GameManager` manages cursor visibility. Cursor is visible and unlocked in `MAIN_MENU`, `PAUSED`, and `DEAD` states. Cursor is hidden and locked in `PLAYING` state. No other AppState modifies cursor visibility.
   - **Test**: Source sets cursor visibility during state transitions. `PlayerControlState` and `PlayerInputState` do NOT set cursor visibility.
 
-- [ ] **REQ-015-05**: `GameManager` enables/disables gameplay AppStates as a batch during state transitions. When transitioning to `PAUSED` or `DEAD`, all gameplay AppStates are disabled (game freezes). When transitioning to `PLAYING`, they are enabled. `BulletAppState` is explicitly excluded from this batch — it persists across all states.
+- [x] **REQ-015-05**: `GameManager` enables/disables gameplay AppStates as a batch during state transitions. When transitioning to `PAUSED` or `DEAD`, all gameplay AppStates are disabled (game freezes). When transitioning to `PLAYING`, they are enabled. `BulletAppState` is explicitly excluded from this batch — it persists across all states.
   - **Test**: Source has a list of gameplay AppState classes. BulletAppState is not in this list. Batch enable/disable logic exists.
 
-- [ ] **REQ-015-06**: The default jME ESC mapping (`SimpleApplication.INPUT_MAPPING_EXIT`) is deleted in `Main.simpleInitApp()` so that ESC no longer quits the application.
+- [x] **REQ-015-06**: The default jME ESC mapping (`SimpleApplication.INPUT_MAPPING_EXIT`) is deleted in `Main.simpleInitApp()` so that ESC no longer quits the application.
   - **Test**: Source in Main.java deletes the default ESC mapping.
 
-- [ ] **REQ-015-07**: A `MainMenuState` class exists in `com.fps.menu` extending `BaseAppState`. It displays three buttons on the guiNode: "Start", "Settings", and "Quit".
+- [x] **REQ-015-07**: A `MainMenuState` class exists in `com.fps.menu` extending `BaseAppState`. It displays three buttons on the guiNode: "Start", "Settings", and "Quit".
   - **Test**: Class exists, extends BaseAppState, source creates three buttons.
 
-- [ ] **REQ-015-08**: Clicking "Start" on the main menu starts a new game — `GameManager` transitions to `PLAYING` and all gameplay AppStates are attached/enabled with fresh state.
+- [x] **REQ-015-08**: Clicking "Start" on the main menu starts a new game — `GameManager` transitions to `PLAYING` and all gameplay AppStates are attached/enabled with fresh state.
   - **Test**: Source calls GameManager to transition to PLAYING on Start click.
 
-- [ ] **REQ-015-09**: Clicking "Quit" on the main menu exits the application (`app.stop()`).
+- [x] **REQ-015-09**: Clicking "Quit" on the main menu exits the application (`app.stop()`).
   - **Test**: Source calls `app.stop()` on Quit click.
 
-- [ ] **REQ-015-10**: Clicking "Settings" on the main menu shows the settings screen and hides the main menu.
+- [x] **REQ-015-10**: Clicking "Settings" on the main menu shows the settings screen and hides the main menu.
   - **Test**: Source transitions to settings view on Settings click.
 
-- [ ] **REQ-015-11**: A `PauseMenuState` class exists in `com.fps.menu` extending `BaseAppState`. It registers an ESC key mapping and displays three buttons: "Resume", "Quit to Main Menu", and "Quit to Desktop".
+- [x] **REQ-015-11**: A `PauseMenuState` class exists in `com.fps.menu` extending `BaseAppState`. It registers an ESC key mapping and displays three buttons: "Resume", "Quit to Main Menu", and "Quit to Desktop".
   - **Test**: Class exists, extends BaseAppState, registers ESC mapping, source creates three buttons.
 
-- [ ] **REQ-015-12**: Pressing ESC during `PLAYING` state transitions to `PAUSED` — the game freezes (enemies stop, no damage, no player input) and the pause menu appears with cursor visible.
+- [x] **REQ-015-12**: Pressing ESC during `PLAYING` state transitions to `PAUSED` — the game freezes (enemies stop, no damage, no player input) and the pause menu appears with cursor visible.
   - **Test**: Source handles ESC during PLAYING by requesting PAUSED state.
 
-- [ ] **REQ-015-13**: Pressing ESC during `PAUSED` state, or clicking "Resume", transitions back to `PLAYING` — the game unfreezes and the pause menu disappears.
+- [x] **REQ-015-13**: Pressing ESC during `PAUSED` state, or clicking "Resume", transitions back to `PLAYING` — the game unfreezes and the pause menu disappears.
   - **Test**: Source handles ESC during PAUSED and Resume button by requesting PLAYING state.
 
-- [ ] **REQ-015-14**: Clicking "Quit to Main Menu" on the pause menu transitions to `MAIN_MENU` — all gameplay state is torn down.
+- [x] **REQ-015-14**: Clicking "Quit to Main Menu" on the pause menu transitions to `MAIN_MENU` — all gameplay state is torn down.
   - **Test**: Source requests MAIN_MENU state on Quit to Menu click.
 
-- [ ] **REQ-015-15**: Clicking "Quit to Desktop" on the pause menu exits the application.
+- [x] **REQ-015-15**: Clicking "Quit to Desktop" on the pause menu exits the application.
   - **Test**: Source calls `app.stop()` on Quit to Desktop click.
 
-- [ ] **REQ-015-16**: A `SettingsMenuState` class exists in `com.fps.menu` extending `BaseAppState`. It displays controls for mouse sensitivity and master volume, and a "Back" button that returns to the main menu.
+- [x] **REQ-015-16**: A `SettingsMenuState` class exists in `com.fps.menu` extending `BaseAppState`. It displays controls for mouse sensitivity and master volume, and a "Back" button that returns to the main menu.
   - **Test**: Class exists, extends BaseAppState, source has sensitivity control, volume control, and Back button.
 
-- [ ] **REQ-015-17**: Mouse sensitivity is adjustable in the settings menu. The value is read by `PlayerControlState` during camera rotation (replacing the hardcoded sensitivity constant). Changes take effect immediately during gameplay if settings are accessed from a future in-game settings option.
+- [x] **REQ-015-17**: Mouse sensitivity is adjustable in the settings menu. The value is read by `PlayerControlState` during camera rotation (replacing the hardcoded sensitivity constant). Changes take effect immediately during gameplay if settings are accessed from a future in-game settings option.
   - **Test**: Source modifies a sensitivity value that PlayerControlState reads. PlayerControlState no longer uses a hardcoded sensitivity constant.
 
-- [ ] **REQ-015-18**: Master volume is adjustable in the settings menu. The value is applied to jME's audio listener (`app.getListener().setVolume()`). Changes take effect immediately.
+- [x] **REQ-015-18**: Master volume is adjustable in the settings menu. The value is applied to jME's audio listener (`app.getListener().setVolume()`). Changes take effect immediately.
   - **Test**: Source calls `setVolume()` on the audio listener when volume is changed.
 
-- [ ] **REQ-015-19**: A `GameSettings` class (or equivalent) exists in `com.fps.core` that holds the current sensitivity and volume values with sensible defaults. Settings are in-memory only (no disk persistence).
+- [x] **REQ-015-19**: A `GameSettings` class (or equivalent) exists in `com.fps.core` that holds the current sensitivity and volume values with sensible defaults. Settings are in-memory only (no disk persistence).
   - **Test**: Class exists with sensitivity and volume fields, has getter/setter methods, has default values.
 
-- [ ] **REQ-015-20**: The "You Died" screen (currently in `HudState`) is enhanced with three clickable buttons: "Restart", "Return to Main Menu", and "Quit to Desktop". Buttons appear only when the player is dead.
+- [x] **REQ-015-20**: The "You Died" screen (currently in `HudState`) is enhanced with three clickable buttons: "Restart", "Return to Main Menu", and "Quit to Desktop". Buttons appear only when the player is dead.
   - **Test**: Source in HudState creates three buttons for the death overlay, conditioned on death state.
 
-- [ ] **REQ-015-21**: Clicking "Restart" on the death screen starts a fresh game — full game state reset, then transitions to `PLAYING`.
+- [x] **REQ-015-21**: Clicking "Restart" on the death screen starts a fresh game — full game state reset, then transitions to `PLAYING`.
   - **Test**: Source calls GameManager to reset and start a new game on Restart click.
 
-- [ ] **REQ-015-22**: Clicking "Return to Main Menu" on the death screen transitions to `MAIN_MENU`.
+- [x] **REQ-015-22**: Clicking "Return to Main Menu" on the death screen transitions to `MAIN_MENU`.
   - **Test**: Source requests MAIN_MENU state on Main Menu click.
 
-- [ ] **REQ-015-23**: Clicking "Quit to Desktop" on the death screen exits the application.
+- [x] **REQ-015-23**: Clicking "Quit to Desktop" on the death screen exits the application.
   - **Test**: Source calls `app.stop()` on Quit to Desktop click.
 
-- [ ] **REQ-015-24**: When `PlayerHealthState` detects death (health ≤ 0), it notifies `GameManager` to transition to `DEAD` state (in addition to existing death-freeze behavior). This ensures cursor becomes visible and death buttons appear.
+- [x] **REQ-015-24**: When `PlayerHealthState` detects death (health ≤ 0), it notifies `GameManager` to transition to `DEAD` state (in addition to existing death-freeze behavior). This ensures cursor becomes visible and death buttons appear.
   - **Test**: Source in PlayerHealthState requests DEAD state from GameManager on death.
 
-- [ ] **REQ-015-25**: Game reset is implemented by detaching all gameplay AppStates and reattaching fresh instances in the correct dependency order. This leverages existing `initialize()`/`cleanup()` contracts for a guaranteed clean slate. `BulletAppState` is NOT detached during reset.
+- [x] **REQ-015-25**: Game reset is implemented by detaching all gameplay AppStates and reattaching fresh instances in the correct dependency order. This leverages existing `initialize()`/`cleanup()` contracts for a guaranteed clean slate. `BulletAppState` is NOT detached during reset.
   - **Test**: Source detaches gameplay AppStates, creates new instances, attaches in order. BulletAppState is excluded.
 
-- [ ] **REQ-015-26**: After game reset and restart, all game state is fresh: player health is 100, player position is at spawn, NPC is alive and patrolling, weapon has full ammo, HUD shows correct values. No stale state from the previous game session persists.
+- [x] **REQ-015-26**: After game reset and restart, all game state is fresh: player health is 100, player position is at spawn, NPC is alive and patrolling, weapon has full ammo, HUD shows correct values. No stale state from the previous game session persists.
   - **Test**: Visual verification — start game, take damage, fire shots, quit to menu, start again: health is 100, ammo is full, NPC is alive.
 
-- [ ] **REQ-015-27**: The game launches directly into the main menu (not into gameplay). No splash screen.
+- [x] **REQ-015-27**: The game launches directly into the main menu (not into gameplay). No splash screen.
   - **Test**: Launch the application — main menu appears first with Start/Settings/Quit buttons.
 
-- [ ] **REQ-015-28**: `GameManager` and all menu AppStates are registered in `Main.java` in the correct order: `GameManager` after all gameplay AppStates, menu AppStates after `GameManager`.
+- [x] **REQ-015-28**: `GameManager` and all menu AppStates are registered in `Main.java` in the correct order: `GameManager` after all gameplay AppStates, menu AppStates after `GameManager`.
   - **Test**: Source-level verification of registration order in Main.java.
 
 ### Should Have (P2)
 
-- [ ] **REQ-015-29**: A reusable `MenuButton` utility class exists in `com.fps.menu` that encapsulates a Quad background + BitmapText label + 2D bounding-box hit testing. All menu buttons use this class for consistency.
+- [x] **REQ-015-29**: A reusable `MenuButton` utility class exists in `com.fps.menu` that encapsulates a Quad background + BitmapText label + 2D bounding-box hit testing. All menu buttons use this class for consistency.
   - **Test**: Class exists, has `isClicked(float cursorX, float cursorY)` method, all menu AppStates use it.
 
-- [ ] **REQ-015-30**: Menu buttons have a basic visual hover effect (e.g., color change when cursor is over the button) to give the player feedback that the button is interactive.
+- [x] **REQ-015-30**: Menu buttons have a basic visual hover effect (e.g., color change when cursor is over the button) to give the player feedback that the button is interactive.
   - **Test**: Source contains hover detection and visual change logic in MenuButton or equivalent.
 
-- [ ] **REQ-015-31**: The main menu displays a title/heading (e.g., game name or "FPS Game") above the buttons.
+- [x] **REQ-015-31**: The main menu displays a title/heading (e.g., game name or "FPS Game") above the buttons.
   - **Test**: Source creates a title BitmapText on the main menu.
 
 ### Could Have (P3)
 
-- [ ] **REQ-015-32**: Settings controls use a slider-style UI (draggable or +/- buttons flanking a value display) rather than raw number input.
+- [x] **REQ-015-32**: Settings controls use a slider-style UI (draggable or +/- buttons flanking a value display) rather than raw number input.
   - **Test**: Source has slider or +/- button controls for sensitivity and volume.
 
 ### Won't Have (this iteration)
@@ -208,27 +208,32 @@ Menus and game state management transform the project from a "tech demo that dro
 
 ## PO Acceptance Record
 
-- **Accepted / Rejected**: _pending_
+- **Accepted / Rejected**: Accepted — 2026-02-24
 - **If rejected**: _N/A_
 - **Rejection cycle count**: 0
+- **Verification notes**: All 28 P1 requirements verified in source. All 3 P2 and 1 P3 requirements also delivered. 14/14 automated source checks passed: GameState enum (4 values), GameManager extends BaseAppState with requestState()/getCurrentState(), GameSettings POJO with sensitivity/volume, MainMenuState/PauseMenuState/SettingsMenuState all extend BaseAppState, MenuButton utility exists, Main.java deletes INPUT_MAPPING_EXIT and registers GameManager + 3 menu states, PlayerControlState reads sensitivity from GameSettings dynamically, PlayerHealthState notifies GameManager on death, HudState death screen has Restart/Main Menu/Quit buttons, BulletAppState explicitly excluded from reset, v0.8.0 tagged, `./gradlew check` BUILD SUCCESSFUL. 7/7 CO reviews passed with zero findings.
 
 ## Learnings
 
 ### Requirements insights
 
-- _To be filled after epic completion_
+- The 28 P1 + 3 P2 + 1 P3 requirement structure was the largest epic yet (32 requirements total). SA consultation was critical — it shaped 7 requirements directly and identified the highest-risk area (game reset via detach/reattach) before implementation began.
+- REQ-015-04 (centralizing cursor management in GameManager) was a key architectural requirement that prevented cross-AppState conflicts. Without SA identifying this proactively, cursor visibility bugs would have been likely.
+- REQ-015-25 (detach/reattach for game reset) was the right call over reset() methods — leveraging existing initialize()/cleanup() contracts meant zero reset-specific logic needed.
 
 ### Scoping insights
 
-- _To be filled after epic completion_
+- Epic was well-sized at 23 story points across 7 tickets and 2 sprints. SA's estimate of ~22 was accurate (actual: 23 due to GameManager being 5 instead of 3 — justified given it's the central coordinator).
+- Including P2 requirements (MenuButton, hover effects, title) and P3 (slider controls) was worthwhile — all were delivered without impacting the timeline and add meaningful polish.
+- Scoping settings to just sensitivity + volume (Won't Have: keybinds, resolution, persistence) kept the epic focused while delivering genuinely useful settings.
 
 ### Stakeholder communication
 
-- _To be filled after epic completion_
+- Two rounds of Q&A were sufficient. The stakeholder's responses were clear and decisive. PO's proactive suggestions (add "Quit to Desktop" to death screen, add sensitivity + volume as useful starter settings, remove disengage from death screen → main menu → quit indirection) were all accepted, improving the final product.
 
 ### Promoted to KNOWLEDGE.md
 
-- _None yet_
+- _None (SM promoted KL-029, KL-030, KL-031 during execution)_
 
 ---
 
