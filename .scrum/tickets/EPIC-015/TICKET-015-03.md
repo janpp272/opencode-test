@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Main menu with Start, Settings, and Quit buttons — game launches into menu, not gameplay
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-01
@@ -60,7 +60,7 @@ Wire MainMenuState into Main.java: register after GameManager. Modify GameManage
 - **SA consulted at refinement**: Yes — via EPIC-015 SA consultation
 - **Consultation trigger**: New AppState pattern — menu screen, boot sequence change
 - **SA guidance**: One AppState per menu screen (KL-010). Game boots into MAIN_MENU — gameplay AppStates NOT attached at startup. GameManager coordinates attachment on Start click.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No — followed existing SA guidance from EPIC-015 consultation. One AppState per menu screen (KL-010), boot into MAIN_MENU, gameplay states attached by GameManager on Start click. No new architectural decisions needed.
 
 ## Definition of Done
 
@@ -92,19 +92,24 @@ Wire MainMenuState into Main.java: register after GameManager. Modify GameManage
 
 ### What worked well
 
-- _To be filled by DEV_
+- MenuButton abstraction (TICKET-015-02) made button creation trivial — 3 lines per button
+- Structural/reflective test approach (KL-005) caught method signature issues early without needing a display context
+- Moving gameplay state attachment from Main.java to GameManager.startGame() cleanly separates boot concerns from gameplay concerns
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- Many existing tests across 5 test files (MainTest, GameManagerTest, EnemyStateTest, DebugStateTest, InventoryStateTest) checked Main.java for gameplay state registration order — all needed updating to check GameManager.java instead. The ripple effect was larger than expected for a 3-point ticket.
+- KL-026 (forbidden class names in Javadoc) required careful wording in MainMenuState Javadoc to avoid naming ActionListener/RawInputListener directly
 
 ### For future reference
 
-- _To be filled by DEV_
+- When moving state attachment responsibility between classes (e.g., Main → GameManager), grep all test files for the old class name — registration-order tests are scattered across feature-specific test files, not just the obvious MainTest/GameManagerTest
+- Settings button is wired as a no-op placeholder (logs "SettingsMenuState not yet implemented") — TICKET-015-04 will implement SettingsMenuState
+- GameManager.GAMEPLAY_STATES lists 9 classes (excludes BulletAppState per ADR-011); BulletAppState is attached separately in startGame()
 
 ### Promoted to KNOWLEDGE.md
 
-- _None_
+- _None (learnings are ticket-specific, not broadly applicable yet)_
 
 ---
 
