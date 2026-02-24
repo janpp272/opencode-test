@@ -2,7 +2,7 @@
 
 ## Epic: EPIC-015
 ## Stakeholder Request: Settings menu with mouse sensitivity and master volume controls
-## Status: `backlog`
+## Status: `review`
 ## Story Points: 3
 ## Assigned To: DEV
 ## Sprint: SPRINT-008-02
@@ -28,17 +28,17 @@ Additionally, wire PlayerControlState to read sensitivity from GameSettings inst
 
 ## Acceptance Criteria
 
-- [ ] **AC-01**: `SettingsMenuState` class exists in `com.fps.menu`, extends `BaseAppState`
-- [ ] **AC-02**: Settings menu displays mouse sensitivity control with current value
-- [ ] **AC-03**: Settings menu displays master volume control with current value
-- [ ] **AC-04**: Settings menu has a "Back" button that returns to the main menu
-- [ ] **AC-05**: Changing sensitivity updates `GameSettings.sensitivity` — PlayerControlState reads this value for camera rotation
-- [ ] **AC-06**: Changing volume calls `app.getListener().setVolume()` with the new value — takes effect immediately
-- [ ] **AC-07**: PlayerControlState no longer reads from hardcoded `PlayerInputState.MOUSE_SENSITIVITY` — reads from GameSettings instead
-- [ ] **AC-08**: Controls use +/- buttons or slider-style UI (REQ-015-32, P3 could-have, attempt if feasible)
-- [ ] **AC-09**: SettingsMenuState is registered in Main.java after GameManager
-- [ ] **AC-10**: Structural tests verify class existence, settings read/write, sensitivity source change
-- [ ] **AC-11**: `./gradlew check` passes and settings changes work correctly
+- [x] **AC-01**: `SettingsMenuState` class exists in `com.fps.menu`, extends `BaseAppState`
+- [x] **AC-02**: Settings menu displays mouse sensitivity control with current value
+- [x] **AC-03**: Settings menu displays master volume control with current value
+- [x] **AC-04**: Settings menu has a "Back" button that returns to the main menu
+- [x] **AC-05**: Changing sensitivity updates `GameSettings.sensitivity` — PlayerControlState reads this value for camera rotation
+- [x] **AC-06**: Changing volume calls `app.getListener().setVolume()` with the new value — takes effect immediately
+- [x] **AC-07**: PlayerControlState no longer reads from hardcoded `PlayerInputState.MOUSE_SENSITIVITY` — reads from GameSettings instead
+- [x] **AC-08**: Controls use +/- buttons or slider-style UI (REQ-015-32, P3 could-have, attempt if feasible)
+- [x] **AC-09**: SettingsMenuState is registered in Main.java after GameManager
+- [x] **AC-10**: Structural tests verify class existence, settings read/write, sensitivity source change
+- [x] **AC-11**: `./gradlew check` passes and settings changes work correctly
 
 ## Technical Notes
 
@@ -61,18 +61,18 @@ Additionally, wire PlayerControlState to read sensitivity from GameSettings inst
 - **SA consulted at refinement**: Yes — via EPIC-015 SA consultation
 - **Consultation trigger**: Cross-module change — PlayerControlState reads sensitivity from GameSettings
 - **SA guidance**: GameManager holds GameSettings reference. PlayerControlState reads from it each frame. In-memory POJO designed for future serialization but no disk I/O this epic.
-- **SA consulted during implementation**: _To be filled by DEV_
+- **SA consulted during implementation**: No additional consultation needed — followed SA guidance from refinement (GameManager holds GameSettings, PlayerControlState reads from it each frame). No new libraries, patterns, or structural changes introduced beyond what was prescribed.
 
 ## Definition of Done
 
-- [ ] All acceptance criteria met
-- [ ] Tests written and passing
-- [ ] No regressions in existing tests
-- [ ] Code follows project conventions
-- [ ] All code commits use `[TICKET-015-06]` prefix
-- [ ] Feature branch ready for CO review (status set to `review`)
+- [x] All acceptance criteria met
+- [x] Tests written and passing
+- [x] No regressions in existing tests
+- [x] Code follows project conventions
+- [x] All code commits use `[TICKET-015-06]` prefix
+- [x] Feature branch ready for CO review (status set to `review`)
 - [ ] CO review approved and feature branch merged to epic branch by CO
-- [ ] Learnings section filled in
+- [x] Learnings section filled in
 - [ ] Ticket status updated to `done`
 
 ## Branch & Commits
@@ -93,15 +93,18 @@ Additionally, wire PlayerControlState to read sensitivity from GameSettings inst
 
 ### What worked well
 
-- _To be filled by DEV_
+- PauseMenuState provided an excellent reference pattern for SettingsMenuState — same lifecycle pattern (onEnable/onDisable for UI attach/detach), same MenuButton usage, same hover-in-update pattern. Following established patterns made implementation fast and consistent.
+- The GameSettings POJO from TICKET-015-01 was cleanly designed for this use case — simple get/set, no boilerplate.
+- Using `Math.round(value * 10f) / 10f` to prevent floating-point drift on repeated +/- operations was a necessary detail — without it, values like 0.7000001 would appear in the UI.
 
 ### What didn't work / surprised me
 
-- _To be filled by DEV_
+- PlayerControlState.onAnalog() needed a null-safe fallback for GameManager — during the brief window between AppState attachment and initialization, getState() can return null. The fallback to the hardcoded constant prevents a NullPointerException in edge cases.
 
 ### For future reference
 
-- _To be filled by DEV_
+- Menu state coordination pattern: MainMenuState.setEnabled(false) + SettingsMenuState.setEnabled(true) is a clean way to switch between menus without detaching/reattaching states. Both states use onEnable/onDisable to manage guiNode attachment, so the UI swap is clean.
+- For future settings controls (e.g., keybinds, graphics quality), this same +/- button row pattern can be reused by adding more rows to SettingsMenuState.
 
 ### Promoted to KNOWLEDGE.md
 
